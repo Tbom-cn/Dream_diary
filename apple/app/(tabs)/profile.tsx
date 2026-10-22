@@ -1,0 +1,142 @@
+/**
+ * 个人中心页面
+ */
+import { useEffect, useState } from 'react'
+import {
+  View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert,
+} from 'react-native'
+import { useTranslation } from 'react-i18next'
+import { router } from 'expo-router'
+import type { Href } from 'expo-router'
+import { useAuthStore } from '@/stores/auth'
+import { SUPPORTED_LANGUAGES } from '@/constants/config'
+
+export default function ProfileScreen() {
+  const { t, i18n } = useTranslation()
+  const { user, logout, refreshUser } = useAuthStore()
+
+  useEffect(() => {
+    refreshUser()
+  }, [])
+
+  const handleLogout = () => {
+    Alert.alert(t('auth.logout', '退出登录'), '', [
+      { text: t('common.cancel', '取消'), style: 'cancel' },
+      {
+        text: t('auth.logout', '退出'),
+        style: 'destructive',
+        onPress: async () => {
+          await logout()
+        },
+      },
+    ])
+  }
+
+  const handleChangeLanguage = (code: string) => {
+    i18n.changeLanguage(code)
+  }
+
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      t('profile.deleteAccount', '注销账号'),
+      t('profile.deleteConfirm', '确定注销？数据将在30天后永久删除。'),
+      [
+        { text: t('common.cancel', '取消'), style: 'cancel' },
+        { text: t('common.confirm', '确认'), style: 'destructive', onPress: () => {} },
+      ],
+    )
+  }
+
+  const currentLang = i18n.language ?? 'zh-CN'
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.scroll}>
+      {/* 用户信息 */}
+      <View style={styles.card}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>{(user?.email?.[0] ?? '?').toUpperCase()}</Text>
+        </View>
+        <Text style={styles.email}>{user?.email ?? '--'}</Text>
+        {user?.created_at && (
+          <Text style={styles.memberSince}>
+            {t('profile.memberSince', '注册时间')}: {new Date(user.created_at).toLocaleDateString()}
+          </Text>
+        )}
+      </View>
+
+      {/* 语言设置 */}
+      <View style={styles.card}>
+        <Text style={styles.sectionTitle}>{t('profile.language', '语言')}</Text>
+        <View style={styles.langRow}>
+          {SUPPORTED_LANGUAGES.map((lang) => (
+            <TouchableOpacity
+              key={lang.code}
+              style={[styles.langBtn, currentLang === lang.code && styles.langActive]}
+              onPress={() => handleChangeLanguage(lang.code)}
+            >
+              <Text style={[styles.langText, currentLang === lang.code && styles.langTextActive]}>
+                {lang.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
+
+      {/* 操作 */}
+      <View style={styles.card}>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => router.push('/settings/notifications' as Href)}
+        >
+          <Text style={styles.menuText}>{t('profile.notifications', '消息通知')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.menuItem} onPress={() => {}}>
+          <Text style={styles.menuText}>{t('community.settings', '社区设置')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.menuItem} onPress={() => {}}>
+          <Text style={styles.menuText}>{t('profile.exportData', '导出数据')}</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* 登出 / 注销 */}
+      <View style={[styles.card, { marginTop: 8 }]}>
+        <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
+          <Text style={[styles.menuText, { color: '#F59E0B' }]}>{t('auth.logout', '退出登录')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.menuItem} onPress={handleDeleteAccount}>
+          <Text style={[styles.menuText, { color: '#EF4444' }]}>{t('profile.deleteAccount', '注销账号')}</Text>
+        </TouchableOpacity>
+      </View>
+
+      <Text style={styles.version}>Dream Diary v1.0.0</Text>
+    </ScrollView>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#1a1a2e' },
+  scroll: { padding: 16, paddingBottom: 40 },
+  card: {
+    backgroundColor: '#16213e', borderRadius: 16, padding: 20, marginBottom: 12,
+    borderWidth: 0.5, borderColor: '#2a2a4a',
+  },
+  avatar: {
+    width: 64, height: 64, borderRadius: 32, backgroundColor: '#8B5CF6',
+    justifyContent: 'center', alignItems: 'center', alignSelf: 'center', marginBottom: 12,
+  },
+  avatarText: { color: '#fff', fontSize: 24, fontWeight: '700' },
+  email: { fontSize: 16, fontWeight: '600', color: '#e0e0ff', textAlign: 'center', marginBottom: 4 },
+  memberSince: { fontSize: 12, color: '#6b6b8b', textAlign: 'center' },
+  sectionTitle: { fontSize: 14, fontWeight: '600', color: '#a0a0c0', marginBottom: 12 },
+  langRow: { flexDirection: 'row', gap: 8 },
+  langBtn: {
+    flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: 'center',
+    backgroundColor: '#1a1a2e', borderWidth: 0.5, borderColor: '#2a2a4a',
+  },
+  langActive: { backgroundColor: '#8B5CF6', borderColor: '#8B5CF6' },
+  langText: { fontSize: 13, color: '#a0a0c0', fontWeight: '500' },
+  langTextActive: { color: '#fff' },
+  menuItem: { paddingVertical: 14, borderBottomWidth: 0.5, borderBottomColor: '#2a2a4a' },
+  menuText: { fontSize: 15, color: '#e0e0ff' },
+  version: { fontSize: 12, color: '#4a4a6a', textAlign: 'center', marginTop: 24 },
+})
