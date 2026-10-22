@@ -1,0 +1,19 @@
+[project]
+name = "dream-diary-backend"
+version = "0.1.0"
+description = "Dream Diary backend (milestones 1-3: infrastructure, events, auth & age gate)"
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# B008：FastAPI 依赖注入的标准写法（Depends 在参数默认值中）；
+# BLE001：认证链路有意宽捕获（无效/伪造 token 统一 401，防枚举与防时序）
+ignore = ["B008", "BLE001"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 配置中心{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>配置中心</h1>
+  <span class="muted">按 backend/.env 实际内容只读展示（敏感值掩码）；修改请到「AI 配置」页或编辑 .env 后重启服务</span>
+</header>
+
+<div class="card">
+  <table>
+    <tr><th>配置项</th><th>当前值</th></tr>
+    {% for item in env_entries %}
+      {% if item.kind == 'comment' %}
+      <tr><td colspan="2" class="muted" style="background: #f7f8fb">{{ item.text }}</td></tr>
+      {% else %}
+      <tr>
+        <td class="mono">{{ item.name }}</td>
+        <td class="mono">{{ item.value }}</td>
+      </tr>
+      {% endif %}
+    {% else %}
+    <tr><td colspan="2" class="muted">未找到 .env 文件（请在后端根目录创建 backend/.env）</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<h2>危机转介资源</h2>
+<div class="card">
+  <p class="muted" style="margin-top: 0">按国家码匹配展示给 L2 高风险用户；编辑请谨慎，展示链路受红线 1 监控。</p>
+
+  <div class="ref-form ref-head">
+    <span>国家码</span>
+    <span>地区名</span>
+    <span>资源名称</span>
+    <span>联系方式</span>
+    <span>链接</span>
+    <span>启用</span>
+    <span>操作</span>
+  </div>
+
+  <form method="post" action="/admin/referrals/create" class="ref-form">
+    <input name="country" placeholder="如 US" required maxlength="8" aria-label="国家码">
+    <input name="region_label" placeholder="地区名" required aria-label="地区名">
+    <input name="name" placeholder="资源名称" required aria-label="资源名称">
+    <input name="contact" placeholder="热线号码" required aria-label="联系方式">
+    <input name="url" placeholder="https://..." required aria-label="链接">
+    <span></span>{# 占位：新增默认启用 #}
+    <button type="submit">新增资源</button>
+  </form>
+
+  {% for r in referrals %}
+  <form method="post" action="/admin/referrals/{{ r.id }}" class="ref-form">
+    <input name="country" value="{{ r.country }}" maxlength="8" aria-label="国家码">
+    <input name="region_label" value="{{ r.region_label }}" aria-label="地区名">
+    <input name="name" value="{{ r.name }}" aria-label="资源名称">
+    <input name="contact" value="{{ r.contact }}" aria-label="联系方式">
+    <input name="url" value="{{ r.url }}" aria-label="链接">
+    <label style="font-size: .85rem; white-space: nowrap"><input type="checkbox" name="is_active" {% if r.is_active %}checked{% endif %}> 启用</label>
+    <div style="display: flex; gap: .4rem">
+      <button type="submit" class="ghost">保存</button>
+      <button type="submit" class="danger" formaction="/admin/referrals/{{ r.id }}/delete"
+              onclick="return confirm('确认删除该转介资源？')">删除</button>
+    </div>
+  </form>
+  {% else %}
+  <p class="muted">暂无转介资源</p>
+  {% endfor %}
+</div>
+{% endblock %}

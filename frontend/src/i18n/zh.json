@@ -1,0 +1,725 @@
+{
+  "app": {
+    "name": "Dream Diary",
+    "tagline": "探索你的潜意识世界",
+    "title": "Dream Diary - 记录、解读并探索你的梦境",
+    "updateAvailable": "发现新版本",
+    "updateNow": "立即更新",
+    "installTitle": "安装 Dream Diary",
+    "installHint": "添加到桌面，一键直达你的梦境日记。",
+    "installManualIosHint": "点按「分享」，选择「添加到主屏幕」即可安装。",
+    "installManualMenuHint": "打开浏览器菜单（⋮ 或 ∷），选择「添加到桌面」即可安装。",
+    "installAction": "安装应用",
+    "installDismiss": "以后再说"
+  },
+  "nav": {
+    "home": "首页",
+    "dashboard": "工作台",
+    "community": "社区",
+    "login": "登录",
+    "register": "注册",
+    "logout": "退出登录",
+    "openMenu": "打开导航菜单",
+    "closeMenu": "关闭导航菜单",
+    "language": "语言",
+    "theme": "主题",
+    "settings": "设置",
+    "howItWorks": "工作原理",
+    "themes": {
+      "warm": "暖金",
+      "cool": "冷紫"
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": "记录你的梦境，解锁你的内心",
+      "subtitle": "醒来那一刻就记录梦境，让 AI 揭示潜意识世界中隐藏的模式、符号与情绪。",
+      "ctaPrimary": "开始使用",
+      "ctaSecondary": "登录"
+    },
+    "features": {
+      "title": "为什么选择 Dream Diary？",
+      "items": {
+        "record": {
+          "icon": "🌙",
+          "title": "梦境日记",
+          "description": "醒来后第一时间捕捉每一个梦，快速、无干扰的编辑器。记忆会很快消退，而你的记录不会。"
+        },
+        "insights": {
+          "icon": "🔮",
+          "title": "AI 解读",
+          "description": "我们的 AI 解读梦境中的主题、符号与情绪，提供你可能从未注意到的视角。"
+        },
+        "patterns": {
+          "icon": "📈",
+          "title": "发现规律",
+          "description": "持续追踪重复出现的梦境与情绪趋势，更好地理解你的内心世界。"
+        }
+      }
+    },
+    "steps": {
+      "title": "使用流程",
+      "items": {
+        "one": {
+          "title": "创建账户",
+          "description": "不到一分钟完成注册，立即开启梦境之旅。"
+        },
+        "two": {
+          "title": "记录梦境",
+          "description": "每天清晨趁记忆还鲜活时写下你的梦。"
+        },
+        "three": {
+          "title": "探索洞见",
+          "description": "让 AI 分析你的记录，揭示梦境中隐藏的规律。"
+        }
+      }
+    },
+    "memory": {
+      "title": "记录越久，越懂你",
+      "description": "每一条梦境都会转成向量，存进只属于你的语义记忆。生成新的解读时，系统会先检索你自己的历史记录——记得越多，它能串起的关联就越多。",
+      "link": "了解语义记忆的工作方式"
+    },
+    "cta": {
+      "title": "准备好探索你的梦境了吗？",
+      "subtitle": "今天就加入 Dream Diary——你的潜意识正等待被探索。",
+      "button": "免费开始"
+    }
+  },
+  "footer": {
+    "about": {
+      "title": "Dream Diary",
+      "description": "用 AI 的力量记录、解读并探索你的梦境。"
+    },
+    "network": {
+      "title": "其他站点",
+      "sites": {
+        "reelcube": "智影魔方"
+      }
+    },
+    "legal": {
+      "terms": "用户服务协议",
+      "privacy": "隐私政策"
+    },
+    "copyright": "© {{year}} Dream Diary. 保留所有权利。"
+  },
+  "legal": {
+    "updatedAt": "最后更新：{{date}}",
+    "contactTitle": "联系我们",
+    "contactIntro": "如对本文件有任何疑问或意见，请通过以下邮箱联系我们：",
+    "backHome": "返回首页"
+  },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Dream Diary｜记录越久，越懂你",
+        "description": "带个人语义记忆的梦境日记：每一条梦境都会生成向量，新的解读会检索你自己的历史梦境，记得越久，关联越强。"
+      },
+      "howItWorks": {
+        "title": "语义记忆是怎么工作的｜Dream Diary",
+        "description": "了解 Dream Diary 如何把梦境变成个人语义记忆：向量嵌入、只检索你自己的历史记录、相似度与新近度混合排序。"
+      },
+      "terms": {
+        "title": "用户服务协议｜Dream Diary",
+        "description": "使用 Dream Diary 的条款：账户规则、可接受的使用方式与内容规范。"
+      },
+      "privacy": {
+        "title": "隐私政策｜Dream Diary",
+        "description": "Dream Diary 如何收集、存储与保护你的梦境记录，包括用于生成解读的个人语义记忆。"
+      }
+    }
+  },
+  "register": {
+    "title": "创建你的账户",
+    "subtitle": "三个简单步骤，开启梦境之旅。",
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "stepTitles": {
+      "age": "年龄验证",
+      "account": "账户信息",
+      "consents": "隐私与协议"
+    },
+    "birthYear": {
+      "label": "出生年份",
+      "placeholder": "例如 1995"
+    },
+    "country": {
+      "label": "国家或地区",
+      "placeholder": "选择你的国家或地区"
+    },
+    "continue": "继续",
+    "back": "上一步",
+    "email": {
+      "label": "邮箱",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "密码",
+      "placeholder": "至少 8 个字符"
+    },
+    "confirmPassword": {
+      "label": "确认密码",
+      "placeholder": "再次输入密码"
+    },
+    "consents": {
+      "terms_of_service": {
+        "title": "用户服务协议",
+        "description": "我已阅读并同意<docLink>《用户服务协议》</docLink>。"
+      },
+      "privacy_policy": {
+        "title": "隐私政策",
+        "description": "我已阅读并同意<docLink>《隐私政策》</docLink>，其中说明了我的数据如何存储与保护。"
+      },
+      "age_declaration": {
+        "title": "年龄声明",
+        "description": "我确认我已年满 18 周岁。"
+      }
+    },
+    "submit": "创建账户",
+    "submitting": "正在创建账户...",
+    "success": "账户已创建！请查收邮箱完成验证，然后登录。",
+    "timezoneNote": "已自动检测时区：{{timezone}}",
+    "countries": {
+      "US": "美国",
+      "CA": "加拿大",
+      "GB": "英国",
+      "AU": "澳大利亚",
+      "DE": "德国",
+      "FR": "法国",
+      "JP": "日本",
+      "KR": "韩国",
+      "SG": "新加坡",
+      "IN": "印度",
+      "BR": "巴西",
+      "MX": "墨西哥",
+      "CN": "中国"
+    }
+  },
+  "login": {
+    "title": "欢迎回来",
+    "subtitle": "登录以继续你的梦境之旅。",
+    "email": {
+      "label": "邮箱",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "密码",
+      "placeholder": "你的密码"
+    },
+    "submit": "登录",
+    "submitting": "正在登录...",
+    "noAccount": "还没有账户？",
+    "registerLink": "注册",
+    "pendingVerification": "请先验证邮箱。请查看收件箱中的验证链接。",
+    "invalidCredentials": "邮箱或密码不正确。",
+    "genericError": "出了点问题，请稍后重试。"
+  },
+  "verifyEmail": {
+    "verifying": "正在验证你的邮箱...",
+    "missingToken": "验证链接无效：URL 中没有找到令牌。",
+    "success": "你的邮箱已成功验证！",
+    "successCta": "前往登录",
+    "failed": "邮箱验证失败。链接可能已过期或无效。",
+    "failedCta": "返回登录"
+  },
+  "dashboard": {
+    "welcome": "欢迎，{{email}}",
+    "subtitle": "这是你的专属梦境空间。",
+    "newDream": "记录新梦境",
+    "dreamsTitle": "你的梦境",
+    "dreamCount_other": "{{count}} 个梦境",
+    "loading": "正在加载你的梦境...",
+    "listError": "加载梦境失败。",
+    "retry": "重试",
+    "empty": {
+      "title": "还没有梦境记录",
+      "description": "你的梦境日记正在等待。趁记忆还鲜活，记下第一个梦吧。",
+      "cta": "记录第一个梦境"
+    },
+    "card": {
+      "intensity": "强度",
+      "community": "社区",
+      "private": "私密",
+      "edit": "编辑",
+      "analyze": "解读",
+      "share": "分享",
+      "delete": "删除",
+      "deleteConfirm": "删除这个梦境？此操作无法撤销。",
+      "makeCommunity": "分享到社区",
+      "makePrivate": "设为私密",
+      "moreFragments_other": "还有 {{count}} 个片段",
+      "toggleConfirmCommunity": "将这个梦境匿名分享到社区？你随时可以再设为私密。",
+      "toggleConfirmPrivate": "将这个梦境设为私密？它将从社区信息流中移除。"
+    },
+    "comingSoon": "更多功能将在下一个里程碑推出。",
+    "account": {
+      "title": "数据与隐私",
+      "description": "下载你保存的所有数据副本，或删除你的账户。删除立即生效：你的社区帖子会被移除，分享链接将失效。数据将保留 30 天以便你联系客服，之后被永久清除。",
+      "export": "导出我的数据（JSON）",
+      "exporting": "正在准备导出...",
+      "exportFailed": "导出数据失败，请重试。",
+      "delete": "删除账户",
+      "deleting": "正在删除...",
+      "deleteFailed": "删除账户失败，请重试。",
+      "deleteConfirm": "确定删除你的账户？你的社区帖子将立即被移除，所有分享链接将失效。你的数据将保留 30 天，之后被永久清除。你将在所有设备上被登出。",
+      "deletePrompt": "此操作无法从本页面撤销。输入 DELETE 以确认删除账户。"
+    },
+    "logout": "退出登录",
+    "loggingOut": "正在退出..."
+  },
+  "dreamDetail": {
+    "title": "梦境详情",
+    "fragmentsTitle": "片段记忆",
+    "intensity": "强度",
+    "close": "关闭",
+    "edit": "编辑"
+  },
+  "heatmap": {
+    "title": "梦境热力图",
+    "subtitle": "最近 3 个月，按你的主导情绪着色；点击某天可查看详情。",
+    "legendLess": "少",
+    "legendMore": "多",
+    "loading": "正在加载热力图...",
+    "loadError": "加载热力图失败。",
+    "retry": "重试",
+    "noData": "该时间段还没有梦境记录。记录几个梦来查看你的规律。",
+    "cellTooltip": "{{date}}：{{count}} 个梦境，平均强度 {{avg}}/5，{{emotion}}",
+    "cellAria": "{{date}}，{{count}} 个梦境，{{emotion}}",
+    "dayTitle": "{{date}} 的梦境",
+    "dayTotal_other": "{{count}} 个梦境",
+    "dayEmpty": "这一天没有梦境记录。",
+    "close": "关闭"
+  },
+  "share": {
+    "title": "分享这个梦境",
+    "subtitle": "仅分享模糊化摘要——你的完整原文不会离开你的日记。",
+    "loading": "正在准备你的卡片...",
+    "linkLabel": "公开链接",
+    "copy": "复制链接",
+    "copied": "已复制！",
+    "xText": "昨晚我梦到……",
+    "shareTo": "分享到",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "微博",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "shareWechatMoments": "微信朋友圈",
+    "shareXiaohongshu": "小红书",
+    "shareDouyin": "抖音",
+    "appOnlyHint": "链接已复制，请打开{{app}}粘贴分享。",
+    "redditImageHint": "链接已复制。请在 Reddit 上传卡片图发图片帖，再把链接贴到第一条评论——新号直接发外链帖会被平台风控自动移除。",
+    "nativeShare": "更多选项",
+    "notAllowed": "这个梦境无法分享（高风险或已删除）。",
+    "error": "创建分享链接失败，请重试。",
+    "preview": "卡片预览",
+    "close": "关闭"
+  },
+  "record": {
+    "title": "记录一个梦境",
+    "editTitle": "编辑梦境",
+    "stepOf": "第 {{current}} 步，共 {{total}} 步",
+    "steps": {
+      "emotion": "情绪",
+      "keywords": "关键词",
+      "describe": "描述"
+    },
+    "next": "下一步",
+    "back": "上一步",
+    "submit": "保存梦境",
+    "submitting": "保存中...",
+    "editSubmit": "保存修改",
+    "editSubmitting": "保存中...",
+    "loading": "正在加载梦境...",
+    "editLoadError": "加载梦境失败，请返回工作台重试。",
+    "emotionStep": {
+      "title": "这个梦给你什么感觉？",
+      "subtitle": "选择最贴近梦境的情绪，然后评估它的强烈程度。",
+      "intensityLabel": "强度",
+      "intensityHint": "1 = 非常微弱，5 = 极其强烈",
+      "showMore": "更多",
+      "showLess": "收起"
+    },
+    "emotions": {
+      "happy": "开心",
+      "calm": "平静",
+      "confused": "困惑",
+      "anxious": "焦虑",
+      "sad": "悲伤",
+      "angry": "愤怒",
+      "fearful": "恐惧",
+      "surreal": "超现实",
+      "excited": "兴奋",
+      "grateful": "感激",
+      "loved": "被爱",
+      "proud": "自豪",
+      "lonely": "孤独",
+      "helpless": "无助",
+      "guilty": "内疚",
+      "disgusted": "厌恶",
+      "ashamed": "羞愧",
+      "jealous": "嫉妒",
+      "surprised": "惊讶",
+      "numb": "麻木",
+      "awe": "敬畏",
+      "curious": "好奇",
+      "detached": "疏离",
+      "determined": "坚定"
+    },
+    "keywordStep": {
+      "title": "选择你的关键词",
+      "subtitle": "最多选择 5 个梦中出现的关键词。",
+      "selectedCount": "已选择 {{current}}/5",
+      "limitReached": "最多只能选择 5 个关键词。",
+      "showMore": "更多",
+      "showLess": "收起",
+      "loading": "正在加载关键词...",
+      "empty": "当前没有可用的预置关键词——你可以不选关键词继续。",
+      "remove": "移除",
+      "myTagsLabel": "我常用的关键词",
+      "customLabel": "自定义关键词",
+      "customPlaceholder": "输入你自己的关键词",
+      "customAdd": "添加",
+      "customTooLong": "关键词最多 40 个字符。",
+      "customDuplicate": "这个关键词已经添加过了。",
+      "categories": {
+        "scenario": "情景",
+        "entity": "事物/人物",
+        "setting": "环境/地点"
+      }
+    },
+    "describeStep": {
+      "title": "描述你的梦境",
+      "titleLabel": "标题（可选）",
+      "titlePlaceholder": "给你的梦起个简短的标题",
+      "contentLabel": "梦境描述",
+      "contentPlaceholder": "写下你记得的一切——场景、人物、感受……",
+      "guidedQuestionsTitle": "引导问题",
+      "guidedQuestionsLoading": "正在生成引导问题…",
+      "guidedQuestions": {
+        "who": "梦中出现了谁？",
+        "where": "故事发生在哪里？",
+        "details": "哪些颜色或细节让你印象深刻？",
+        "feelings": "你的感受是如何变化的？"
+      },
+      "fragments": {
+        "title": "片段记忆（可选）",
+        "subtitle": "只记得零散的细节？把它们分开记下来，不必拼成完整的梦。",
+        "textPlaceholder": "用一两句话描述这个片段……",
+        "keywordLabel": "片段关键词（可选）",
+        "keywordPlaceholder": "为这个片段添加关键词",
+        "keywordAdd": "添加",
+        "keywordLimit": "每个片段最多 5 个关键词。",
+        "add": "添加片段",
+        "remove": "删除",
+        "limitReached": "最多添加 20 个片段。"
+      }
+    },
+    "voice": {
+      "label": "或者录制语音",
+      "record": "录音",
+      "stop": "停止",
+      "recording": "录音中 {{time}}",
+      "transcribing": "正在转录你的音频...",
+      "autoStopNote": "录音将在 5 分钟后自动停止。",
+      "permissionDenied": "麦克风访问被拒绝。你仍然可以在下方输入梦境。",
+      "failed": "录音时出了点问题，请重试。",
+      "transcribeFailed": "无法转录你的音频。请重试或改为手动输入。",
+      "unsupported": "当前浏览器不支持语音录音。"
+    },
+    "visibility": {
+      "label": "匿名分享到社区"
+    },
+    "saved": {
+      "title": "梦境已保存",
+      "goToDashboard": "前往工作台",
+      "piiForcedPrivate": "该记录可能包含个人信息，我们已将其设为私密。",
+      "crisisCard": {
+        "title": "危机支持",
+        "care": {
+          "self_harm": "很抱歉你正在经历这些。",
+          "violence": "很抱歉你经历了这些。支持资源随时为你提供。",
+          "trauma": "写下来需要勇气。支持资源随时为你提供。",
+          "distress": "很抱歉你有这样的感受。支持资源随时为你提供。"
+        },
+        "careFallback": "很抱歉你正在经历这些。",
+        "emergencyLine": "如果你正处于危机之中，请拨打当地紧急求助电话。",
+        "gotIt": "知道了",
+        "acknowledged": "已知悉"
+      }
+    },
+    "errors": {
+      "recordTooShort": "梦境需要一段描述、一个片段或至少一个关键词。",
+      "generic": "保存梦境时出了点问题，请重试。"
+    }
+  },
+  "analysis": {
+    "title": "梦境解读",
+    "backToDreams": "返回梦境列表",
+    "untitledDream": "未命名梦境",
+    "versionBadge": "解读 v{{version}}",
+    "processing": {
+      "title": "正在解读你的梦境...",
+      "description": "解读通常需要 1–2 分钟。请保持页面打开，我们会自动更新。",
+      "timedOut": "这次耗时比平时长。",
+      "refresh": "再次检查"
+    },
+    "failed": {
+      "title": "解读未完成",
+      "description": "生成解读时出了点问题。你的梦境完好无损——请重试。",
+      "retry": "重试"
+    },
+    "notFound": "这个梦境不存在或已被删除。",
+    "errors": {
+      "quota": "你已达到今日解读次数上限，请明天再来。",
+      "inProgress": "已有解读正在生成，请稍候。",
+      "generic": "出了点问题，请稍后重试。"
+    },
+    "themes": {
+      "title": "主要主题",
+      "weight": {
+        "low": "轻微",
+        "medium": "显著",
+        "high": "核心"
+      }
+    },
+    "lenses": {
+      "tracks": {
+        "psychology": "心理学视角",
+        "neuroscience": "神经科学视角",
+        "symbolic": "传统象征",
+        "metaphysical": "中国传统玄学"
+      },
+      "psychodynamic": { "label": "精神动力学视角" },
+      "jungian": { "label": "荣格视角" },
+      "cognitive_experiential": { "label": "认知-体验视角" },
+      "neuroscience": { "label": "认知神经科学视角" },
+      "symbolic_zhougong": { "label": "传统象征视角" },
+      "astrology": { "label": "星象象征视角" },
+      "metaphysical_wuxing": { "label": "五行学说视角" },
+      "metaphysical_bagua": { "label": "八卦象数视角" },
+      "confidence": {
+        "low": "推测",
+        "medium": "可能",
+        "high": "明确"
+      },
+      "source": "来源"
+    },
+    "symbols": {
+      "title": "梦中的符号",
+      "personal": "在你的梦中",
+      "cultural": "传统观点",
+      "sourceNote": "传统民俗象征的现代化解读——并非权威判断。"
+    },
+    "fortune": {
+      "title": "运势提示",
+      "tone": {
+        "positive": "积极",
+        "neutral": "中性",
+        "caution": "注意"
+      },
+      "areas": {
+        "emotion": "情绪",
+        "relationship": "人际关系",
+        "career": "事业",
+        "health_lifestyle": "健康与生活方式",
+        "wealth": "财运"
+      },
+      "timeframe": "时间窗口"
+    },
+    "wakingLife": {
+      "title": "与现实生活的联系"
+    },
+    "questions": {
+      "title": "值得思考的问题"
+    },
+    "feedback": {
+      "title": "这次解读对你有帮助吗？",
+      "yes": "有帮助",
+      "no": "没什么帮助",
+      "reasonTitle": "哪里没有说到点上？",
+      "reasons": {
+        "wrong_tone": "语气不对",
+        "inaccurate": "与我的梦境不符",
+        "too_generic": "太笼统",
+        "nonsense": "胡说八道",
+        "too_mystical": "太玄乎",
+        "no_actionable": "缺乏具体建议",
+        "other": "其他"
+      },
+      "thanks": "谢谢——你的反馈帮助我们改进。"
+    },
+    "followUp": {
+      "title": "追问一个问题",
+      "subtitle": "继续关于这个梦境的对话。你的提问保持私密。",
+      "placeholder": "向你的梦境提问...",
+      "send": "发送",
+      "sending": "发送中...",
+      "thinking": "思考中...",
+      "errors": {
+        "unavailable": "解读服务暂时不可用。你的问题已保存，请稍后再试。",
+        "safety": "你的问题无法按原文回答。请换个说法重试。",
+        "rateLimited": "你提问得太快了，请稍等片刻再试。",
+        "notReady": "该解读还未准备好回答问题。",
+        "generic": "出了点问题，请重试。"
+      }
+    },
+    "regenerate": "重新生成解读",
+    "regenerating": "重新生成中...",
+    "disclaimerTitle": "关于这次解读",
+    "disclaimer": "本解读仅供自我探索与娱乐参考，不构成医疗、心理、法律或财务建议，也不对任何未来事件作出保证。",
+    "languageMismatch": "这段解读的生成语言与你当前的界面语言不同。",
+    "regenerateInLanguage": "用当前语言重新生成",
+    "stale": "梦境内容在解读生成后已被编辑，这段解读可能不再反映最新内容。",
+    "footer": {
+      "model": "由 {{model}} 生成"
+    }
+  },
+  "community": {
+    "title": "梦境社区",
+    "subtitle": "探索匿名分享的梦境卡片——永远匿名。",
+    "alias": "匿名梦友 #{{number}}",
+    "settings": "社区设置",
+    "tabs": {
+      "latest": "最新",
+      "mostLiked": "最受欢迎",
+      "favorites": "我的收藏"
+    },
+    "loading": "正在加载社区信息流...",
+    "listError": "加载社区信息流失败。",
+    "retry": "重试",
+    "empty": "这里还没有分享的梦境。记录你自己的梦并选择“匿名分享到社区”。",
+    "emptyFiltered": "没有符合该关键词的分享梦境。",
+    "emptyFavorites": "你还没有收藏任何梦境。打开卡片点击 ☆ 收藏，就会保存到这里。",
+    "tagFilter": "关键词",
+    "clearFilter": "清除关键词",
+    "pagination": {
+      "prev": "上一页",
+      "next": "下一页",
+      "status": "第 {{page}} 页 · 共 {{total}} 张卡片"
+    },
+    "card": {
+      "resonance_other": "{{count}} 位做梦者做过类似的梦",
+      "like": "点赞",
+      "liked": "已点赞",
+      "favorite": "收藏",
+      "favorited": "已收藏",
+      "comments": "评论",
+      "report": "举报",
+      "intensity": "强度",
+      "openDetail": "打开卡片"
+    },
+    "detail": {
+      "close": "关闭",
+      "commentsTitle": "评论（{{count}}）",
+      "commentEmpty": "还没有评论。说点鼓励的话吧——身份保持匿名。",
+      "commentPlaceholder": "写一句鼓励的评论...",
+      "commentSubmit": "发送",
+      "commentSubmitting": "发送中...",
+      "commentPendingNotice": "你的评论正在审核中，暂时隐藏。审核通过后将会显示。",
+      "commentFailed": "发表评论失败，请重试。",
+      "commentsFailed": "加载评论失败。",
+      "reportComment": "举报这条评论"
+    },
+    "report": {
+      "title": "举报这条{{target}}",
+      "targetCard": "卡片",
+      "targetComment": "评论",
+      "reasonLabel": "你为什么要举报它？",
+      "reasons": {
+        "spam": "垃圾信息或广告",
+        "abuse": "辱骂或骚扰",
+        "sexual_content": "色情内容",
+        "violence": "暴力或自残",
+        "privacy": "包含隐私信息",
+        "other": "其他"
+      },
+      "detailLabel": "补充说明（可选）",
+      "detailPlaceholder": "其他审核团队需要了解的信息...",
+      "submit": "提交举报",
+      "submitting": "提交中...",
+      "cancel": "取消",
+      "success": "举报已收到，审核团队会尽快处理。",
+      "duplicate": "你已经举报过这条内容。",
+      "failed": "提交举报失败，请重试。"
+    },
+    "settingsPanel": {
+      "title": "社区设置",
+      "close": "关闭",
+      "defaultPublic": "新梦境默认分享到社区",
+      "defaultPublicNoteOn": "新梦境将匿名分享，除非你在单条记录中选择不分享。之后关闭此开关也会撤下当前已分享的梦境。",
+      "defaultPublicNoteOff": "新梦境默认保持私密，当前已分享的梦境已被撤下。你仍可在记录时单独分享。",
+      "anonymousAlias": "你的社区别名",
+      "aliasRotates": "每 30 天自动轮换。",
+      "save": "保存",
+      "saving": "保存中...",
+      "saved": "设置已保存。",
+      "failed": "保存设置失败，请重试。"
+    }
+  },
+  "tags": {
+    "preset": {
+      "falling": "坠落",
+      "flying": "飞翔",
+      "being chased": "被追赶",
+      "teeth falling out": "牙齿脱落",
+      "being late": "迟到",
+      "taking an exam": "参加考试",
+      "drowning": "溺水",
+      "losing something": "丢失东西",
+      "meeting a celebrity": "遇见名人",
+      "driving": "开车",
+      "getting married": "结婚",
+      "pregnancy": "怀孕",
+      "death of a loved one": "亲人离世",
+      "arguing": "争吵",
+      "hiding": "躲藏",
+      "swimming": "游泳",
+      "climbing": "攀爬",
+      "stranger": "陌生人",
+      "family member": "家人",
+      "ex-partner": "前任伴侣",
+      "animal": "动物",
+      "snake": "蛇",
+      "spider": "蜘蛛",
+      "dog": "狗",
+      "cat": "猫",
+      "baby": "婴儿",
+      "crowd": "人群",
+      "friend": "朋友",
+      "doctor": "医生",
+      "mirror": "镜子",
+      "key": "钥匙",
+      "water": "水",
+      "ocean": "海洋",
+      "forest": "森林",
+      "house": "房子",
+      "school": "学校",
+      "city": "城市",
+      "hospital": "医院",
+      "dark room": "黑暗的房间",
+      "sky": "天空",
+      "bridge": "桥",
+      "mountain": "山",
+      "beach": "海滩",
+      "office": "办公室",
+      "cave": "洞穴",
+      "weightless": "失重",
+      "paralyzed": "无法动弹",
+      "lucid": "清醒梦"
+    }
+  },
+  "errors": {
+    "ageGate": "你必须年满 18 周岁才能使用 Dream Diary。",
+    "invalidBirthYear": "请输入有效的出生年份。",
+    "countryRequired": "请选择你的国家或地区。",
+    "emailInvalid": "请输入有效的邮箱地址。",
+    "passwordShort": "密码至少需要 8 个字符。",
+    "passwordMismatch": "两次输入的密码不一致。",
+    "emailTaken": "该邮箱已被注册。请尝试登录。",
+    "consentsRequired": "必须同意全部三项协议才能创建账户。",
+    "generic": "出了点问题，请稍后重试。"
+  }
+}

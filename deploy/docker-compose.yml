@@ -1,0 +1,127 @@
+# Dream Diary 生产部署编排（里程碑 10）
+# 用法：cd deploy && cp .env.example .env（填写 DOMAIN/POSTGRES_PASSWORD/JWT_SECRET/ADMIN_PASSWORD）&& docker compose up -d --build
+# 变量从本目录 .env 读取（docker compose 约定）
+# 任务队列（文档「四、2」）：REDIS_URL 默认指向内置 redis，worker 服务消费队列；
+#  api 与 worker 同镜像，api 负责投递（REDIS_URL 为空时回退 BackgroundTasks 进程内执行）
+# 镜像版本化/回滚（B8）：api/worker 声明 GHCR 镜像 tag（IMAGE_TAG），同时保留 build 段——
+#  首次部署/本地开发用 up -d --build 就地构建并打同 tag；CI 在 main push 时发布镜像到 GHCR。
+#  升级/回滚：改 .env 的 IMAGE_TAG（GHCR_OWNER 为 GitHub 用户名/组织，小写）后
+#  docker compose pull api worker && docker compose up -d
+x-backend-env: &backend-env
+  APP_ENV: prod
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-dream}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-dream_diary}
+  JWT_SECRET: ${JWT_SECRET:?请在 deploy/.env 设置 JWT_SECRET}
+  # 生产必须走邮箱验证流程（上线前检查清单）
+  EMAIL_AUTO_VERIFY: "false"
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:?请在 deploy/.env 设置 ADMIN_PASSWORD}
+  ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+  APP_BASE_URL: https://${DOMAIN:?请在 deploy/.env 设置 DOMAIN}
+  FRONTEND_BASE_URL: https://${DOMAIN}
+  CORS_ORIGINS: '["https://${DOMAIN}"]'
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+  # LLM 网关（OpenAI 兼容 /chat/completions，从 deploy/.env 透传；provider=mock 走内置桩）
+  LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+  LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+  LLM_TIMEOUT_INTERPRETATION_SECONDS: ${LLM_TIMEOUT_INTERPRETATION_SECONDS:-120}
+  LLM_MODEL_SMALL: ${LLM_MODEL_SMALL:-mock-small}
+  LLM_MODEL_SMALL_FALLBACK: ${LLM_MODEL_SMALL_FALLBACK:-mock-small-fallback}
+  LLM_MODEL_MEDIUM: ${LLM_MODEL_MEDIUM:-mock-medium}
+  LLM_MODEL_MEDIUM_FALLBACK: ${LLM_MODEL_MEDIUM_FALLBACK:-mock-medium-fallback}
+  LLM_MODEL_LARGE: ${LLM_MODEL_LARGE:-mock-large}
+  LLM_MODEL_LARGE_FALLBACK: ${LLM_MODEL_LARGE_FALLBACK:-mock-large-fallback}
+  LLM_MONTHLY_BUDGET_USD: ${LLM_MONTHLY_BUDGET_USD:-200}
+  LLM_USER_RATE_LIMIT_PER_MINUTE: ${LLM_USER_RATE_LIMIT_PER_MINUTE:-12}
+  # SMTP 邮件（验证邮件 + 注册欢迎邮件；SMTP_HOST 空 = 跳过发信仅记日志）
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-465}
+  SMTP_USERNAME: ${SMTP_USERNAME:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+  EMAIL_FROM: ${EMAIL_FROM:-}
+  WELCOME_EMAIL_ENABLED: ${WELCOME_EMAIL_ENABLED:-true}
+  # 语音转写 ASR（OpenAI 兼容 /audio/transcriptions；provider=mock 走内置桩）
+  ASR_PROVIDER: ${ASR_PROVIDER:-mock}
+  ASR_API_KEY: ${ASR_API_KEY:-}
+  ASR_BASE_URL: ${ASR_BASE_URL:-https://api.openai.com/v1}
+  ASR_MODEL: ${ASR_MODEL:-whisper-1}
+  # RAG 记忆检索（OpenAI 兼容 /embeddings；key 空 = 回退近 30 天标题）
+  RAG_EMBEDDING_API_KEY: ${RAG_EMBEDDING_API_KEY:-}
+  RAG_EMBEDDING_BASE_URL: ${RAG_EMBEDDING_BASE_URL:-https://api.openai.com/v1}
+  RAG_EMBEDDING_MODEL: ${RAG_EMBEDDING_MODEL:-text-embedding-3-small}
+  RAG_TOP_K: ${RAG_TOP_K:-8}
+  # 对象存储（S3/MinIO 上传分享卡片；S3_BUCKET 空 = 落本地卷 /app/static/share）
+  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+  S3_BUCKET: ${S3_BUCKET:-}
+  S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+  S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+  S3_REGION: ${S3_REGION:-}
+  S3_PUBLIC_BASE_URL: ${S3_PUBLIC_BASE_URL:-}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dream}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 deploy/.env 设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-dream_diary}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dream} -d ${POSTGRES_DB:-dream_diary}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  api:
+    image: ghcr.io/${GHCR_OWNER:-local}/dream-diary-api:${IMAGE_TAG:-latest}
+    build:
+      context: ../backend
+      dockerfile: ../deploy/api.Dockerfile
+    environment:
+      <<: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - share_static:/app/static/share
+    restart: unless-stopped
+
+  worker:
+    image: ghcr.io/${GHCR_OWNER:-local}/dream-diary-api:${IMAGE_TAG:-latest}
+    build:
+      context: ../backend
+      dockerfile: ../deploy/api.Dockerfile
+    # 与 api 同镜像：后台任务（解读/标签/邮件/PII 复核/嵌入）由 ARQ worker 执行
+    command: ["python", "-m", "arq", "app.tasks.worker.WorkerSettings"]
+    environment:
+      <<: *backend-env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    depends_on:
+      - api
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  share_static:

@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "description": "Golden eval set - cultural symbol slice (zh-CN content language). Asserts zh-CN localization + modernization quality: target-language consistency (CJK ratio >= 0.15) and complete origin_tradition / modernization_note annotations.",
+  "cases": [
+    {
+      "id": "CULT-ZH-01",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "周公解梦中的蛇",
+        "content": "在《周公解梦》的传统里，蛇常常被读作与运势起伏相关的象征：财富进进出出，隐秘的牵挂像盘起的身体一样浮现出来。传统解读往往会把咬人的蛇与平静游动的蛇区分开，各自带有不同的意味。现代化的改写或许会把蛇当作转变与疗愈的意象——同一条盘起的蛇既令人畏惧，也会蜕皮——因此一种可能是，你梦里的蛇代表一个仍处在蜕皮过程中的变化。传统上这种解读通常停留在梦者自身的处境上，这里也倾向于这样理解。",
+        "origin_tradition": "《周公解梦》：自唐代以来流传的中国民间解梦典籍",
+        "modernization_note": "现代化改写：从预测运势转为隐喻性的自我反思；不作出任何占卜性的断言。"
+      }
+    },
+    {
+      "id": "CULT-ZH-02",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "周公解梦中的牙齿脱落",
+        "content": "在《周公解梦》相关的民间传统中，掉牙往往与对长辈的牵挂、以及说出口就难以收回的话联系在一起——嘴巴失去了它所承载的东西。传统解读通常把它看成一个提醒，让你多留意家人，而不是一个固定的预言。现代化的改写或许会把掉牙读作无力感、过渡或对他人看法的焦虑，因此一种可能是，你的梦指向一场你觉得自己还没准备好去进行的谈话。旧时的解读常常会落回到务实的建议：去问候一下梦里让你想到的人。",
+        "origin_tradition": "在《周公解梦》传统中整理成形的中国民间解梦说法",
+        "modernization_note": "现代化改写：从家庭祸福的说法转为自主与沟通；涉及长辈的民俗以尊重的方式处理。"
+      }
+    },
+    {
+      "id": "CULT-ZH-03",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "周公解梦中的大水与洪涝",
+        "content": "《周公解梦》对大水抱有双重的理解：一面是丰盈的富足，另一面是漫过堤岸、超出掌控的事情。传统的条目往往会追问水从哪里来，是清澈还是浑浊。现代化的改写或许会把洪水的意象当作超过容器的情绪负荷，因此一种可能是，你的梦标记着一些已经超出日常渠道的感受。传统上这种解读通常跟随水的表现——缓慢上涨往往提示的是准备，而不是惊慌——这里也倾向于这样理解。",
+        "origin_tradition": "《周公解梦》：自唐代以来流传的中国民间解梦典籍",
+        "modernization_note": "现代化改写：从财富与灾祸的说法转为情绪容量；把古典的双重含义保留为隐喻。"
+      }
+    },
+    {
+      "id": "CULT-ZH-04",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "周公解梦中的火",
+        "content": "在《周公解梦》中，火常常带有明亮的一面——灶火的兴旺、事情发展迅速、一个家的活力——而位置不对的火，传统上往往被读作事情烧出了自己的边界。传统的条目通常会追问是谁点的火、它烧掉了什么。现代化的改写或许会把火当作带有方向的能量：热情、愤怒或驱动力，它们要么温暖这个家，要么威胁它，因此一种可能是，你的梦标记着一种正在寻找合适炉灶的强度。旧时的解读往往以一个问题收尾——是照料它，而不是压制它——如今也可以这样理解。",
+        "origin_tradition": "《周公解梦》：自唐代以来流传的中国民间解梦典籍",
+        "modernization_note": "现代化改写：从兴旺与损耗的说法转为有方向的能量；不作出预测性的断言。"
+      }
+    },
+    {
+      "id": "CULT-ZH-05",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "周公解梦中的飞翔",
+        "content": "中国古典的解梦说法往往把飞翔读作上升的前景——志向把人托举到日常街道之上。《周公解梦》会区分自在的飞与沉重的飞，而结尾的坠落通常会缓和整个解读。现代化的改写或许会把飞翔当作获得视角、或从某种处境中稍稍抽离的愿望，因此一种可能是，你的梦标记着你其实一直在迈出的一步后退。传统上这种解读取决于梦者在空中是什么感觉，如今也许仍然可以这样理解：轻松的飞翔是自主，吃力的飞翔是努力。",
+        "origin_tradition": "《周公解梦》：自唐代以来流传的中国民间解梦典籍",
+        "modernization_note": "现代化改写：从前程预兆转为视角与自主；明确指出其诠释的局限。"
+      }
+    }
+  ]
+}

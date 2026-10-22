@@ -1,0 +1,729 @@
+{
+  "app": {
+    "name": "Dream Diary",
+    "tagline": "Explore your subconscious world",
+    "title": "Dream Diary - Record, Analyze and Explore Your Dreams",
+    "updateAvailable": "A new version is available",
+    "updateNow": "Refresh now",
+    "installTitle": "Install Dream Diary",
+    "installHint": "Add Dream Diary to your desktop for one-tap access.",
+    "installManualIosHint": "Tap Share, then \"Add to Home Screen\" to install.",
+    "installManualMenuHint": "Open the browser menu (⋮ or ∷), then choose \"Add to Home screen\".",
+    "installAction": "Install",
+    "installDismiss": "Not now"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "community": "Community",
+    "login": "Log In",
+    "register": "Sign Up",
+    "logout": "Log Out",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "language": "Language",
+    "theme": "Theme",
+    "settings": "Settings",
+    "howItWorks": "How It Works",
+    "themes": {
+      "warm": "Warm Gold",
+      "cool": "Cool Purple"
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": "Record Your Dreams, Unlock Your Mind",
+      "subtitle": "Capture your dreams the moment you wake up, and let AI reveal the hidden patterns, symbols and emotions within your subconscious world.",
+      "ctaPrimary": "Get Started",
+      "ctaSecondary": "Log In"
+    },
+    "features": {
+      "title": "Why Dream Diary?",
+      "items": {
+        "record": {
+          "icon": "🌙",
+          "title": "Dream Journal",
+          "description": "Capture every dream right after waking with a fast, distraction-free editor. Your memories fade quickly — your records won't."
+        },
+        "insights": {
+          "icon": "🔮",
+          "title": "AI Analysis",
+          "description": "Our AI interprets themes, symbols and emotions in your dreams, offering perspectives you might never notice on your own."
+        },
+        "patterns": {
+          "icon": "📈",
+          "title": "Pattern Discovery",
+          "description": "Track recurring dreams and emotional trends over time to better understand your inner world."
+        }
+      }
+    },
+    "steps": {
+      "title": "How It Works",
+      "items": {
+        "one": {
+          "title": "Create Your Account",
+          "description": "Sign up in under a minute and start your dream journey right away."
+        },
+        "two": {
+          "title": "Record Your Dreams",
+          "description": "Write down your dreams each morning while the details are still fresh."
+        },
+        "three": {
+          "title": "Explore Insights",
+          "description": "Let AI analyze your entries and reveal the patterns hidden in your dreams."
+        }
+      }
+    },
+    "memory": {
+      "title": "The Longer You Record, the Better It Knows You",
+      "description": "Every dream you save becomes a vector in your own private semantic memory. When a new reading is generated, it searches your past entries first — so the more you record, the more connections it can surface.",
+      "link": "See how the memory works"
+    },
+    "cta": {
+      "title": "Ready to Explore Your Dreams?",
+      "subtitle": "Join Dream Diary today — your subconscious is waiting to be discovered.",
+      "button": "Get Started Free"
+    }
+  },
+  "footer": {
+    "about": {
+      "title": "Dream Diary",
+      "description": "Record, analyze and explore your dreams with the power of AI."
+    },
+    "network": {
+      "title": "Other Sites",
+      "sites": {
+        "reelcube": "ReelCube"
+      }
+    },
+    "legal": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy"
+    },
+    "copyright": "© {{year}} Dream Diary. All rights reserved."
+  },
+  "legal": {
+    "updatedAt": "Last updated: {{date}}",
+    "contactTitle": "Contact Us",
+    "contactIntro": "If you have any questions or comments about this document, please contact us at:",
+    "backHome": "Back to home"
+  },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Dream Diary - The Longer You Record, the Better It Knows You",
+        "description": "A dream journal with personal semantic memory: every entry is embedded as a vector so new readings retrieve your own past dreams and grow more connected over time."
+      },
+      "howItWorks": {
+        "title": "How Dream Diary's Semantic Memory Works - Dream Diary",
+        "description": "How Dream Diary turns your dreams into personal semantic memory: vector embeddings, retrieval over your own past entries, and blended similarity and recency ranking."
+      },
+      "terms": {
+        "title": "Terms of Service - Dream Diary",
+        "description": "The terms that govern your use of Dream Diary, including account rules, acceptable use and content guidelines."
+      },
+      "privacy": {
+        "title": "Privacy Policy - Dream Diary",
+        "description": "How Dream Diary collects, stores and protects your dream entries, including the personal semantic memory used to generate interpretations."
+      }
+    }
+  },
+  "register": {
+    "title": "Create Your Account",
+    "subtitle": "Three quick steps and your dream journey begins.",
+    "stepOf": "Step {{current}} of {{total}}",
+    "stepTitles": {
+      "age": "Age Verification",
+      "account": "Account Details",
+      "consents": "Privacy & Agreements"
+    },
+    "birthYear": {
+      "label": "Year of Birth",
+      "placeholder": "e.g. 1995"
+    },
+    "country": {
+      "label": "Country or Region",
+      "placeholder": "Select your country"
+    },
+    "continue": "Continue",
+    "back": "Back",
+    "email": {
+      "label": "Email",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "At least 8 characters"
+    },
+    "confirmPassword": {
+      "label": "Confirm Password",
+      "placeholder": "Re-enter your password"
+    },
+    "consents": {
+      "terms_of_service": {
+        "title": "Terms of Service",
+        "description": "I have read and agree to the <docLink>Terms of Service</docLink>."
+      },
+      "privacy_policy": {
+        "title": "Privacy Policy",
+        "description": "I have read and agree to the <docLink>Privacy Policy</docLink>, which explains how my data is stored and protected."
+      },
+      "age_declaration": {
+        "title": "Age Declaration",
+        "description": "I confirm that I am at least 18 years old."
+      }
+    },
+    "submit": "Create Account",
+    "submitting": "Creating account...",
+    "success": "Account created! Please check your inbox to verify your email, then log in.",
+    "timezoneNote": "Time zone detected automatically: {{timezone}}",
+    "countries": {
+      "US": "United States",
+      "CA": "Canada",
+      "GB": "United Kingdom",
+      "AU": "Australia",
+      "DE": "Germany",
+      "FR": "France",
+      "JP": "Japan",
+      "KR": "South Korea",
+      "SG": "Singapore",
+      "IN": "India",
+      "BR": "Brazil",
+      "MX": "Mexico",
+      "CN": "China"
+    }
+  },
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Log in to continue your dream journey.",
+    "email": {
+      "label": "Email",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "Your password"
+    },
+    "submit": "Log In",
+    "submitting": "Logging in...",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Sign up",
+    "pendingVerification": "Please verify your email first. Check your inbox for the verification link.",
+    "invalidCredentials": "Incorrect email or password.",
+    "genericError": "Something went wrong. Please try again later."
+  },
+  "verifyEmail": {
+    "verifying": "Verifying your email...",
+    "missingToken": "Verification link is invalid: no token found in the URL.",
+    "success": "Your email has been verified successfully!",
+    "successCta": "Go to Log In",
+    "failed": "Email verification failed. The link may have expired or is invalid.",
+    "failedCta": "Back to Log In"
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{email}}",
+    "subtitle": "This is your personal dream space.",
+    "newDream": "New dream",
+    "dreamsTitle": "Your dreams",
+    "dreamCount_one": "{{count}} dream",
+    "dreamCount_other": "{{count}} dreams",
+    "loading": "Loading your dreams...",
+    "listError": "Failed to load your dreams.",
+    "retry": "Retry",
+    "empty": {
+      "title": "No dreams yet",
+      "description": "Your dream journal is waiting. Capture your first dream while the memory is still fresh.",
+      "cta": "Record your first dream"
+    },
+    "card": {
+      "intensity": "Intensity",
+      "community": "Community",
+      "private": "Private",
+      "edit": "Edit",
+      "analyze": "Interpret",
+      "share": "Share",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this dream? This action cannot be undone.",
+      "makeCommunity": "Share to community",
+      "makePrivate": "Make private",
+      "moreFragments_one": "{{count}} more fragment",
+      "moreFragments_other": "{{count}} more fragments",
+      "toggleConfirmCommunity": "Share this dream to the community anonymously? You can make it private again anytime.",
+      "toggleConfirmPrivate": "Make this dream private? It will be removed from the community feed."
+    },
+    "comingSoon": "More features coming in the next milestone.",
+    "account": {
+      "title": "Data & privacy",
+      "description": "Download a copy of everything you've saved, or delete your account. Deletion takes effect immediately: your community posts are removed and share links stop working. Data is retained for 30 days in case you contact support, then permanently erased.",
+      "export": "Export my data (JSON)",
+      "exporting": "Preparing export...",
+      "exportFailed": "Failed to export your data. Please try again.",
+      "delete": "Delete account",
+      "deleting": "Deleting...",
+      "deleteFailed": "Failed to delete your account. Please try again.",
+      "deleteConfirm": "Delete your account? Your community posts will be removed immediately and all share links will stop working. Your data is kept for 30 days, then permanently erased. You will be logged out on all devices.",
+      "deletePrompt": "This is irreversible from this page. Type DELETE to confirm account deletion."
+    },
+    "logout": "Log Out",
+    "loggingOut": "Logging out..."
+  },
+  "dreamDetail": {
+    "title": "Dream details",
+    "fragmentsTitle": "Dream fragments",
+    "intensity": "Intensity",
+    "close": "Close",
+    "edit": "Edit"
+  },
+  "heatmap": {
+    "title": "Dream heatmap",
+    "subtitle": "Last 3 months, colored by your dominant emotion; click a day to drill in.",
+    "legendLess": "Less",
+    "legendMore": "More",
+    "loading": "Loading heatmap...",
+    "loadError": "Failed to load heatmap.",
+    "retry": "Retry",
+    "noData": "No dreams in this period yet. Record a few to see your patterns.",
+    "cellTooltip": "{{date}}: {{count}} dreams, avg intensity {{avg}}/5, {{emotion}}",
+    "cellAria": "{{date}}, {{count}} dreams, {{emotion}}",
+    "dayTitle": "Dreams on {{date}}",
+    "dayTotal_one": "{{count}} dream",
+    "dayTotal_other": "{{count}} dreams",
+    "dayEmpty": "No dreams on this day.",
+    "close": "Close"
+  },
+  "share": {
+    "title": "Share this dream",
+    "subtitle": "A blurred summary only — your full text never leaves your journal.",
+    "loading": "Preparing your card...",
+    "linkLabel": "Public link",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "xText": "Last night I dreamed...",
+    "shareTo": "Share to",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "Weibo",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "shareWechatMoments": "WeChat Moments",
+    "shareXiaohongshu": "Xiaohongshu",
+    "shareDouyin": "Douyin",
+    "appOnlyHint": "Link copied. Open {{app}} and paste it to share.",
+    "redditImageHint": "Link copied. Post the card image on Reddit as an image post, then paste the link in the first comment — a bare link post from a new account gets auto-removed.",
+    "nativeShare": "More options",
+    "notAllowed": "This dream can't be shared (high-risk or removed).",
+    "error": "Couldn't create the share link. Please try again.",
+    "preview": "Card preview",
+    "close": "Close"
+  },
+  "record": {
+    "title": "Record a dream",
+    "editTitle": "Edit dream",
+    "stepOf": "Step {{current}} of {{total}}",
+    "steps": {
+      "emotion": "Emotion",
+      "keywords": "Keywords",
+      "describe": "Describe"
+    },
+    "next": "Next",
+    "back": "Back",
+    "submit": "Save dream",
+    "submitting": "Saving...",
+    "editSubmit": "Save changes",
+    "editSubmitting": "Saving...",
+    "loading": "Loading dream...",
+    "editLoadError": "Couldn't load this dream. Please go back to the dashboard and try again.",
+    "emotionStep": {
+      "title": "How did the dream feel?",
+      "subtitle": "Pick the emotion that best matches your dream, then rate how strong it was.",
+      "intensityLabel": "Intensity",
+      "intensityHint": "1 = very faint, 5 = overwhelming",
+      "showMore": "More",
+      "showLess": "Less"
+    },
+    "emotions": {
+      "happy": "Happy",
+      "calm": "Calm",
+      "confused": "Confused",
+      "anxious": "Anxious",
+      "sad": "Sad",
+      "angry": "Angry",
+      "fearful": "Fearful",
+      "surreal": "Surreal",
+      "excited": "Excited",
+      "grateful": "Grateful",
+      "loved": "Loved",
+      "proud": "Proud",
+      "lonely": "Lonely",
+      "helpless": "Helpless",
+      "guilty": "Guilty",
+      "disgusted": "Disgusted",
+      "ashamed": "Ashamed",
+      "jealous": "Jealous",
+      "surprised": "Surprised",
+      "numb": "Numb",
+      "awe": "Awe",
+      "curious": "Curious",
+      "detached": "Detached",
+      "determined": "Determined"
+    },
+    "keywordStep": {
+      "title": "Pick your keywords",
+      "subtitle": "Choose up to 5 keywords that appeared in your dream.",
+      "selectedCount": "Selected {{current}}/5",
+      "limitReached": "You can select up to 5 keywords.",
+      "showMore": "More",
+      "showLess": "Show less",
+      "loading": "Loading keywords...",
+      "empty": "No preset keywords are available right now — you can continue without them.",
+      "remove": "Remove",
+      "myTagsLabel": "Your frequent keywords",
+      "customLabel": "Custom keyword",
+      "customPlaceholder": "Type your own keyword",
+      "customAdd": "Add",
+      "customTooLong": "Keywords can be up to 40 characters.",
+      "customDuplicate": "You've already added this keyword.",
+      "categories": {
+        "scenario": "Scenario",
+        "entity": "Things & People",
+        "setting": "Environment & Places"
+      }
+    },
+    "describeStep": {
+      "title": "Describe your dream",
+      "titleLabel": "Title (optional)",
+      "titlePlaceholder": "Give your dream a short title",
+      "contentLabel": "Dream description",
+      "contentPlaceholder": "Write down everything you remember — scenes, people, feelings...",
+      "guidedQuestionsTitle": "Guiding questions",
+      "guidedQuestionsLoading": "Generating guiding questions…",
+      "guidedQuestions": {
+        "who": "Who appeared in your dream?",
+        "where": "Where did it take place?",
+        "details": "Which colors or details stand out?",
+        "feelings": "How did your feelings shift?"
+      },
+      "fragments": {
+        "title": "Fragments (optional)",
+        "subtitle": "Only remember scattered details? Jot each one down separately — no need to piece together the whole dream.",
+        "textPlaceholder": "Describe this fragment in a sentence or two...",
+        "keywordLabel": "Fragment keywords (optional)",
+        "keywordPlaceholder": "Add keywords for this fragment",
+        "keywordAdd": "Add",
+        "keywordLimit": "You can add up to 5 keywords per fragment.",
+        "add": "Add fragment",
+        "remove": "Remove",
+        "limitReached": "You can add up to 20 fragments."
+      }
+    },
+    "voice": {
+      "label": "Or record your voice",
+      "record": "Record",
+      "stop": "Stop",
+      "recording": "Recording {{time}}",
+      "transcribing": "Transcribing your audio...",
+      "autoStopNote": "Recording stops automatically after 5 minutes.",
+      "permissionDenied": "Microphone access was denied. You can still type your dream below.",
+      "failed": "Something went wrong while recording. Please try again.",
+      "transcribeFailed": "We couldn't transcribe your audio. Please try again or type instead.",
+      "unsupported": "Voice recording is not supported in this browser."
+    },
+    "visibility": {
+      "label": "Share to community anonymously"
+    },
+    "saved": {
+      "title": "Dream saved",
+      "goToDashboard": "Go to dashboard",
+      "piiForcedPrivate": "We made this entry private because it may contain personal information.",
+      "crisisCard": {
+        "title": "Crisis support",
+        "care": {
+          "self_harm": "We're sorry you're going through this.",
+          "violence": "We're sorry you went through this. Support is available for you.",
+          "trauma": "It takes courage to write this down. Support is available for you.",
+          "distress": "We're sorry you're feeling this way. Support is available for you."
+        },
+        "careFallback": "We're sorry you're going through this.",
+        "emergencyLine": "If you are in crisis, call your local emergency number.",
+        "gotIt": "Got it",
+        "acknowledged": "Acknowledged"
+      }
+    },
+    "errors": {
+      "recordTooShort": "Your dream needs a description, a fragment, or at least one keyword.",
+      "generic": "Something went wrong while saving your dream. Please try again."
+    }
+  },
+  "analysis": {
+    "title": "Dream interpretation",
+    "backToDreams": "Back to dreams",
+    "untitledDream": "Untitled dream",
+    "versionBadge": "Reading v{{version}}",
+    "processing": {
+      "title": "Interpreting your dream...",
+      "description": "This usually takes one to two minutes. Keep this page open and we'll update automatically.",
+      "timedOut": "This is taking longer than usual.",
+      "refresh": "Check again"
+    },
+    "failed": {
+      "title": "Interpretation didn't complete",
+      "description": "Something went wrong while generating this reading. Your dream is safe — please try again.",
+      "retry": "Try again"
+    },
+    "notFound": "This dream doesn't exist or has been deleted.",
+    "errors": {
+      "quota": "You've reached today's interpretation limit. Please come back tomorrow.",
+      "inProgress": "An interpretation is already being generated. Please wait a moment.",
+      "generic": "Something went wrong. Please try again later."
+    },
+    "themes": {
+      "title": "Main themes",
+      "weight": {
+        "low": "Light",
+        "medium": "Notable",
+        "high": "Central"
+      }
+    },
+    "lenses": {
+      "tracks": {
+        "psychology": "Psychological perspectives",
+        "neuroscience": "Neuroscience perspective",
+        "symbolic": "Traditional symbolism",
+        "metaphysical": "Chinese metaphysics"
+      },
+      "psychodynamic": { "label": "Psychodynamic lens" },
+      "jungian": { "label": "Jungian lens" },
+      "cognitive_experiential": { "label": "Cognitive-Experiential lens" },
+      "neuroscience": { "label": "Cognitive Neuroscience lens" },
+      "symbolic_zhougong": { "label": "Traditional Symbolism lens" },
+      "astrology": { "label": "Astrological Symbolism lens" },
+      "metaphysical_wuxing": { "label": "Wu Xing (Five Elements) lens" },
+      "metaphysical_bagua": { "label": "Ba Gua (Eight Trigrams) lens" },
+      "confidence": {
+        "low": "Tentative",
+        "medium": "Possible",
+        "high": "Strong"
+      },
+      "source": "Source"
+    },
+    "symbols": {
+      "title": "Symbols in your dream",
+      "personal": "In your dream",
+      "cultural": "Traditional view",
+      "sourceNote": "Traditional folk symbolism, modernized — not an authoritative judgment."
+    },
+    "fortune": {
+      "title": "Fortune hints",
+      "tone": {
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "caution": "Caution"
+      },
+      "areas": {
+        "emotion": "Emotion",
+        "relationship": "Relationships",
+        "career": "Career",
+        "health_lifestyle": "Health & lifestyle",
+        "wealth": "Wealth"
+      },
+      "timeframe": "Window"
+    },
+    "wakingLife": {
+      "title": "Links to your waking life"
+    },
+    "questions": {
+      "title": "Questions to reflect on"
+    },
+    "feedback": {
+      "title": "Was this reading helpful?",
+      "yes": "Yes, it helped",
+      "no": "Not really",
+      "reasonTitle": "What missed the mark?",
+      "reasons": {
+        "wrong_tone": "Wrong tone",
+        "inaccurate": "Doesn't fit my dream",
+        "too_generic": "Too generic",
+        "nonsense": "Talking nonsense",
+        "too_mystical": "Too mystical",
+        "no_actionable": "No actionable advice",
+        "other": "Other"
+      },
+      "thanks": "Thanks — your feedback helps us improve."
+    },
+    "followUp": {
+      "title": "Ask a follow-up question",
+      "subtitle": "Continue the conversation about this dream. Your question stays private.",
+      "placeholder": "Ask about your dream...",
+      "send": "Send",
+      "sending": "Sending...",
+      "thinking": "Thinking...",
+      "errors": {
+        "unavailable": "The interpreter is unavailable right now. Your question was saved — please try again shortly.",
+        "safety": "Your question can't be answered as written. Please rephrase and try again.",
+        "rateLimited": "You're asking too quickly. Please wait a moment before trying again.",
+        "notReady": "This reading isn't ready for questions yet.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "regenerate": "Regenerate reading",
+    "regenerating": "Regenerating...",
+    "disclaimerTitle": "About this reading",
+    "disclaimer": "This reading is for self-exploration and entertainment only. It is not medical, psychological, legal, or financial advice, and it makes no guarantees about any future event.",
+    "languageMismatch": "This reading was generated in a different language than your current interface language.",
+    "regenerateInLanguage": "Regenerate in current language",
+    "stale": "This dream was edited after the reading was generated, so the reading may no longer reflect the latest content.",
+    "footer": {
+      "model": "Generated by {{model}}"
+    }
+  },
+  "community": {
+    "title": "Dream Community",
+    "subtitle": "Explore shared dream cards — always anonymous.",
+    "alias": "Anonymous Dreamer #{{number}}",
+    "settings": "Community settings",
+    "tabs": {
+      "latest": "Latest",
+      "mostLiked": "Most liked",
+      "favorites": "My favorites"
+    },
+    "loading": "Loading the community feed...",
+    "listError": "Failed to load the community feed.",
+    "retry": "Retry",
+    "empty": "No shared dreams here yet. Record your own and choose \"Share to community anonymously\".",
+    "emptyFiltered": "No shared dreams match this keyword.",
+    "emptyFavorites": "You haven't favorited any dreams yet. Open a card and tap ☆ to save it here.",
+    "tagFilter": "Keyword",
+    "clearFilter": "Clear keyword",
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "status": "Page {{page}} · {{total}} cards"
+    },
+    "card": {
+      "resonance_one": "{{count}} dreamer had a similar dream",
+      "resonance_other": "{{count}} dreamers had similar dreams",
+      "like": "Like",
+      "liked": "Liked",
+      "favorite": "Favorite",
+      "favorited": "Favorited",
+      "comments": "Comments",
+      "report": "Report",
+      "intensity": "Intensity",
+      "openDetail": "Open card"
+    },
+    "detail": {
+      "close": "Close",
+      "commentsTitle": "Comments ({{count}})",
+      "commentEmpty": "No comments yet. Say something supportive — identities stay anonymous.",
+      "commentPlaceholder": "Write an encouraging comment...",
+      "commentSubmit": "Send",
+      "commentSubmitting": "Sending...",
+      "commentPendingNotice": "Your comment is under review and hidden for now. It will appear once it passes the check.",
+      "commentFailed": "Failed to post your comment. Please try again.",
+      "commentsFailed": "Failed to load comments.",
+      "reportComment": "Report this comment"
+    },
+    "report": {
+      "title": "Report this {{target}}",
+      "targetCard": "card",
+      "targetComment": "comment",
+      "reasonLabel": "Why are you reporting it?",
+      "reasons": {
+        "spam": "Spam or ads",
+        "abuse": "Abusive or harassing",
+        "sexual_content": "Sexual content",
+        "violence": "Violence or self-harm",
+        "privacy": "Contains private information",
+        "other": "Other"
+      },
+      "detailLabel": "Additional details (optional)",
+      "detailPlaceholder": "Anything else our review team should know...",
+      "submit": "Submit report",
+      "submitting": "Submitting...",
+      "cancel": "Cancel",
+      "success": "Report received. Our review will handle it shortly.",
+      "duplicate": "You have already reported this content.",
+      "failed": "Failed to submit the report. Please try again."
+    },
+    "settingsPanel": {
+      "title": "Community settings",
+      "close": "Close",
+      "defaultPublic": "Share new dreams to the community by default",
+      "defaultPublicNoteOn": "New dreams are shared anonymously unless you opt out per record. Turning this off later also unpublishes your currently shared dreams.",
+      "defaultPublicNoteOff": "New dreams stay private by default, and your currently shared dreams have been unpublished. You can still share individual dreams while recording.",
+      "anonymousAlias": "Your community alias",
+      "aliasRotates": "Rotates automatically every 30 days.",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Settings saved.",
+      "failed": "Failed to save settings. Please try again."
+    }
+  },
+  "tags": {
+    "preset": {
+      "falling": "Falling",
+      "flying": "Flying",
+      "being chased": "Being chased",
+      "teeth falling out": "Teeth falling out",
+      "being late": "Being late",
+      "taking an exam": "Taking an exam",
+      "drowning": "Drowning",
+      "losing something": "Losing something",
+      "meeting a celebrity": "Meeting a celebrity",
+      "driving": "Driving",
+      "getting married": "Getting married",
+      "pregnancy": "Pregnancy",
+      "death of a loved one": "Death of a loved one",
+      "arguing": "Arguing",
+      "hiding": "Hiding",
+      "swimming": "Swimming",
+      "climbing": "Climbing",
+      "stranger": "Stranger",
+      "family member": "Family member",
+      "ex-partner": "Ex-partner",
+      "animal": "Animal",
+      "snake": "Snake",
+      "spider": "Spider",
+      "dog": "Dog",
+      "cat": "Cat",
+      "baby": "Baby",
+      "crowd": "Crowd",
+      "friend": "Friend",
+      "doctor": "Doctor",
+      "mirror": "Mirror",
+      "key": "Key",
+      "water": "Water",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "house": "House",
+      "school": "School",
+      "city": "City",
+      "hospital": "Hospital",
+      "dark room": "Dark room",
+      "sky": "Sky",
+      "bridge": "Bridge",
+      "mountain": "Mountain",
+      "beach": "Beach",
+      "office": "Office",
+      "cave": "Cave",
+      "weightless": "Weightless",
+      "paralyzed": "Paralyzed",
+      "lucid": "Lucid"
+    }
+  },
+  "errors": {
+    "ageGate": "You must be at least 18 years old to use Dream Diary.",
+    "invalidBirthYear": "Please enter a valid year of birth.",
+    "countryRequired": "Please select your country or region.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordShort": "Password must be at least 8 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "emailTaken": "This email is already registered. Try logging in instead.",
+    "consentsRequired": "All three agreements must be accepted before you can create an account.",
+    "generic": "Something went wrong. Please try again later."
+  }
+}

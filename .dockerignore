@@ -1,0 +1,12 @@
+# Web 镜像构建（context = 仓库根）排除项：依赖与本地产物不进构建上下文
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+backend/.env
+backend/dream_diary.db
+backend/tests
+backend/static
+.tools

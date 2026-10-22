@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 举报队列{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>举报队列</h1>
+  <span class="muted">open 优先展示 · 处置动作全部写入审计日志 · ai_verdict 全链路可回放</span>
+</header>
+
+<div class="metrics">
+  <div class="metric"><div class="label">举报总数</div><div class="value">{{ stats.total }}</div></div>
+  <div class="metric"><div class="label">待处置 open</div><div class="value {% if stats.open %}danger{% endif %}">{{ stats.open }}</div></div>
+  <div class="metric"><div class="label">已采纳处置</div><div class="value">{{ stats.actioned }}</div></div>
+  <div class="metric"><div class="label">已驳回</div><div class="value">{{ stats.dismissed }}</div></div>
+</div>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>时间</th><th>目标</th><th>理由</th><th>举报人</th><th>AI 复审留痕</th><th>状态</th><th>操作</th>
+    </tr>
+    {% for r in reports %}
+    <tr>
+      <td class="muted">{{ fmt_ts(r.created_at) }}</td>
+      <td>
+        {% if r.target_type.value == 'comment' %}<span class="badge blue">评论</span>
+        {% else %}<span class="badge blue">梦境</span>{% endif %}
+        <span class="mono">{{ short_id(r.comment_id or r.dream_id) }}</span>
+      </td>
+      <td>
+        <span class="badge">{{ r.reason_code }}</span>
+        {% if r.reason_detail %}<div class="muted">{{ r.reason_detail | truncate(50) }}</div>{% endif %}
+      </td>
+      <td class="mono">{{ short_id(r.reporter_id) }}</td>
+      <td>{% if r.ai_verdict %}<pre>{{ r.ai_verdict | tojson }}</pre>{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td>
+        {% if r.status.value == 'open' %}<span class="badge yellow">open</span>
+        {% elif r.status.value == 'actioned' %}<span class="badge green">actioned</span>
+        {% else %}<span class="badge">dismissed</span>{% endif %}
+        {% if r.handled_at %}<div class="muted">{{ fmt_ts(r.handled_at) }}</div>{% endif %}
+      </td>
+      <td>
+        {% if r.status.value == 'open' %}
+        <form method="post" action="/admin/reports/{{ r.id }}/action" class="inline"
+              onsubmit="return confirm('确认采纳该举报并下架目标内容？')">
+          <button type="submit" class="danger">采纳处置</button>
+        </form>
+        <form method="post" action="/admin/reports/{{ r.id }}/dismiss" class="inline"
+              onsubmit="return confirm('确认驳回该举报？目标内容保持现状。')">
+          <button type="submit" class="ghost">驳回</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/admin/reports/{{ r.id }}/rereview" class="inline"
+              onsubmit="return confirm('确认重新运行 AI 复审？结果将覆盖处置状态。')">
+          <button type="submit" class="ghost">一键复审</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">暂无举报</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

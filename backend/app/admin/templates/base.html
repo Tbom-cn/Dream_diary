@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}梦记 · 管理后台{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f6fa; margin: 0; display: flex; min-height: 100vh; }
+    nav { width: 200px; background: #2b2f4a; color: #cfd2e4; padding: 1.25rem .75rem; flex-shrink: 0; }
+    nav .brand { color: #fff; font-weight: 700; padding: 0 .75rem 1rem; font-size: 1.05rem; }
+    nav a { display: block; color: #cfd2e4; text-decoration: none; padding: .5rem .75rem; border-radius: 4px; font-size: .92rem; margin-bottom: 2px; }
+    nav a:hover { background: rgba(255, 255, 255, .08); }
+    nav a.active { background: #4a6cf7; color: #fff; }
+    main { flex: 1; min-width: 0; padding: 1.5rem 2rem; }
+    h1 { font-size: 1.2rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.02rem; margin: 1.25rem 0 .6rem; }
+    header.top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+    .card { background: #fff; padding: 1rem 1.25rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); margin-bottom: 1rem; overflow-x: auto; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .metric { background: #fff; border-radius: 8px; padding: .9rem 1rem; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
+    .metric .label { font-size: .78rem; color: #666; }
+    .metric .value { font-size: 1.35rem; font-weight: 700; color: #4a6cf7; margin-top: .2rem; }
+    .metric .value.danger { color: #c0392b; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid #eef0f5; vertical-align: top; }
+    th { color: #666; font-weight: 600; white-space: nowrap; }
+    .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; background: #eef0f5; color: #555; white-space: nowrap; }
+    .badge.green { background: #e5f7ec; color: #1e8e4e; }
+    .badge.red { background: #fdeceb; color: #c0392b; }
+    .badge.blue { background: #e8edfd; color: #4a6cf7; }
+    .badge.yellow { background: #fdf5e0; color: #b7791f; }
+    button { padding: .35rem .9rem; border: 0; border-radius: 4px; background: #4a6cf7; color: #fff; cursor: pointer; font-size: .85rem; }
+    button.danger { background: #c0392b; }
+    button.ghost { background: #eef0f5; color: #444; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    form.inline { display: inline; margin-right: .25rem; }
+    input, select, textarea { padding: .4rem .5rem; border: 1px solid #d5d8e2; border-radius: 4px; font-size: .88rem; font-family: inherit; }
+    textarea { width: 100%; min-height: 5rem; }
+    .alert { padding: .7rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: .9rem; }
+    .alert.ok { background: #e5f7ec; color: #1e8e4e; }
+    .alert.err { background: #fdeceb; color: #c0392b; }
+    .alert-box { border: 1px solid; border-radius: 8px; padding: .9rem 1.1rem; margin-bottom: 1rem; font-size: .9rem; }
+    .alert-box.danger { background: #fdeceb; border-color: #f5b7b1; color: #922b20; }
+    .alert-box.safe { background: #e5f7ec; border-color: #a9dfbf; color: #1e8e4e; }
+    .alert-box ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+    .danger-text { color: #c0392b; }
+    pre { background: #f7f8fb; padding: .6rem .8rem; border-radius: 4px; font-size: .78rem; overflow-x: auto; white-space: pre-wrap; word-break: break-all; max-width: 32rem; }
+    .muted { color: #999; font-size: .8rem; }
+    .mono { font-family: Consolas, monospace; font-size: .8rem; }
+    .nowrap { white-space: nowrap; }
+    .row-form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
+    /* 转介资源：固定列宽的网格，表头/新增/各记录行共用同一列模板以保证对齐、不换行 */
+    .ref-form { display: grid; grid-template-columns: 4.5rem 8rem minmax(11rem, 1fr) 8rem minmax(11rem, 1fr) 4rem 9rem; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+    .ref-form > input { width: 100%; min-width: 0; }
+    .ref-head { margin-bottom: .35rem; }
+    .ref-head span { color: #666; font-size: .8rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">梦记 · 管理后台</div>
+    <a href="/admin" {% if page == 'dashboard' %}class="active"{% endif %}>数据看板</a>
+    <a href="/admin/users" {% if page == 'users' %}class="active"{% endif %}>用户管理</a>
+    <a href="/admin/contents" {% if page == 'contents' %}class="active"{% endif %}>内容管理</a>
+    <a href="/admin/reports" {% if page == 'reports' %}class="active"{% endif %}>举报队列</a>
+    <a href="/admin/safety" {% if page == 'safety' %}class="active"{% endif %}>安全事件</a>
+    <a href="/admin/knowledge" {% if page == 'knowledge' %}class="active"{% endif %}>内容库管理</a>
+    <a href="/admin/settings" {% if page == 'settings' %}class="active"{% endif %}>配置中心</a>
+    <a href="/admin/ai" {% if page == 'ai' %}class="active"{% endif %}>AI 配置</a>
+    <a href="/admin/ops" {% if page == 'ops' %}class="active"{% endif %}>运维监控</a>
+    <form method="post" action="/admin/logout" style="margin-top: 1.5rem; padding: 0 .75rem;">
+      <button type="submit" class="ghost" style="width: 100%;">退出登录</button>
+    </form>
+  </nav>
+  <main>
+    {% if ok %}<div class="alert ok">{{ ok }}</div>{% endif %}
+    {% if err %}<div class="alert err">{{ err }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

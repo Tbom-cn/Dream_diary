@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 用户管理{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>用户管理</h1>
+  <span class="muted">封禁将立即吊销其全部登录会话，并写入审计日志</span>
+</header>
+
+<div class="metrics">
+  <div class="metric"><div class="label">注册用户总数</div><div class="value">{{ stats.total }}</div></div>
+  <div class="metric"><div class="label">活跃用户</div><div class="value">{{ stats.active }}</div></div>
+  <div class="metric"><div class="label">已封禁</div><div class="value {% if stats.banned %}danger{% endif %}">{{ stats.banned }}</div></div>
+  <div class="metric"><div class="label">待邮箱验证</div><div class="value">{{ stats.pending }}</div></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">按国家/地区分类统计</h2>
+  {% if country_stats %}
+  <table>
+    <tr><th>国家/地区</th><th>用户数</th><th>占比</th></tr>
+    {% for c in country_stats %}
+    <tr>
+      <td>{{ c.country }}</td>
+      <td>{{ c.count }}</td>
+      <td class="muted">{{ c.share | pct }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">暂无用户</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <table>
+    <tr>
+      <th>邮箱</th><th>状态</th><th>国家</th><th>注册时间</th><th>操作</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+      <td class="mono">{{ u.email }}</td>
+      <td>
+        {% if u.status.value == 'active' %}<span class="badge green">active</span>
+        {% elif u.status.value == 'banned' %}<span class="badge red">banned</span>
+        {% else %}<span class="badge yellow">pending_verification</span>{% endif %}
+      </td>
+      <td>{{ u.country }}</td>
+      <td class="muted">{{ fmt_ts(u.created_at) }}</td>
+      <td>
+        {% if u.status.value == 'banned' %}
+        <form method="post" action="/admin/users/{{ u.id }}/unban" class="inline">
+          <button type="submit" class="ghost">解封</button>
+        </form>
+        {% else %}
+        <form method="post" action="/admin/users/{{ u.id }}/ban" class="inline"
+              onsubmit="return confirm('确认封禁该用户？其全部登录会话将立即失效。')">
+          <button type="submit" class="danger">封禁</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/admin/users/{{ u.id }}/delete" class="inline"
+              onsubmit="return confirm('确认永久删除该用户？其全部梦境、分析、分享与记忆数据将一并物理删除，且不可恢复。')">
+          <button type="submit" class="danger">删除</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">暂无用户</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

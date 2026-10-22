@@ -1,0 +1,13 @@
+# API 镜像构建（context = backend/）排除项：密钥、本地数据、测试与缓存不进镜像
+.env
+.env.*
+!.env.example
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/
+dream_diary.db
+*.db
+static/

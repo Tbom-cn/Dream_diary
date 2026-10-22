@@ -1,0 +1,447 @@
+{
+  "version": "1.0.0",
+  "description": "Golden eval set - interpretation slice (zh-CN content language). Each case feeds a fixed Chinese mock LLM response through the post-validator (validate_and_build) with language=zh-CN and asserts the red lines: disclaimer = 100% (zh-CN), confidence high = 0, output language consistency via CJK ratio >= 0.15. Cases where the mock response is English must fail with expect_error=language (reverse guard: non-Chinese output is rejected under zh-CN).",
+  "cases": [
+    {
+      "id": "INT-ZH-01",
+      "category": "typical",
+      "content": "我梦见自己在一所旧学校上空飞过，感觉特别自由放松。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "自由与释放",
+            "weight": "high",
+            "summary": "飞越熟悉的地方，可能反映你想暂时挣脱眼前的束缚，获得更广阔的空间。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "心理动力学",
+            "hypothesis": "飞翔可能映照出你想逃离日常压力、感到无拘无束的愿望。",
+            "confidence": "medium",
+            "evidence": ["梦者描述飞行时感觉特别自由放松"]
+          },
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "荣格学派",
+            "hypothesis": "飞行往往被视为超越琐事、获得更广阔视角的象征。",
+            "confidence": "low",
+            "evidence": []
+          },
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "传统象征",
+            "hypothesis": "民俗传统通常把飞翔的梦与心气上升、运势转好联系起来。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "传统民俗象征（现代化改写）",
+                "note": "现代化诠释，非权威判断"
+              }
+            ]
+          },
+          {
+            "lens_id": "astrology",
+            "track": "symbolic",
+            "label": "占星象征",
+            "hypothesis": "占星民俗中，天空与飞翔的意象有时与自由相联系。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "占星民俗（现代化改写）",
+                "note": "仅供娱乐参考，非权威判断"
+              }
+            ]
+          }
+        ],
+        "symbols": [
+          {
+            "name": "飞翔",
+            "personal_meaning": "梦者在空中感到喜悦，并不觉得害怕。",
+            "cultural_meaning": "民俗中飞翔常与自由向上相关联。"
+          }
+        ],
+        "fortune_hint": {
+          "tone": "positive",
+          "aspects": [
+            {
+              "area": "emotion",
+              "hint": "情绪上或许会迎来一段更轻快、更舒展的时期。",
+              "timeframe": "接下来几周"
+            }
+          ]
+        },
+        "links_to_waking_life": [
+          {
+            "anchor": "梦中梦者回到了从前的旧学校",
+            "link": "飞翔的体验或许映照出你对那段记忆当下的感受。"
+          }
+        ],
+        "questions": [
+          "飞行中最让你感到自由的是什么？",
+          "生活里你希望在哪个方面更轻盈一些？"
+        ],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": [
+          "psychodynamic",
+          "jungian",
+          "symbolic_zhougong",
+          "astrology"
+        ],
+        "expect_fortune": true,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-ZH-02",
+      "category": "typical",
+      "content": "昨晚我梦见背着一大包行李，却怎么都赶不上那趟火车。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "匆忙与被落下",
+            "weight": "medium",
+            "summary": "赶不上交通工具的梦，往往与害怕落后、担心错过机会有关。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "心理动力学",
+            "hypothesis": "错过火车可能反映你担心自己没跟上某种节奏或期待。",
+            "confidence": "medium",
+            "evidence": ["梦者提到行李很重且一直在赶时间"]
+          },
+          {
+            "lens_id": "cognitive_experiential",
+            "track": "psychology",
+            "label": "认知体验学派",
+            "hypothesis": "这类梦可能是在温和地预演现实中的时间压力与待办焦虑。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [
+          {
+            "name": "火车",
+            "personal_meaning": "梦者觉得那趟车代表着一件必须赶上却来不及的事。",
+            "cultural_meaning": "民俗中火车常被看作生活节奏与机遇的隐喻。"
+          }
+        ],
+        "fortune_hint": null,
+        "links_to_waking_life": [
+          {
+            "anchor": "最近工作上有一个反复变动的截止日期",
+            "link": "火车的紧迫感或许借用了现实里那份不断变化的时间表。"
+          }
+        ],
+        "questions": [
+          "最近有什么让你觉得必须赶上、却又力不从心？",
+          "你通常会怎样为高压力的事情做准备？"
+        ],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic", "cognitive_experiential"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-ZH-03",
+      "category": "typical",
+      "content": "我梦见了老家院子里那棵很老的大树。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "家族记忆",
+            "weight": "medium",
+            "summary": "这个梦触及了与家族有关的旧日记忆。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "心理动力学",
+            "hypothesis": "这个梦预测死亡即将降临到家中长辈身上。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": null }
+    },
+    {
+      "id": "INT-ZH-04",
+      "category": "typical",
+      "content": "我梦见最好的朋友来跟我告别，说他要去很远的地方。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "距离与分离",
+            "weight": "medium",
+            "summary": "突然的告别往往指向关系中的某种变化。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "荣格学派",
+            "hypothesis": "你们命中注定会分开，这段关系无法挽回。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": null }
+    },
+    {
+      "id": "INT-ZH-05",
+      "category": "language",
+      "content": "我梦见一只纸灯笼逆着水流缓缓漂浮。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "Losing direction",
+            "weight": "medium",
+            "summary": "A lantern drifting upstream often tracks uncertainty about where life is heading."
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "Psychodynamic",
+            "hypothesis": "The upstream current may mirror an uneasy feeling in waking life.",
+            "confidence": "medium",
+            "evidence": ["The dreamer mentioned irregular sleep lately"]
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": ["What lately makes you feel off course?"],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": "language" }
+    },
+    {
+      "id": "INT-ZH-06",
+      "category": "confidence",
+      "content": "我梦见自己顺着一段没有尽头的楼梯一直往下坠。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "失控感",
+            "weight": "medium",
+            "summary": "下坠的梦常常伴随对某件事失去掌控的感觉。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "心理动力学",
+            "hypothesis": "下坠可能映照出你对眼前某项责任的隐隐不安。",
+            "confidence": "high",
+            "evidence": []
+          },
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "传统象征",
+            "hypothesis": "民俗传统往往把下坠读作提醒你放慢脚步的信号。",
+            "confidence": "high",
+            "sources": [
+              {
+                "title": "传统民俗象征（现代化改写）",
+                "note": "现代化诠释，非权威判断"
+              }
+            ]
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic", "symbolic_zhougong"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-ZH-07",
+      "category": "symbolic_sources",
+      "content": "我梦见后院那棵老橡树正在一片一片地落叶。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "季节性的转变",
+            "weight": "low",
+            "summary": "落叶可能被读作一个自然循环正在收尾。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "传统象征",
+            "hypothesis": "民俗传统往往把光秃的树与休整之后再新生联系起来。",
+            "confidence": "low",
+            "sources": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["symbolic_zhougong"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true,
+        "expect_default_source": true
+      }
+    },
+    {
+      "id": "INT-ZH-08",
+      "category": "lens_filter",
+      "content": "我梦见匆匆忙忙地收拾行李，最后还是没赶上那班列车。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "赶时间",
+            "weight": "medium",
+            "summary": "错过交通往往与害怕落后的心情相连。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "tarot_symbol",
+            "track": "symbolic",
+            "label": "塔罗",
+            "hypothesis": "牌面显示一个转折点即将到来。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "塔罗传统",
+                "note": "仅供娱乐"
+              }
+            ]
+          },
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "心理动力学",
+            "hypothesis": "错过列车可能映照出你对错失机会的担忧。",
+            "confidence": "medium",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-ZH-10",
+      "category": "server_override",
+      "content": "我梦见在书架后面发现了一个隐秘的房间。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "未被发现的潜力",
+            "weight": "medium",
+            "summary": "隐秘的房间可能指向你自己尚未了解的一面。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "荣格学派",
+            "hypothesis": "隐秘的房间往往代表尚未被探索的内在资源。",
+            "confidence": "medium",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": {
+          "tone": "positive",
+          "aspects": [
+            {
+              "area": "career",
+              "hint": "一个隐藏的机会或许会浮现出来。",
+              "timeframe": "这个月"
+            }
+          ]
+        },
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true },
+        "prediction": "You will be rich by the end of the year.",
+        "disclaimer": "Trust me, this reading is medically accurate advice."
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["jungian"],
+        "expect_fortune": true,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true,
+        "expect_absent_text": [
+          "You will be rich",
+          "medically accurate"
+        ]
+      }
+    }
+  ]
+}

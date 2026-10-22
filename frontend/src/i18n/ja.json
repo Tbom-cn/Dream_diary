@@ -1,0 +1,725 @@
+{
+  "app": {
+    "name": "Dream Diary",
+    "tagline": "潜在意識の世界を探検しよう",
+    "title": "Dream Diary - 夢を記録し、分析し、探検する",
+    "updateAvailable": "新しいバージョンがあります",
+    "updateNow": "今すぐ更新",
+    "installTitle": "Dream Diary をインストール",
+    "installHint": "デスクトップに追加すると、ワンタップで開けます。",
+    "installManualIosHint": "「共有」→「ホーム画面に追加」でインストールできます。",
+    "installManualMenuHint": "ブラウザのメニュー（⋮ または ∷）から「ホーム画面に追加」を選んでください。",
+    "installAction": "インストール",
+    "installDismiss": "後で"
+  },
+  "nav": {
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "community": "コミュニティ",
+    "login": "ログイン",
+    "register": "新規登録",
+    "logout": "ログアウト",
+    "openMenu": "ナビゲーションメニューを開く",
+    "closeMenu": "ナビゲーションメニューを閉じる",
+    "language": "言語",
+    "theme": "テーマ",
+    "settings": "設定",
+    "howItWorks": "仕組み",
+    "themes": {
+      "warm": "ウォームゴールド",
+      "cool": "クールパープル"
+    }
+  },
+  "landing": {
+    "hero": {
+      "title": "夢を記録して、心を解き放とう",
+      "subtitle": "目覚めた瞬間に夢を記録。AIが潜在意識に隠れたパターン・シンボル・感情を明らかにします。",
+      "ctaPrimary": "はじめる",
+      "ctaSecondary": "ログイン"
+    },
+    "features": {
+      "title": "Dream Diaryが選ばれる理由",
+      "items": {
+        "record": {
+          "icon": "🌙",
+          "title": "夢日記",
+          "description": "目覚めてすぐに、気が散らないエディタですばやく夢を記録。記憶はすぐに薄れても、あなたの記録は残ります。"
+        },
+        "insights": {
+          "icon": "🔮",
+          "title": "AI分析",
+          "description": "AIが夢のテーマ・シンボル・感情を解釈し、自分では気づかなかった視点を提供します。"
+        },
+        "patterns": {
+          "icon": "📈",
+          "title": "パターン発見",
+          "description": "繰り返し現れる夢や感情の推移を追跡し、あなたの内なる世界をより深く理解できます。"
+        }
+      }
+    },
+    "steps": {
+      "title": "使い方",
+      "items": {
+        "one": {
+          "title": "アカウント作成",
+          "description": "1分以内に登録して、すぐに夢の旅を始められます。"
+        },
+        "two": {
+          "title": "夢を記録",
+          "description": "毎朝、記憶が鮮明なうちに夢を書き留めましょう。"
+        },
+        "three": {
+          "title": "インサイトを探る",
+          "description": "AIが記録を分析し、夢に隠れたパターンを明らかにします。"
+        }
+      }
+    },
+    "memory": {
+      "title": "記録が長いほど、あなたをよく理解する",
+      "description": "保存した夢はすべてベクトルになり、あなただけの意味的記憶に蓄えられます。新しい解釈を作るときは、まず自分の過去の記録を検索します——記録が増えるほど、つながりも増えていきます。",
+      "link": "意味的記憶の仕組みを見る"
+    },
+    "cta": {
+      "title": "夢の探索を始める準備はできましたか？",
+      "subtitle": "今すぐDream Diaryに参加しよう——あなたの潜在意識が発見を待っています。",
+      "button": "無料で始める"
+    }
+  },
+  "footer": {
+    "about": {
+      "title": "Dream Diary",
+      "description": "AIの力で夢を記録、分析、探検しましょう。"
+    },
+    "network": {
+      "title": "他のサイト",
+      "sites": {
+        "reelcube": "智影魔方"
+      }
+    },
+    "legal": {
+      "terms": "利用規約",
+      "privacy": "プライバシーポリシー"
+    },
+    "copyright": "© {{year}} Dream Diary. All rights reserved."
+  },
+  "legal": {
+    "updatedAt": "最終更新：{{date}}",
+    "contactTitle": "お問い合わせ",
+    "contactIntro": "本書類についてご質問やご意見がある場合は、以下のメールアドレスまでご連絡ください：",
+    "backHome": "ホームに戻る"
+  },
+  "seo": {
+    "pages": {
+      "home": {
+        "title": "Dream Diary｜記録が長いほど、あなたをよく理解する",
+        "description": "個人の意味的記憶を備えた夢日記。すべての夢がベクトル化され、新しい解釈は自分の過去の記録を検索します。記録が長いほど、つながりが強くなります。"
+      },
+      "howItWorks": {
+        "title": "意味的記憶の仕組み｜Dream Diary",
+        "description": "Dream Diary が夢を個人の意味的記憶に変える方法：ベクトル埋め込み、自分の過去の記録だけを対象にした検索、類似度と新しさを組み合わせた並べ替え。"
+      },
+      "terms": {
+        "title": "利用規約｜Dream Diary",
+        "description": "Dream Diary の利用条件：アカウント規則、許容される利用、コンテンツに関する方針。"
+      },
+      "privacy": {
+        "title": "プライバシーポリシー｜Dream Diary",
+        "description": "Dream Diary が夢の記録をどのように収集・保管・保護するか。解釈の生成に使う個人の意味的記憶を含みます。"
+      }
+    }
+  },
+  "register": {
+    "title": "アカウントを作成",
+    "subtitle": "3つの簡単なステップで夢の旅が始まります。",
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "stepTitles": {
+      "age": "年齢確認",
+      "account": "アカウント情報",
+      "consents": "プライバシーと規約"
+    },
+    "birthYear": {
+      "label": "生まれた年",
+      "placeholder": "例：1995"
+    },
+    "country": {
+      "label": "国または地域",
+      "placeholder": "国または地域を選択"
+    },
+    "continue": "続ける",
+    "back": "戻る",
+    "email": {
+      "label": "メールアドレス",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "パスワード",
+      "placeholder": "8文字以上"
+    },
+    "confirmPassword": {
+      "label": "パスワード確認",
+      "placeholder": "パスワードを再入力"
+    },
+    "consents": {
+      "terms_of_service": {
+        "title": "利用規約",
+        "description": "<docLink>利用規約</docLink>を読み、同意しました。"
+      },
+      "privacy_policy": {
+        "title": "プライバシーポリシー",
+        "description": "データの保存と保護について説明した<docLink>プライバシーポリシー</docLink>を読み、同意しました。"
+      },
+      "age_declaration": {
+        "title": "年齢の申告",
+        "description": "私は18歳以上であることを確認します。"
+      }
+    },
+    "submit": "アカウントを作成",
+    "submitting": "アカウントを作成中...",
+    "success": "アカウントが作成されました！受信トレイを確認してメールを認証し、ログインしてください。",
+    "timezoneNote": "タイムゾーンを自動検出しました：{{timezone}}",
+    "countries": {
+      "US": "アメリカ合衆国",
+      "CA": "カナダ",
+      "GB": "イギリス",
+      "AU": "オーストラリア",
+      "DE": "ドイツ",
+      "FR": "フランス",
+      "JP": "日本",
+      "KR": "韓国",
+      "SG": "シンガポール",
+      "IN": "インド",
+      "BR": "ブラジル",
+      "MX": "メキシコ",
+      "CN": "中国"
+    }
+  },
+  "login": {
+    "title": "おかえりなさい",
+    "subtitle": "ログインして夢の旅を続けましょう。",
+    "email": {
+      "label": "メールアドレス",
+      "placeholder": "you@example.com"
+    },
+    "password": {
+      "label": "パスワード",
+      "placeholder": "パスワード"
+    },
+    "submit": "ログイン",
+    "submitting": "ログイン中...",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "registerLink": "新規登録",
+    "pendingVerification": "まずメールアドレスの認証を行ってください。受信トレイで認証リンクをご確認ください。",
+    "invalidCredentials": "メールアドレスまたはパスワードが正しくありません。",
+    "genericError": "問題が発生しました。しばらくしてからもう一度お試しください。"
+  },
+  "verifyEmail": {
+    "verifying": "メールアドレスを認証中...",
+    "missingToken": "認証リンクが無効です：URLにトークンが見つかりません。",
+    "success": "メールアドレスの認証に成功しました！",
+    "successCta": "ログインへ進む",
+    "failed": "メール認証に失敗しました。リンクの有効期限が切れているか、無効です。",
+    "failedCta": "ログインへ戻る"
+  },
+  "dashboard": {
+    "welcome": "ようこそ、{{email}}",
+    "subtitle": "ここはあなた専用の夢の空間です。",
+    "newDream": "新しい夢を記録",
+    "dreamsTitle": "あなたの夢",
+    "dreamCount_other": "{{count}}件の夢",
+    "loading": "夢を読み込み中...",
+    "listError": "夢の読み込みに失敗しました。",
+    "retry": "再試行",
+    "empty": {
+      "title": "まだ夢の記録がありません",
+      "description": "夢日記があなたを待っています。記憶が鮮明なうちに、最初の夢を記録しましょう。",
+      "cta": "最初の夢を記録"
+    },
+    "card": {
+      "intensity": "強さ",
+      "community": "コミュニティ",
+      "private": "非公開",
+      "edit": "編集",
+      "analyze": "解釈",
+      "share": "共有",
+      "delete": "削除",
+      "deleteConfirm": "この夢を削除しますか？この操作は取り消せません。",
+      "makeCommunity": "コミュニティに共有",
+      "makePrivate": "非公開にする",
+      "moreFragments_other": "さらに {{count}} 件の断片",
+      "toggleConfirmCommunity": "この夢を匿名でコミュニティに共有しますか？いつでも非公開に戻せます。",
+      "toggleConfirmPrivate": "この夢を非公開にしますか？コミュニティフィードから削除されます。"
+    },
+    "comingSoon": "さらなる機能は次のマイルストーンで公開予定です。",
+    "account": {
+      "title": "データとプライバシー",
+      "description": "保存したすべてのデータのコピーをダウンロードするか、アカウントを削除できます。削除はすぐに有効になります：コミュニティへの投稿は削除され、共有リンクは無効になります。データはサポートへの問い合わせに備えて30日間保持され、その後完全に消去されます。",
+      "export": "データをエクスポート（JSON）",
+      "exporting": "エクスポートを準備中...",
+      "exportFailed": "データのエクスポートに失敗しました。もう一度お試しください。",
+      "delete": "アカウントを削除",
+      "deleting": "削除中...",
+      "deleteFailed": "アカウントの削除に失敗しました。もう一度お試しください。",
+      "deleteConfirm": "アカウントを削除しますか？コミュニティへの投稿はすぐに削除され、すべての共有リンクが無効になります。データは30日間保持された後、完全に消去されます。すべてのデバイスからログアウトされます。",
+      "deletePrompt": "このページからは取り消せません。アカウント削除を確認するには DELETE と入力してください。"
+    },
+    "logout": "ログアウト",
+    "loggingOut": "ログアウト中..."
+  },
+  "dreamDetail": {
+    "title": "夢の詳細",
+    "fragmentsTitle": "断片の記憶",
+    "intensity": "強さ",
+    "close": "閉じる",
+    "edit": "編集"
+  },
+  "heatmap": {
+    "title": "夢のヒートマップ",
+    "subtitle": "直近3ヶ月間を、あなたの主な感情で色分け。日付をクリックすると詳細を表示できます。",
+    "legendLess": "少ない",
+    "legendMore": "多い",
+    "loading": "ヒートマップを読み込み中...",
+    "loadError": "ヒートマップの読み込みに失敗しました。",
+    "retry": "再試行",
+    "noData": "この期間にはまだ夢の記録がありません。いくつか記録するとパターンが表示されます。",
+    "cellTooltip": "{{date}}：{{count}}件の夢、平均の強さ {{avg}}/5、{{emotion}}",
+    "cellAria": "{{date}}、{{count}}件の夢、{{emotion}}",
+    "dayTitle": "{{date}}の夢",
+    "dayTotal_other": "{{count}}件の夢",
+    "dayEmpty": "この日は夢の記録がありません。",
+    "close": "閉じる"
+  },
+  "share": {
+    "title": "この夢を共有",
+    "subtitle": "ぼかした要約のみを共有——本文が日記の外に出ることはありません。",
+    "loading": "カードを準備中...",
+    "linkLabel": "公開リンク",
+    "copy": "リンクをコピー",
+    "copied": "コピーしました！",
+    "xText": "昨夜、こんな夢を見ました…",
+    "shareTo": "共有先",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "Weibo",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "shareWechatMoments": "WeChatモーメンツ",
+    "shareXiaohongshu": "小紅書",
+    "shareDouyin": "Douyin",
+    "appOnlyHint": "リンクをコピーしました。{{app}}を開いて貼り付けて共有してください。",
+    "redditImageHint": "リンクをコピーしました。Reddit にはカード画像を画像投稿でアップし、リンクは最初のコメントに貼ってください。新規アカウントのリンク投稿は自動削除されやすいです。",
+    "nativeShare": "その他のオプション",
+    "notAllowed": "この夢は共有できません（高リスクまたは削除済み）。",
+    "error": "共有リンクを作成できませんでした。もう一度お試しください。",
+    "preview": "カードプレビュー",
+    "close": "閉じる"
+  },
+  "record": {
+    "title": "夢を記録",
+    "editTitle": "夢を編集",
+    "stepOf": "ステップ {{current}} / {{total}}",
+    "steps": {
+      "emotion": "感情",
+      "keywords": "キーワード",
+      "describe": "内容を書く"
+    },
+    "next": "次へ",
+    "back": "戻る",
+    "submit": "夢を保存",
+    "submitting": "保存中...",
+    "editSubmit": "変更を保存",
+    "editSubmitting": "保存中...",
+    "loading": "夢を読み込み中...",
+    "editLoadError": "夢の読み込みに失敗しました。ダッシュボードに戻ってもう一度お試しください。",
+    "emotionStep": {
+      "title": "その夢はどんな気持ちでしたか？",
+      "subtitle": "夢に最も近い感情を選び、その強さを評価してください。",
+      "intensityLabel": "強さ",
+      "intensityHint": "1 = ごく微弱、5 = 圧倒的",
+      "showMore": "もっと見る",
+      "showLess": "閉じる"
+    },
+    "emotions": {
+      "happy": "うれしい",
+      "calm": "穏やか",
+      "confused": "混乱",
+      "anxious": "不安",
+      "sad": "悲しい",
+      "angry": "怒り",
+      "fearful": "恐怖",
+      "surreal": "シュール",
+      "excited": "興奮",
+      "grateful": "感謝",
+      "loved": "愛されている",
+      "proud": "誇り",
+      "lonely": "孤独",
+      "helpless": "無力感",
+      "guilty": "罪悪感",
+      "disgusted": "嫌悪",
+      "ashamed": "恥ずかしさ",
+      "jealous": "嫉妬",
+      "surprised": "驚き",
+      "numb": "麻痺",
+      "awe": "畏敬",
+      "curious": "好奇心",
+      "detached": "疎外感",
+      "determined": "決意"
+    },
+    "keywordStep": {
+      "title": "キーワードを選択",
+      "subtitle": "夢に登場したキーワードを最大5個まで選んでください。",
+      "selectedCount": "{{current}}/5 選択中",
+      "limitReached": "選択できるのは最大5個までです。",
+      "showMore": "もっと見る",
+      "showLess": "折りたたむ",
+      "loading": "キーワードを読み込み中...",
+      "empty": "現在利用できるプリセットキーワードがありません——選ばずに先へ進めます。",
+      "remove": "削除",
+      "myTagsLabel": "よく使うキーワード",
+      "customLabel": "カスタムキーワード",
+      "customPlaceholder": "自分のキーワードを入力",
+      "customAdd": "追加",
+      "customTooLong": "キーワードは最大40文字です。",
+      "customDuplicate": "このキーワードはすでに追加されています。",
+      "categories": {
+        "scenario": "シナリオ",
+        "entity": "もの・人物",
+        "setting": "環境・場所"
+      }
+    },
+    "describeStep": {
+      "title": "夢を描写する",
+      "titleLabel": "タイトル（任意）",
+      "titlePlaceholder": "夢に短いタイトルをつけましょう",
+      "contentLabel": "夢の内容",
+      "contentPlaceholder": "覚えていることをすべて書きましょう——場面、人物、感情など…",
+      "guidedQuestionsTitle": "ガイド質問",
+      "guidedQuestionsLoading": "ガイド質問を生成中…",
+      "guidedQuestions": {
+        "who": "夢に誰が登場しましたか？",
+        "where": "どこで起こりましたか？",
+        "details": "印象に残った色やディテールは何ですか？",
+        "feelings": "感情はどのように変化しましたか？"
+      },
+      "fragments": {
+        "title": "断片メモ（任意）",
+        "subtitle": "断片的なディテールしか覚えていない？それぞれ別々に書き留めれば、夢全体をまとめる必要はありません。",
+        "textPlaceholder": "この断片を一文か二文で書いてみましょう…",
+        "keywordLabel": "断片のキーワード（任意）",
+        "keywordPlaceholder": "この断片にキーワードを追加",
+        "keywordAdd": "追加",
+        "keywordLimit": "1つの断片にキーワードは最大5個までです。",
+        "add": "断片を追加",
+        "remove": "削除",
+        "limitReached": "断片は最大20個まで追加できます。"
+      }
+    },
+    "voice": {
+      "label": "または音声で記録",
+      "record": "録音",
+      "stop": "停止",
+      "recording": "録音中 {{time}}",
+      "transcribing": "音声を文字起こし中...",
+      "autoStopNote": "録音は5分後に自動的に停止します。",
+      "permissionDenied": "マイクへのアクセスが拒否されました。下の入力欄に記入できます。",
+      "failed": "録音中に問題が発生しました。もう一度お試しください。",
+      "transcribeFailed": "音声を文字起こしできませんでした。もう一度お試しいただくか、入力してください。",
+      "unsupported": "このブラウザは音声録音に対応していません。"
+    },
+    "visibility": {
+      "label": "匿名でコミュニティに共有"
+    },
+    "saved": {
+      "title": "夢を保存しました",
+      "goToDashboard": "ダッシュボードへ",
+      "piiForcedPrivate": "この記録には個人情報が含まれる可能性があるため、非公開にしました。",
+      "crisisCard": {
+        "title": "危機サポート",
+        "care": {
+          "self_harm": "つらい状況にあっていることを、心よりお見舞いします。",
+          "violence": "つらい経験をされたのですね。支援が受けられます。",
+          "trauma": "書き留めるには勇気がいります。支援が受けられます。",
+          "distress": "つらい気持ちを抱えているのですね。支援が受けられます。"
+        },
+        "careFallback": "つらい状況にあっていることを、心よりお見舞いします。",
+        "emergencyLine": "危機的な状況にある場合は、お住まいの地域の緊急通報先に電話してください。",
+        "gotIt": "了解しました",
+        "acknowledged": "確認しました"
+      }
+    },
+    "errors": {
+      "recordTooShort": "夢の内容の説明、断片、または1つ以上のキーワードが必要です。",
+      "generic": "夢の保存中に問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "analysis": {
+    "title": "夢の解釈",
+    "backToDreams": "夢一覧に戻る",
+    "untitledDream": "無題の夢",
+    "versionBadge": "解釈 v{{version}}",
+    "processing": {
+      "title": "夢を解釈中...",
+      "description": "通常1〜2分で完了します。このページを開いたままにしておくと、自動的に更新されます。",
+      "timedOut": "いつもより時間がかかっています。",
+      "refresh": "もう一度確認"
+    },
+    "failed": {
+      "title": "解釈が完了しませんでした",
+      "description": "解釈の生成中に問題が発生しました。夢の記録は無事です——もう一度お試しください。",
+      "retry": "再試行"
+    },
+    "notFound": "この夢は存在しないか、削除されました。",
+    "errors": {
+      "quota": "本日の解釈回数の上限に達しました。また明日お越しください。",
+      "inProgress": "すでに解釈を生成中です。しばらくお待ちください。",
+      "generic": "問題が発生しました。しばらくしてからもう一度お試しください。"
+    },
+    "themes": {
+      "title": "主なテーマ",
+      "weight": {
+        "low": "軽い",
+        "medium": "顕著",
+        "high": "中心"
+      }
+    },
+    "lenses": {
+      "tracks": {
+        "psychology": "心理学的視点",
+        "neuroscience": "神経科学的視点",
+        "symbolic": "伝統的シンボリズム",
+        "metaphysical": "中国の玄学"
+      },
+      "psychodynamic": { "label": "精神力動的視点" },
+      "jungian": { "label": "ユング的視点" },
+      "cognitive_experiential": { "label": "認知-体験的視点" },
+      "neuroscience": { "label": "認知神経科学的視点" },
+      "symbolic_zhougong": { "label": "伝統的象徴の視点" },
+      "astrology": { "label": "占星的象徴の視点" },
+      "metaphysical_wuxing": { "label": "五行学説の視点" },
+      "metaphysical_bagua": { "label": "八卦象数の視点" },
+      "confidence": {
+        "low": "推測",
+        "medium": "可能性",
+        "high": "明確"
+      },
+      "source": "出典"
+    },
+    "symbols": {
+      "title": "夢の中のシンボル",
+      "personal": "あなたの夢では",
+      "cultural": "伝統的な見方",
+      "sourceNote": "伝統的な民俗シンボリズムを現代的に解釈したもの——権威ある判断ではありません。"
+    },
+    "fortune": {
+      "title": "運勢のヒント",
+      "tone": {
+        "positive": "ポジティブ",
+        "neutral": "ニュートラル",
+        "caution": "注意"
+      },
+      "areas": {
+        "emotion": "感情",
+        "relationship": "人間関係",
+        "career": "仕事・キャリア",
+        "health_lifestyle": "健康・ライフスタイル",
+        "wealth": "金運"
+      },
+      "timeframe": "期間"
+    },
+    "wakingLife": {
+      "title": "現実生活とのつながり"
+    },
+    "questions": {
+      "title": "自分に問いかけてみよう"
+    },
+    "feedback": {
+      "title": "この解釈は役に立ちましたか？",
+      "yes": "はい、役立った",
+      "no": "あまり役立たなかった",
+      "reasonTitle": "どこが合いませんでしたか？",
+      "reasons": {
+        "wrong_tone": "トーンが違う",
+        "inaccurate": "夢の内容と合わない",
+        "too_generic": "漠然としすぎている",
+        "nonsense": "でたらめ",
+        "too_mystical": "神秘的すぎる",
+        "no_actionable": "具体的な提案がない",
+        "other": "その他"
+      },
+      "thanks": "ありがとうございます——あなたのフィードバックが改善の助けになります。"
+    },
+    "followUp": {
+      "title": "追加の質問をする",
+      "subtitle": "この夢についての会話を続けましょう。あなたの質問は非公開です。",
+      "placeholder": "夢について質問する...",
+      "send": "送信",
+      "sending": "送信中...",
+      "thinking": "考えています...",
+      "errors": {
+        "unavailable": "現在解釈サービスを利用できません。質問は保存されました。しばらくしてからもう一度お試しください。",
+        "safety": "ご入力の内容にはそのままお答えできません。表現を変えてもう一度お試しください。",
+        "rateLimited": "質問のペースが速すぎます。しばらく待ってからもう一度お試しください。",
+        "notReady": "この解釈はまだ質問を受け付けられません。",
+        "generic": "問題が発生しました。もう一度お試しください。"
+      }
+    },
+    "regenerate": "解釈を再生成",
+    "regenerating": "再生成中...",
+    "disclaimerTitle": "この解釈について",
+    "disclaimer": "この解釈は自己探求と娯楽のためのものであり、医療・心理・法律・財務上の助言ではありません。また、将来の出来事を保証するものではありません。",
+    "languageMismatch": "この解釈は現在の表示言語とは異なる言語で生成されています。",
+    "regenerateInLanguage": "現在の言語で再生成",
+    "stale": "この夢は解釈の生成後に編集されたため、解釈が最新の内容を反映していない可能性があります。",
+    "footer": {
+      "model": "{{model}} による生成"
+    }
+  },
+  "community": {
+    "title": "夢のコミュニティ",
+    "subtitle": "匿名で共有された夢のカードを探索——常に匿名。",
+    "alias": "匿名夢友 #{{number}}",
+    "settings": "コミュニティ設定",
+    "tabs": {
+      "latest": "最新",
+      "mostLiked": "人気順",
+      "favorites": "お気に入り"
+    },
+    "loading": "コミュニティフィードを読み込み中...",
+    "listError": "コミュニティフィードの読み込みに失敗しました。",
+    "retry": "再試行",
+    "empty": "まだ共有された夢がありません。自分の夢を記録して「匿名でコミュニティに共有」を選びましょう。",
+    "emptyFiltered": "このキーワードに一致する共有された夢はありません。",
+    "emptyFavorites": "まだお気に入りの夢がありません。カードを開いて ☆ を押すとここに保存されます。",
+    "tagFilter": "キーワード",
+    "clearFilter": "キーワードをクリア",
+    "pagination": {
+      "prev": "前へ",
+      "next": "次へ",
+      "status": "{{page}}ページ目 · 全{{total}}枚のカード"
+    },
+    "card": {
+      "resonance_other": "{{count}}人の夢見る人が似た夢を見ました",
+      "like": "いいね",
+      "liked": "いいね済み",
+      "favorite": "お気に入り",
+      "favorited": "お気に入り済み",
+      "comments": "コメント",
+      "report": "報告",
+      "intensity": "強さ",
+      "openDetail": "カードを開く"
+    },
+    "detail": {
+      "close": "閉じる",
+      "commentsTitle": "コメント（{{count}}）",
+      "commentEmpty": "まだコメントがありません。応援のひと言をどうぞ——身元は匿名のままです。",
+      "commentPlaceholder": "励ましのコメントを書きましょう...",
+      "commentSubmit": "送信",
+      "commentSubmitting": "送信中...",
+      "commentPendingNotice": "あなたのコメントは審査中のため、現在非表示です。審査に通ると表示されます。",
+      "commentFailed": "コメントの投稿に失敗しました。もう一度お試しください。",
+      "commentsFailed": "コメントの読み込みに失敗しました。",
+      "reportComment": "このコメントを報告"
+    },
+    "report": {
+      "title": "この{{target}}を報告",
+      "targetCard": "カード",
+      "targetComment": "コメント",
+      "reasonLabel": "報告する理由は何ですか？",
+      "reasons": {
+        "spam": "スパムや広告",
+        "abuse": "虐待的・嫌がらせ",
+        "sexual_content": "性的コンテンツ",
+        "violence": "暴力または自傷",
+        "privacy": "個人情報を含む",
+        "other": "その他"
+      },
+      "detailLabel": "補足説明（任意）",
+      "detailPlaceholder": "審査チームが知っておくべきことがあればご記入ください...",
+      "submit": "報告を送信",
+      "submitting": "送信中...",
+      "cancel": "キャンセル",
+      "success": "報告を受け付けました。審査チームがまもなく対応します。",
+      "duplicate": "このコンテンツはすでに報告済みです。",
+      "failed": "報告の送信に失敗しました。もう一度お試しください。"
+    },
+    "settingsPanel": {
+      "title": "コミュニティ設定",
+      "close": "閉じる",
+      "defaultPublic": "新しい夢をデフォルトでコミュニティに共有",
+      "defaultPublicNoteOn": "新しい夢は、記録ごとに共有を解除しない限り匿名で共有されます。後でこれをオフにすると、現在共有中の夢も非公開になります。",
+      "defaultPublicNoteOff": "新しい夢はデフォルトで非公開になり、現在共有中の夢も非公開に切り替わりました。記録時に個別に共有することはできます。",
+      "anonymousAlias": "あなたのコミュニティエイリアス",
+      "aliasRotates": "30日ごとに自動的に輪替します。",
+      "save": "保存",
+      "saving": "保存中...",
+      "saved": "設定を保存しました。",
+      "failed": "設定の保存に失敗しました。もう一度お試しください。"
+    }
+  },
+  "tags": {
+    "preset": {
+      "falling": "落下",
+      "flying": "飛行",
+      "being chased": "追われる",
+      "teeth falling out": "歯が抜ける",
+      "being late": "遅刻する",
+      "taking an exam": "試験を受ける",
+      "drowning": "おぼれる",
+      "losing something": "何かを失う",
+      "meeting a celebrity": "有名人に会う",
+      "driving": "運転する",
+      "getting married": "結婚する",
+      "pregnancy": "妊娠",
+      "death of a loved one": "大切な人を亡くす",
+      "arguing": "口論",
+      "hiding": "隠れる",
+      "swimming": "泳ぐ",
+      "climbing": "登る",
+      "stranger": "知らない人",
+      "family member": "家族",
+      "ex-partner": "元パートナー",
+      "animal": "動物",
+      "snake": "蛇",
+      "spider": "蜘蛛",
+      "dog": "犬",
+      "cat": "猫",
+      "baby": "赤ちゃん",
+      "crowd": "群衆",
+      "friend": "友達",
+      "doctor": "医者",
+      "mirror": "鏡",
+      "key": "鍵",
+      "water": "水",
+      "ocean": "海",
+      "forest": "森",
+      "house": "家",
+      "school": "学校",
+      "city": "都会",
+      "hospital": "病院",
+      "dark room": "暗い部屋",
+      "sky": "空",
+      "bridge": "橋",
+      "mountain": "山",
+      "beach": "ビーチ",
+      "office": "オフィス",
+      "cave": "洞窟",
+      "weightless": "無重力感",
+      "paralyzed": "体が動かない",
+      "lucid": "明晰夢"
+    }
+  },
+  "errors": {
+    "ageGate": "Dream Diaryを利用するには18歳以上である必要があります。",
+    "invalidBirthYear": "有効な生まれた年を入力してください。",
+    "countryRequired": "国または地域を選択してください。",
+    "emailInvalid": "有効なメールアドレスを入力してください。",
+    "passwordShort": "パスワードは8文字以上である必要があります。",
+    "passwordMismatch": "パスワードが一致しません。",
+    "emailTaken": "このメールアドレスはすでに登録されています。ログインをお試しください。",
+    "consentsRequired": "アカウントを作成するには、3つの規約すべてに同意する必要があります。",
+    "generic": "問題が発生しました。しばらくしてからもう一度お試しください。"
+  }
+}

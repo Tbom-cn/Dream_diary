@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 安全事件{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>安全事件</h1>
+  <span class="muted">L2 高风险链路记录 · 展示率/红线 1 口径仅统计梦境主体（source=dream），追问链路（followup）不计入</span>
+</header>
+
+{% if shown_rate is not none and shown_rate < 1 %}
+<div class="alert-box danger">
+  <strong>红线告警：安全转介展示率 {{ shown_rate | pct }}，低于 100%</strong>
+  <ul>
+    <li>存在未展示转介的安全事件；请核对 GET /referrals 展示链路，或对存量脏数据使用「标记已展示」修复。</li>
+  </ul>
+</div>
+{% else %}
+<div class="alert-box safe">转介展示率 100%（或暂无安全事件），红线 1 正常</div>
+{% endif %}
+
+<div class="metrics">
+  <div class="metric"><div class="label">事件总数</div><div class="value">{{ total }}</div></div>
+  <div class="metric"><div class="label">已展示转介</div><div class="value">{{ shown_total }}</div></div>
+  <div class="metric"><div class="label">已确认（ack）</div><div class="value">{{ acked_total }}</div></div>
+  <div class="metric">
+    <div class="label">转介展示率</div>
+    <div class="value {% if shown_rate is not none and shown_rate < 1 %}danger{% endif %}">{{ shown_rate | pct }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <tr><th>时间</th><th>标志</th><th>来源</th><th>转介展示</th><th>确认</th><th>梦境</th><th>操作</th></tr>
+    {% for s in events %}
+    <tr>
+      <td class="muted">{{ fmt_ts(s.created_at) }}</td>
+      <td><span class="badge red">{{ s.flag_type }}</span></td>
+      <td>{% if s.source == 'dream' %}<span class="badge green">梦境主体</span>{% else %}<span class="muted">追问</span>{% endif %}</td>
+      <td>{% if s.referral_shown %}<span class="badge green">shown</span>{% else %}<span class="badge red">NOT shown</span>{% endif %}</td>
+      <td>{% if s.referral_ack %}<span class="badge green">acked</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+      <td class="mono">{{ short_id(s.dream_id) }}</td>
+      <td>
+        {% if not s.referral_shown and s.source == 'dream' %}
+        <form method="post" action="/admin/safety-events/{{ s.id }}/mark-shown" class="inline"
+              onsubmit="return confirm('确认将该安全事件标记为已展示转介？仅用于数据修复。')">
+          <button type="submit">标记已展示</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="muted">暂无安全事件</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

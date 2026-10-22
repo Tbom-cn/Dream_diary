@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 运维监控{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>运维监控</h1>
+  <span class="muted">LLM 调用质量 / 任务队列 / 错误追踪与告警通道</span>
+</header>
+
+<div class="metrics">
+  <div class="metric"><div class="label">LLM 调用总数</div><div class="value">{{ ops.total_calls }}</div></div>
+  <div class="metric">
+    <div class="label">错误率</div>
+    <div class="value {% if ops.error_rate > 0.05 %}danger{% endif %}">{{ ops.error_rate | pct }}</div>
+  </div>
+  <div class="metric"><div class="label">降级率（fallback）</div><div class="value">{{ ops.fallback_rate | pct }}</div></div>
+  <div class="metric"><div class="label">平均延迟</div><div class="value">{{ '%.0f' | format(ops.avg_latency_ms) }} ms</div></div>
+  <div class="metric">
+    <div class="label">P95 延迟</div>
+    <div class="value {% if ops.p95_latency_ms > 20000 %}danger{% endif %}">{{ '%.0f' | format(ops.p95_latency_ms) }} ms</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">按任务分摊</h2>
+  <table>
+    <tr><th>task</th><th>调用</th><th>错误</th><th>降级</th><th>平均延迟</th><th>成本</th></tr>
+    {% for row in ops.tasks %}
+    <tr>
+      <td class="mono">{{ row.task }}</td>
+      <td>{{ row.calls }}</td>
+      <td>{{ row.errors }}{% if row.errors %}<span class="danger-text"> ●</span>{% endif %}</td>
+      <td>{{ row.fallbacks }}</td>
+      <td>{{ '%.0f' | format(row.avg_latency_ms) }} ms</td>
+      <td class="mono">${{ '%.4f' | format(row.cost_usd) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">暂无 LLM 调用记录</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">任务队列</h2>
+  <p class="muted">dev 为进程内 BackgroundTasks 形态，无外部队列可观测；生产接入 ARQ + Redis 后
+  在此展示队列深度与积压时长（红线 4：积压 &gt; 5 分钟告警）。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">错误追踪与告警</h2>
+  <p>
+    {% if sentry_url %}<a href="{{ sentry_url }}" target="_blank" rel="noopener">打开 Sentry 控制台</a>
+    {% else %}<span class="muted">未配置 SENTRY_URL，外链隐藏</span>{% endif %}
+  </p>
+  <form method="post" action="/admin/alerts/test" class="inline">
+    <input type="hidden" name="back" value="/admin/ops">
+    <button type="submit">发送测试告警</button>
+  </form>
+  <span class="muted">{% if webhook_configured %}已配置告警接收端（Slack / 飞书机器人）。{% else %}未配置 ALERT_WEBHOOK_URL，发送将提示失败。{% endif %}</span>
+</div>
+{% endblock %}

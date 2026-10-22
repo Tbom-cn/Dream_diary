@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Dream Diary 站点地图：只收录公开品牌页。
+  语言维度与前端一致（frontend/src/lib/seo.ts）：默认语言 en-US 用裸路径，
+  zh-CN / ja-JP 以 ?lang=<code> 作为可独立收录的地址，并用 xhtml:link 互相标注。
+  应用内页面（/app/*）与分享落地页（/s/*）不在本文件中，且由 robots.txt 屏蔽抓取。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- 落地页 -->
+  <url>
+    <loc>https://dream.colorisland.net/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/"/>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/?lang=ja-JP</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/"/>
+  </url>
+
+  <!-- 记忆机制说明页（核心卖点长文 + FAQ） -->
+  <url>
+    <loc>https://dream.colorisland.net/how-it-works</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/how-it-works?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/how-it-works?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/how-it-works"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/how-it-works?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/how-it-works?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/how-it-works?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/how-it-works"/>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/how-it-works?lang=ja-JP</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/how-it-works"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/how-it-works?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/how-it-works?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/how-it-works"/>
+  </url>
+
+  <!-- 用户服务协议 -->
+  <url>
+    <loc>https://dream.colorisland.net/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/terms?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/terms?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/terms"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/terms?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/terms?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/terms?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/terms"/>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/terms?lang=ja-JP</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/terms?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/terms?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/terms"/>
+  </url>
+
+  <!-- 隐私政策 -->
+  <url>
+    <loc>https://dream.colorisland.net/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/privacy?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/privacy?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/privacy?lang=zh-CN</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/privacy?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/privacy?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/privacy"/>
+  </url>
+  <url>
+    <loc>https://dream.colorisland.net/privacy?lang=ja-JP</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/privacy?lang=zh-CN"/>
+    <xhtml:link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/privacy?lang=ja-JP"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/privacy"/>
+  </url>
+
+</urlset>

@@ -1,0 +1,42 @@
+# Dream Diary ARQ worker（裸机部署：消费 Redis 队列里的异步任务）
+#
+# 安装（在 dream-diary-api.service 之后）：
+#   sudo cp deploy/systemd/dream-diary-worker.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now dream-diary-worker
+#
+# 前置条件：
+#   - 已部署服务器级共享 Redis（见 deploy/infra-compose.yml）；
+#   - /opt/projects/dream-diary/backend/.env 的 REDIS_URL 非空，且用**本项目专属库号**
+#     （如 redis://127.0.0.1:6379/1）。ARQ 默认队列名固定为 arq:queue，
+#     多项目共用同一库号会互相抢任务，必须靠库号隔离。
+#   - 与 api 共用同一个 EnvironmentFile（同一份数据库 / LLM / SMTP 配置）。
+#
+# 说明：
+#   - 与 api 同源码、同解释器，只是入口换成 arq（等价容器里的 worker 服务）；
+#   - 只做排序依赖，api 停止不会连带停掉 worker（迁移由 api 的 ExecStartPre 负责）。
+
+[Unit]
+Description=Dream Diary ARQ worker (bare-metal / systemd)
+After=network-online.target dream-diary-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dream
+Group=dream
+WorkingDirectory=/opt/projects/dream-diary/backend
+EnvironmentFile=/opt/projects/dream-diary/backend/.env
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/opt/projects/dream-diary/.venv/bin/python -m arq app.tasks.worker.WorkerSettings
+
+# 与 api 同机共存：限制内存占用
+MemoryMax=512M
+
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

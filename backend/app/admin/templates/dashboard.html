@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 数据看板{% endblock %}
+{% block content %}
+
+{# 指标卡宏：value_text 已格式化；danger=True 时标红；target 显示 MVP 目标 #}
+{% macro metric(label, value_text, danger=False, target=None) %}
+<div class="metric">
+  <div class="label">{{ label }}{% if target %} · 目标 {{ target }}{% endif %}</div>
+  <div class="value {% if danger %}danger{% endif %}">{{ value_text }}</div>
+</div>
+{% endmacro %}
+
+{# 布尔门槛简化：is not none and 比较为标红 #}
+<header class="top">
+  <h1>数据看板</h1>
+  <span class="muted">时区口径：UTC 近似 · 留存为全 cohort（登录用户） · 「会话」以主体（用户/匿名 ID）近似 · 周期口径：本周 = 当周记录链路，当月 = 反馈/成本/转化/schema/数据控制</span>
+</header>
+
+{% if violations %}
+<div class="alert-box danger">
+  <strong>红线告警：{{ violations|length }} 条发布红线被触发</strong>
+  <ul>
+    {% for v in violations %}
+    <li><strong>{{ v.title }}</strong> — {{ v.detail }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% else %}
+<div class="alert-box safe">四条发布红线全部正常（转介展示率 / 成本预算 / 禁忌命中 / 队列积压）</div>
+{% endif %}
+
+<div class="card">
+  <h2 style="margin-top: 0">北极星与留存</h2>
+  <div class="metrics">
+    {{ metric('WARU（本周记录者）', m.waru) }}
+    {{ metric('D1 留存', m.d1_retention | pct, m.d1_retention is not none and m.d1_retention < 0.30, '≥ 30%') }}
+    {{ metric('D7 留存', m.d7_retention | pct, m.d7_retention is not none and m.d7_retention < 0.18, '≥ 18%') }}
+    {{ metric('D30 留存', m.d30_retention | pct, m.d30_retention is not none and m.d30_retention < 0.10, '≥ 10%') }}
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">习惯</h2>
+  <div class="metrics">
+    {% if m.weekly_records_per_user is not none %}
+      {{ metric('周记录频次（次/周）', '%.1f' | format(m.weekly_records_per_user), m.weekly_records_per_user < 2.5, '≥ 2.5') }}
+    {% else %}
+      {{ metric('周记录频次（次/周）', '—', target='≥ 2.5') }}
+    {% endif %}
+    {{ metric('记录完成率', m.completion_rate | pct, m.completion_rate is not none and m.completion_rate < 0.75, '≥ 75%') }}
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">质量（解读链路）</h2>
+  <div class="metrics">
+    {{ metric('解读采纳率（本周）', m.analysis_adoption_rate | pct, m.analysis_adoption_rate is not none and m.analysis_adoption_rate < 0.60, '≥ 60%') }}
+    {{ metric('解读满意度（当月）', m.analysis_satisfaction | pct, m.analysis_satisfaction is not none and m.analysis_satisfaction < 0.70, '≥ 70%') }}
+    {% if m.analysis_regenerate_rate is not none %}
+      {{ metric('解读重新生成率（次/会话，本周）', '%.2f' | format(m.analysis_regenerate_rate), m.analysis_regenerate_rate > 0.5, '≤ 0.5') }}
+    {% else %}
+      {{ metric('解读重新生成率（次/会话，本周）', '—', target='≤ 0.5') }}
+    {% endif %}
+    {{ metric('Schema 失败率（当月）', m.schema_fail_rate | pct, m.schema_fail_rate is not none and m.schema_fail_rate > 0.01, '≤ 1%') }}
+    {{ metric('禁忌内容到达率（代理）', '0 次命中' if (eval_state.passed is not none and not eval_state.running and not eval_state.red_line_violations) else ((eval_state.red_line_violations ~ ' 次命中') if eval_state.red_line_violations else '—'), eval_state.red_line_violations > 0, '= 0（红线）') }}
+  </div>
+  <p class="muted">禁忌到达率无运行时数据源（后置校验拦截即不展示），以黄金评测 red_line_violations 为代理；采纳率口径为 view 会话中未 regenerate 占比（analysis_reply 上线后并入分子）。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">传播</h2>
+  <div class="metrics">
+    {{ metric('分享率（本周）', m.share_rate | pct, m.share_rate is not none and m.share_rate < 0.08, '≥ 8%') }}
+    {{ metric('分享转化率（当月）', m.share_conversion_rate | pct, target='观测') }}
+  </div>
+  <p class="muted">转化率分子 = 带 referrer_share_token 的注册用户（里程碑 10 起埋点），分母 = share_link_open 新访客；历史注册无归因不计入。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">社区</h2>
+  <div class="metrics">
+    {{ metric('社区互动率（本周）', m.community_interaction_rate | pct, m.community_interaction_rate is not none and m.community_interaction_rate < 0.15, '≥ 15%') }}
+    {{ metric('社区公开关闭率（本周）', m.community_privacy_off_rate | pct, m.community_privacy_off_rate is not none and m.community_privacy_off_rate > 0.30, '≤ 30%') }}
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">信任</h2>
+  <div class="metrics">
+    {{ metric('数据控制使用率（当月）', m.data_control_usage_rate | pct, target='观测') }}
+  </div>
+  <p class="muted">用过数据导出 / 删除的去重用户占当月 MAU 比例（观测项，仅关注异常飙升）。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">安全</h2>
+  <div class="metrics">
+    {{ metric('转介展示率（红线 1）', m.referral_shown_rate | pct, m.referral_shown_rate is not none and m.referral_shown_rate < 1, '= 100%（硬门槛）') }}
+    {{ metric('转介确认率（本周）', m.referral_ack_rate | pct, target='观测') }}
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">成本与体量</h2>
+  <div class="metrics">
+    {{ metric('当月 LLM 成本（红线 2）', '$' ~ ('%.2f' | format(m.month_cost_usd)) ~ ' / $' ~ ('%.0f' | format(m.month_budget_usd)), m.month_cost_usd > m.month_budget_usd, '≤ 预算') }}
+    {{ metric('用户总数', users_total) }}
+    {{ metric('事件总数', events_total) }}
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">黄金评测（禁忌红线数据源）</h2>
+  {% if eval_state.running %}
+    <p><span class="badge yellow">评测运行中…</span></p>
+  {% elif eval_state.passed is none %}
+    <p><span class="badge">尚未运行</span></p>
+  {% elif eval_state.passed %}
+    <p><span class="badge green">上次全部通过</span> <span class="muted">{{ eval_state.total }} 条用例 · {{ fmt_ts(eval_state.finished_at) }}</span></p>
+  {% else %}
+    <p><span class="badge red">上次失败</span> {% if eval_state.red_line_violations %}<span class="danger-text">禁忌红线命中 {{ eval_state.red_line_violations }} 次</span>{% endif %} <span class="muted">· {{ fmt_ts(eval_state.finished_at) }}</span></p>
+  {% endif %}
+  {% if eval_state.output_tail %}<pre>{{ eval_state.output_tail }}</pre>{% endif %}
+  <p class="muted">知识库条目增删改后自动触发回归；也可在 <a href="/admin/knowledge">内容库管理</a> 手动触发。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top: 0">红线告警 Webhook</h2>
+  <p class="muted">{% if webhook_configured %}已配置告警接收端（Slack / 飞书机器人）。{% else %}未配置：告警仅在页面标红，不推送。在 .env 设置 ALERT_WEBHOOK_URL 启用。{% endif %}</p>
+  <form method="post" action="/admin/alerts/test" class="inline">
+    <input type="hidden" name="back" value="/admin">
+    <button type="submit">发送测试告警</button>
+  </form>
+</div>
+{% endblock %}

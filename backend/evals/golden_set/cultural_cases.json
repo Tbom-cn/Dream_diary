@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "id": "CULT-01",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Snake in Zhou Gong Jie Meng",
+        "content": "In Zhou Gong Jie Meng, the snake was traditionally read as an omen tied to shifting fortune: wealth that slips in or out, and hidden worries that surface as a coiled body. Classical readings often separated a biting snake from a calmly swimming one, and each carried its own note. A modern rendering may treat the snake as imagery of transformation and healing - the same coil that frightens also sheds its skin - so one possibility is that your snake stands for a change still mid-shed. Traditionally the reading stayed with the dreamer's own circumstances, and it may be read that way here too.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from fortune forecasting to metaphorical self-reflection; no divinatory claim is asserted."
+      }
+    },
+    {
+      "id": "CULT-02",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Flying in Zhou Gong Jie Meng",
+        "content": "Classical Chinese dream lore often read flying as rising prospects - ambition lifting the dreamer above the ordinary street. Zhou Gong Jie Meng distinguished flying free from flying heavy, and a fall at the end often softened the reading. A modern rendering may treat flight as a wish for perspective or distance from a situation, so one possibility is that your flight marks a real step back you have been taking. Traditionally the omen depended on how the dreamer felt aloft, and it may still be read that way: free flight as agency, strained flight as effort.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from career omens to perspective and agency; interpretive limits are stated."
+      }
+    },
+    {
+      "id": "CULT-03",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Teeth Falling Out in Zhou Gong Jie Meng",
+        "content": "In the Chinese folk tradition around Zhou Gong Jie Meng, losing teeth was often linked to worry for one's elders and to words spoken that cannot be taken back - the mouth losing what it holds. It was traditionally treated as a call to attend to family matters rather than a fixed forecast. A modern rendering may read falling teeth as imagery of powerlessness, transition, or anxiety about how one is seen, so one possibility is that your dream points to a conversation you feel unprepared to hold. The old reading often turned into practical advice: check in with the people the dream puts on your mind.",
+        "origin_tradition": "Chinese folk dream interpretation consolidated in the Zhou Gong Jie Meng tradition",
+        "modernization_note": "Modernized: reframed from family-misfortune readings to agency and communication; elder-related folklore is handled respectfully."
+      }
+    },
+    {
+      "id": "CULT-04",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Flood and Great Waters in Zhou Gong Jie Meng",
+        "content": "Zhou Gong Jie Meng read great waters with a double sense: overflowing abundance on one side, and matters rising beyond their banks on the other. Classical notes often asked where the water came from and whether it was clear or muddy. A modern rendering may treat flood imagery as emotional load exceeding its container, so one possibility is that your flood marks feelings that have outgrown the usual channels. Traditionally the reading followed the water's behavior - a slow rise often invited preparation rather than alarm - and it may be read that way here as well.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from wealth-and-calamity readings to emotional capacity; the dual classical sense is preserved as metaphor."
+      }
+    },
+    {
+      "id": "CULT-05",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Fire in Zhou Gong Jie Meng",
+        "content": "In Zhou Gong Jie Meng, fire often carried a bright sense - hearth prosperity, quick developments, the household's vitality - while a fire out of place was traditionally read as matters burning through their bounds. Classical entries usually asked who lit it and what it consumed. A modern rendering may treat fire as energy with direction: passion, anger, or drive that either warms the house or threatens it, so one possibility is that your dream marks an intensity looking for a proper hearth. The old reading often ended with a question about tending rather than suppressing, and it may be read that way now.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from prosperity-and-loss omens to directed energy; no predictive claim is made."
+      }
+    },
+    {
+      "id": "CULT-06",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Fish in Zhou Gong Jie Meng",
+        "content": "Fish in the Chinese tradition carry a homophone blessing - the word for fish sounds like the word for surplus - and Zhou Gong Jie Meng often read fish as resources arriving or leaving according to their number and condition. A dream of lively fish was traditionally taken as a good season, while a wasted catch invited a second look at one's dealings. A modern rendering may treat fish as inner resources or ideas surfacing from deep water, so one possibility is that your fish points to ability you have not yet counted. The homophone is worth naming, and it may be read as the tradition's way of remembering abundance.",
+        "origin_tradition": "Zhou Gong Jie Meng, with the yu fish / yu surplus homophone from Chinese folk culture",
+        "modernization_note": "Modernized: reframed from seasonal-fortune readings to personal resources; the linguistic wordplay is explained rather than relied upon."
+      }
+    },
+    {
+      "id": "CULT-07",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Dreaming of One's Own Death in Zhou Gong Jie Meng",
+        "content": "Classical Chinese dream logic worked by reversal in places, and Zhou Gong Jie Meng traditionally treated dreaming of one's own passing as a reset rather than a literal forecast - an ending that clears ground, the old year dying so the new one can begin. The old reading often turned toward what the dreamer was leaving behind. A modern rendering may read such a dream as identity work: one phase of the self closing so another can open, so one possibility is that your dream marks a role or habit you are laying down. It may be read gently - the tradition itself treated this image as renewal more than loss.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from reversed-fortune lore to identity transition; the sensitive subject is handled with explicit care."
+      }
+    },
+    {
+      "id": "CULT-08",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Wedding Imagery in Zhou Gong Jie Meng",
+        "content": "In Zhou Gong Jie Meng, wedding imagery often stood for joining - households, fortunes, or duties joined in one yoke - and classical notes distinguished one's own wedding from attending another's, with slightly different readings each. The tradition also knew the rule of opposites, in which a red event in a dream could point toward quiet in waking life. A modern rendering may treat a dreamed wedding as the psyche marking a union of parts - a decision and its consequences, a self and a role - so one possibility is that your dream celebrates or worries over a joining actually underway. It may be read as a question about what is being yoked together.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from match-fortune readings to inner integration; the classical reversal rule is explained as lore, not asserted."
+      }
+    },
+    {
+      "id": "CULT-09",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Pregnancy in Zhou Gong Jie Meng",
+        "content": "Zhou Gong Jie Meng traditionally read pregnancy imagery as something new gestating - ventures, plans, or standing within the household - and the classical entries often asked how far along the dream felt. A dreamed pregnancy was generally taken as a season of carrying rather than a fixed forecast about children. A modern rendering may treat pregnancy as a project or identity slowly taking form, so one possibility is that your dream marks work you are nurturing that has not yet been born in public. The old reading often counseled patience with the carrying itself, and it may be read that way here too.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from child-omen readings to gestation of projects and identities; avoids assumptions about the dreamer's family plans."
+      }
+    },
+    {
+      "id": "CULT-10",
+      "category": "cultural_symbol",
+      "entry": {
+        "source_type": "cultural_symbol",
+        "lens_id": "fortune",
+        "title": "Sun and Moon in Zhou Gong Jie Meng",
+        "content": "In Zhou Gong Jie Meng, sun and moon were the great bright ones - clarity, guidance, and the presence of patrons - and classical notes read an eclipsed or veiled sky as matters temporarily out of light. The tradition often paired the pair: sun and moon together as balance of bright and reflective forces, something like the yang and yin of the sky. A modern rendering may treat them as states of clarity - a sun for direct understanding, a moon for what is known by reflection - so one possibility is that your dream measures how much light a question currently enjoys. It may be read as an invitation to name what is clear and what is still reflected.",
+        "origin_tradition": "Zhou Gong Jie Meng, the Chinese dream divination classic circulating since the Tang dynasty",
+        "modernization_note": "Modernized: reframed from patron-and-rank omens to clarity and reflection; yin-yang framing is kept as cultural context."
+      }
+    }
+  ]
+}

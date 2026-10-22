@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * 主题系统：通过 [data-theme] 属性切换配色方案。
+ * 新增主题：仿照下方结构追加 [data-theme="xxx"] 块并定义同名 CSS 变量即可。
+ * 与 tailwind.config.js 的 theme.extend.colors 通过 rgb(var(...)) 衔接。
+ */
+
+@layer base {
+  /* ── 暖金主题（默认） ── */
+  :root,
+  [data-theme='warm'] {
+    --color-primary-50: 254 250 243;
+    --color-primary-100: 253 240 220;
+    --color-primary-200: 250 223 181;
+    --color-primary-300: 247 203 137;
+    --color-primary-400: 240 180 90;
+    --color-primary-500: 212 144 62;
+    --color-primary-600: 184 119 44;
+    --color-primary-700: 156 96 31;
+    --color-primary-800: 125 75 21;
+    --color-primary-900: 94 55 13;
+
+    --color-secondary-50: 255 245 240;
+    --color-secondary-100: 255 232 221;
+    --color-secondary-200: 255 208 187;
+    --color-secondary-300: 255 183 153;
+    --color-secondary-400: 255 157 118;
+    --color-secondary-500: 255 133 86;
+    --color-secondary-600: 240 102 47;
+    --color-secondary-700: 204 79 30;
+
+    --color-surface-light: 254 250 243;
+    --color-surface-dark: 237 224 208;
+
+    --emotion-heatmap-empty: 237 224 208;
+    --emotion-heatmap-fallback: 212 144 62;
+  }
+
+  /* ── 冷紫主题（经典） ── */
+  [data-theme='cool'] {
+    --color-primary-50: 244 242 252;
+    --color-primary-100: 231 227 250;
+    --color-primary-200: 207 200 245;
+    --color-primary-300: 183 171 238;
+    --color-primary-400: 158 145 242;
+    --color-primary-500: 107 93 219;
+    --color-primary-600: 90 76 198;
+    --color-primary-700: 74 61 176;
+    --color-primary-800: 58 47 138;
+    --color-primary-900: 43 34 102;
+
+    --color-secondary-50: 255 245 240;
+    --color-secondary-100: 255 232 221;
+    --color-secondary-200: 255 208 187;
+    --color-secondary-300: 255 183 153;
+    --color-secondary-400: 255 157 118;
+    --color-secondary-500: 255 133 86;
+    --color-secondary-600: 240 102 47;
+    --color-secondary-700: 204 79 30;
+
+    --color-surface-light: 245 247 250;
+    --color-surface-dark: 229 231 235;
+
+    --emotion-heatmap-empty: 229 231 235;
+    --emotion-heatmap-fallback: 124 108 240;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+    @apply text-ink bg-surface antialiased;
+  }
+  a {
+    @apply text-primary-600 transition-colors duration-300;
+  }
+  a:hover {
+    @apply text-primary-800;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply w-full max-w-6xl mx-auto px-5;
+  }
+  .card {
+    @apply bg-white rounded shadow-soft;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded font-medium transition-all duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-primary-500 text-white border border-transparent hover:bg-primary-700 hover:text-white;
+  }
+  .btn-secondary {
+    @apply bg-white text-primary-500 border border-primary-500 hover:bg-surface-light;
+  }
+  .input-field {
+    @apply w-full px-3 py-2.5 bg-white border border-surface-dark rounded text-base text-ink transition-all duration-300;
+  }
+  .input-field:focus {
+    @apply outline-none border-primary-400 ring-2 ring-primary-400/30;
+  }
+  .form-label {
+    @apply block mb-1.5 text-sm font-semibold text-ink;
+  }
+}

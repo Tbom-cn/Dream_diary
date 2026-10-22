@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 图片资产：自旧项目 app/static/images/ 迁移 -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512x512.png" />
+    <!-- PWA：可安装性（里程碑 10） -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- iOS 加入主屏幕：独立窗口运行 + 图标下方显示的应用名 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Dream Diary" />
+    <!-- 主题色：迁移自旧版 base.html 的 theme-color -->
+    <meta name="theme-color" content="#6b5ddb" />
+
+    <!--
+      SEO 基础层（静态默认值）：
+      默认英文（en-US）用裸路径，中文/日文以 ?lang=zh-CN、?lang=ja-JP 直达；
+      运行时由 src/lib/seo.ts 的 SeoManager 按当前路由与语言重写这些标签。
+      核心定位：记录越久，越懂你（基于个人历史梦境向量的语义记忆检索）。
+    -->
+    <title>Dream Diary — The Longer You Record, the Better It Knows You</title>
+    <meta
+      name="description"
+      content="Dream Diary turns every dream you record into personal semantic memory: each entry is embedded as a vector, so analyses retrieve your own past dreams and grow more connected the longer you keep the diary."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dream.colorisland.net/" />
+    <link rel="alternate" hreflang="en-US" href="https://dream.colorisland.net/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://dream.colorisland.net/?lang=zh-CN" />
+    <link rel="alternate" hreflang="ja-JP" href="https://dream.colorisland.net/?lang=ja-JP" />
+    <link rel="alternate" hreflang="x-default" href="https://dream.colorisland.net/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dream Diary" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Dream Diary — The Longer You Record, the Better It Knows You" />
+    <meta
+      property="og:description"
+      content="Record your dreams and let semantic memory connect them over time — every new analysis retrieves your own past entries, so the diary understands you better the longer you use it."
+    />
+    <meta property="og:url" content="https://dream.colorisland.net/" />
+    <meta property="og:image" content="https://dream.colorisland.net/icon-512x512.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Dream Diary — The Longer You Record, the Better It Knows You" />
+    <meta
+      name="twitter:description"
+      content="Record your dreams and let semantic memory connect them over time — every new analysis retrieves your own past entries, so the diary understands you better the longer you use it."
+    />
+    <meta name="twitter:image" content="https://dream.colorisland.net/icon-512x512.png" />
+
+    <!-- 静态站点级结构化数据（页面级 FAQPage 由页面在运行时另写入 #page-jsonld） -->
+    <script type="application/ld+json" id="site-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Dream Diary",
+        "url": "https://dream.colorisland.net/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["en-US", "zh-CN", "ja-JP"],
+        "description": "A dream journal with personal semantic memory: every entry is embedded as a vector so analyses retrieve your own past dreams and grow more connected over time.",
+        "featureList": [
+          "Dream recording and AI-assisted interpretation",
+          "Personal semantic memory over your own past dreams (vector embeddings)",
+          "Pattern tracking across entries",
+          "Multi-language interface (English, Chinese, Japanese)",
+          "Installable web app (PWA)"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Dream Diary — The Longer You Record, the Better It Knows You</h1>
+      <p>
+        Dream Diary is a dream journal with personal semantic memory. Every dream you record is
+        embedded as a vector, so each new analysis retrieves your own past entries — the longer you
+        keep recording, the more connected your interpretations become.
+      </p>
+      <p>
+        Please enable JavaScript to use the app. You can also read
+        <a href="/how-it-works">how the semantic memory works</a>, our
+        <a href="/terms">Terms of Service</a> and
+        <a href="/privacy">Privacy Policy</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

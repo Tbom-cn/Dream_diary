@@ -1,0 +1,34 @@
+# ---- 环境变量与密钥（含敏感信息，禁止入库）----
+.env
+.env.*
+!.env.example
+
+# ---- 本地数据库与运行时产物 ----
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+# 分享卡片 PNG：dev 本地由服务运行时生成，不属于源码
+backend/static/share/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Node / 前端 ----
+node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

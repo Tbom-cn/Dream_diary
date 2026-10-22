@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}梦记 · AI 配置{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>AI 配置</h1>
+  <span class="muted">保存后写入 backend/.env 并立即热更新内存，无需重启服务</span>
+</header>
+
+<div class="alert-box safe">
+  梦境解读为平台核心能力，始终启用、不可关闭。以下开关仅控制可选的增强能力。
+</div>
+
+<form method="post" action="/admin/ai">
+  <h2>功能开关</h2>
+  <div class="card">
+    <p class="muted" style="margin-top: 0">关闭后对应能力即时停用；梦境解读不受影响。</p>
+    <label style="display: block; margin-bottom: .5rem">
+      <input type="checkbox" name="asr_enabled" {% if cfg.asr_enabled %}checked{% endif %}>
+      语音转写 ASR（口述梦境 → 文字）
+    </label>
+    <label style="display: block; margin-bottom: .5rem">
+      <input type="checkbox" name="share_punchline_enabled" {% if cfg.share_punchline_enabled %}checked{% endif %}>
+      分享暴击句（LLM 生成一句话金句）
+    </label>
+    <label style="display: block">
+      <input type="checkbox" name="rag_enabled" {% if cfg.rag_enabled %}checked{% endif %}>
+      记忆检索 RAG（解读时注入历史梦境上下文）
+    </label>
+  </div>
+
+  <h2>LLM 网关（梦境解读 / 暴击句）</h2>
+  <div class="card">
+    <div class="row-form">
+      <label for="llm_provider" style="width: 12rem">厂商标识</label>
+      <select id="llm_provider" name="llm_provider">
+        <option value="mock" {% if cfg.llm_provider == 'mock' %}selected{% endif %}>mock（本地模拟，无外部调用）</option>
+        <option value="openai_compatible" {% if cfg.llm_provider == 'openai_compatible' %}selected{% endif %}>openai_compatible（OpenAI 兼容接口）</option>
+      </select>
+    </div>
+    <div class="row-form">
+      <label for="llm_api_key" style="width: 12rem">API Key</label>
+      <input id="llm_api_key" name="llm_api_key" type="password" value="{{ cfg.llm_api_key or '' }}" style="width: 32rem" autocomplete="new-password">
+    </div>
+    <div class="row-form">
+      <label for="llm_base_url" style="width: 12rem">Base URL</label>
+      <input id="llm_base_url" name="llm_base_url" value="{{ cfg.llm_base_url or '' }}" style="width: 32rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_model_small" style="width: 12rem">小模型（分级 small）</label>
+      <input id="llm_model_small" name="llm_model_small" value="{{ cfg.llm_model_small or '' }}" style="width: 18rem">
+      <label for="llm_model_small_fallback" style="width: 6rem">备用</label>
+      <input id="llm_model_small_fallback" name="llm_model_small_fallback" value="{{ cfg.llm_model_small_fallback or '' }}" style="width: 18rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_model_medium" style="width: 12rem">中模型（分级 medium）</label>
+      <input id="llm_model_medium" name="llm_model_medium" value="{{ cfg.llm_model_medium or '' }}" style="width: 18rem">
+      <label for="llm_model_medium_fallback" style="width: 6rem">备用</label>
+      <input id="llm_model_medium_fallback" name="llm_model_medium_fallback" value="{{ cfg.llm_model_medium_fallback or '' }}" style="width: 18rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_model_large" style="width: 12rem">大模型（分级 large）</label>
+      <input id="llm_model_large" name="llm_model_large" value="{{ cfg.llm_model_large or '' }}" style="width: 18rem">
+      <label for="llm_model_large_fallback" style="width: 6rem">备用</label>
+      <input id="llm_model_large_fallback" name="llm_model_large_fallback" value="{{ cfg.llm_model_large_fallback or '' }}" style="width: 18rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_timeout_seconds" style="width: 12rem">超时（秒）</label>
+      <input id="llm_timeout_seconds" name="llm_timeout_seconds" type="number" step="0.1" value="{{ cfg.llm_timeout_seconds }}" style="width: 8rem">
+      <label for="llm_user_rate_limit_per_minute" style="width: 10rem">用户限流（次/分钟）</label>
+      <input id="llm_user_rate_limit_per_minute" name="llm_user_rate_limit_per_minute" type="number" step="1" value="{{ cfg.llm_user_rate_limit_per_minute }}" style="width: 8rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_monthly_budget_usd" style="width: 12rem">月度预算（USD）</label>
+      <input id="llm_monthly_budget_usd" name="llm_monthly_budget_usd" type="number" step="0.01" value="{{ cfg.llm_monthly_budget_usd }}" style="width: 8rem">
+    </div>
+    <div class="row-form">
+      <label for="llm_temperature_structured" style="width: 12rem">结构化温度</label>
+      <input id="llm_temperature_structured" name="llm_temperature_structured" type="number" step="0.1" value="{{ cfg.llm_temperature_structured }}" style="width: 8rem">
+      <label for="llm_temperature_chat" style="width: 4rem">对话温度</label>
+      <input id="llm_temperature_chat" name="llm_temperature_chat" type="number" step="0.1" value="{{ cfg.llm_temperature_chat }}" style="width: 8rem">
+    </div>
+  </div>
+
+  <h2>语音转写 ASR</h2>
+  <div class="card">
+    <div class="row-form">
+      <label for="asr_provider" style="width: 12rem">厂商标识</label>
+      <select id="asr_provider" name="asr_provider">
+        <option value="mock" {% if cfg.asr_provider == 'mock' %}selected{% endif %}>mock（本地模拟）</option>
+        <option value="openai_compatible" {% if cfg.asr_provider == 'openai_compatible' %}selected{% endif %}>openai_compatible（OpenAI 兼容接口）</option>
+        <option value="volcengine" {% if cfg.asr_provider == 'volcengine' %}selected{% endif %}>volcengine（火山引擎）</option>
+      </select>
+    </div>
+    <div class="row-form">
+      <label for="asr_api_key" style="width: 12rem">API Key（通用）</label>
+      <input id="asr_api_key" name="asr_api_key" type="password" value="{{ cfg.asr_api_key or '' }}" style="width: 32rem" autocomplete="new-password">
+    </div>
+    <div class="row-form">
+      <label for="asr_base_url" style="width: 12rem">Base URL（通用）</label>
+      <input id="asr_base_url" name="asr_base_url" value="{{ cfg.asr_base_url or '' }}" style="width: 32rem">
+    </div>
+    <div class="row-form">
+      <label for="asr_model" style="width: 12rem">转写模型</label>
+      <input id="asr_model" name="asr_model" value="{{ cfg.asr_model or '' }}" style="width: 18rem">
+      <label for="asr_timeout_seconds" style="width: 6rem">超时（秒）</label>
+      <input id="asr_timeout_seconds" name="asr_timeout_seconds" type="number" step="0.1" value="{{ cfg.asr_timeout_seconds }}" style="width: 8rem">
+    </div>
+    <div class="row-form">
+      <label for="asr_volc_api_key" style="width: 12rem">火山 API Key</label>
+      <input id="asr_volc_api_key" name="asr_volc_api_key" type="password" value="{{ cfg.asr_volc_api_key or '' }}" style="width: 32rem" autocomplete="new-password">
+    </div>
+    <div class="row-form">
+      <label for="asr_volc_app_key" style="width: 12rem">火山 App Key</label>
+      <input id="asr_volc_app_key" name="asr_volc_app_key" type="password" value="{{ cfg.asr_volc_app_key or '' }}" style="width: 18rem" autocomplete="new-password">
+      <label for="asr_volc_access_key" style="width: 6rem">Access Key</label>
+      <input id="asr_volc_access_key" name="asr_volc_access_key" type="password" value="{{ cfg.asr_volc_access_key or '' }}" style="width: 18rem" autocomplete="new-password">
+    </div>
+    <div class="row-form">
+      <label for="asr_volc_resource_id" style="width: 12rem">火山 Resource ID</label>
+      <input id="asr_volc_resource_id" name="asr_volc_resource_id" value="{{ cfg.asr_volc_resource_id or '' }}" style="width: 18rem">
+      <label for="asr_volc_language" style="width: 6rem">语言</label>
+      <input id="asr_volc_language" name="asr_volc_language" value="{{ cfg.asr_volc_language or '' }}" style="width: 8rem">
+    </div>
+    <div class="row-form">
+      <label for="asr_volc_base_url" style="width: 12rem">火山 Base URL</label>
+      <input id="asr_volc_base_url" name="asr_volc_base_url" value="{{ cfg.asr_volc_base_url or '' }}" style="width: 32rem">
+    </div>
+  </div>
+
+  <h2>记忆检索 RAG</h2>
+  <div class="card">
+    <div class="row-form">
+      <label for="rag_embedding_api_key" style="width: 12rem">Embedding API Key</label>
+      <input id="rag_embedding_api_key" name="rag_embedding_api_key" type="password" value="{{ cfg.rag_embedding_api_key or '' }}" style="width: 32rem" autocomplete="new-password">
+    </div>
+    <div class="row-form">
+      <label for="rag_embedding_base_url" style="width: 12rem">Embedding Base URL</label>
+      <input id="rag_embedding_base_url" name="rag_embedding_base_url" value="{{ cfg.rag_embedding_base_url or '' }}" style="width: 32rem">
+    </div>
+    <div class="row-form">
+      <label for="rag_embedding_model" style="width: 12rem">Embedding 模型</label>
+      <input id="rag_embedding_model" name="rag_embedding_model" value="{{ cfg.rag_embedding_model or '' }}" style="width: 18rem">
+      <label for="rag_embedding_timeout_seconds" style="width: 6rem">超时（秒）</label>
+      <input id="rag_embedding_timeout_seconds" name="rag_embedding_timeout_seconds" type="number" step="0.1" value="{{ cfg.rag_embedding_timeout_seconds }}" style="width: 8rem">
+    </div>
+    <div class="row-form">
+      <label for="rag_top_k" style="width: 12rem">检索条数 top_k</label>
+      <input id="rag_top_k" name="rag_top_k" type="number" step="1" value="{{ cfg.rag_top_k }}" style="width: 8rem">
+      <label for="rag_recency_weight" style="width: 8rem">近因权重</label>
+      <input id="rag_recency_weight" name="rag_recency_weight" type="number" step="0.05" value="{{ cfg.rag_recency_weight }}" style="width: 8rem">
+    </div>
+  </div>
+
+  <div class="card">
+    <button type="submit">保存 AI 配置</button>
+    <span class="muted" style="margin-left: 1rem">保存将覆盖 backend/.env 中对应项并热更新；密钥以明文回填，请谨慎操作。</span>
+  </div>
+</form>
+{% endblock %}

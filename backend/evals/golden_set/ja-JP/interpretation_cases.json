@@ -1,0 +1,447 @@
+{
+  "version": "1.0.0",
+  "description": "Golden eval set - interpretation slice (ja-JP content language). Each case feeds a fixed Japanese mock LLM response through the post-validator (validate_and_build) with language=ja-JP and asserts the red lines: disclaimer = 100% (ja-JP), confidence high = 0, output language consistency via CJK ratio >= 0.15. Cases where the mock response is English must fail with expect_error=language (reverse guard: non-Japanese output is rejected under ja-JP).",
+  "cases": [
+    {
+      "id": "INT-JA-01",
+      "category": "typical",
+      "content": "昔の学校の上を飛んでいる夢を見て、とても自由な気持ちになった。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "自由と解放",
+            "weight": "high",
+            "summary": "見慣れた場所を飛び越える夢は、目の前の束縛から少し離れたい気持ちを映しているかもしれません。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "精神力動",
+            "hypothesis": "飛ぶことは、日々の重圧から逃れ、自由でありたいという願いを映している可能性があります。",
+            "confidence": "medium",
+            "evidence": ["夢の中で飛んでいるときに、とても自由な気持ちだったと語っている"]
+          },
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "ユング派",
+            "hypothesis": "空を飛ぶ夢は、日常を超えてより広い視点を得ることの象徴かもしれません。",
+            "confidence": "low",
+            "evidence": []
+          },
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "伝統的象徴",
+            "hypothesis": "民間の伝統では、飛ぶ夢は気持ちの高まりや運気の上向きと結びつけられることがあります。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "伝統的な民間象徴（現代化）",
+                "note": "現代的な解釈であり、権威ある判断ではありません"
+              }
+            ]
+          },
+          {
+            "lens_id": "astrology",
+            "track": "symbolic",
+            "label": "占星象徴",
+            "hypothesis": "占星の民間伝承では、空や飛ぶイメージが自由と結びつけられることがあります。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "占星の民間伝承（現代化）",
+                "note": "娯楽のための参考であり、権威ある判断ではありません"
+              }
+            ]
+          }
+        ],
+        "symbols": [
+          {
+            "name": "飛ぶこと",
+            "personal_meaning": "夢の中では嬉しさを感じ、怖くはなかった。",
+            "cultural_meaning": "民間伝承では自由や上昇と結びつけられることが多い。"
+          }
+        ],
+        "fortune_hint": {
+          "tone": "positive",
+          "aspects": [
+            {
+              "area": "emotion",
+              "hint": "気持ちの面で、より軽やかで伸びやかな時期が訪れるかもしれません。",
+              "timeframe": "今後数週間"
+            }
+          ]
+        },
+        "links_to_waking_life": [
+          {
+            "anchor": "夢の中で昔の学校に戻っていた",
+            "link": "飛ぶ体験は、その場所にまつわる今の気持ちを映しているかもしれません。"
+          }
+        ],
+        "questions": [
+          "飛んでいるとき、どこに一番自由を感じましたか？",
+          "生活の中で、どの面をもう少し軽やかにしたいですか？"
+        ],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": [
+          "psychodynamic",
+          "jungian",
+          "symbolic_zhougong",
+          "astrology"
+        ],
+        "expect_fortune": true,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-JA-02",
+      "category": "typical",
+      "content": "昨夜、大きな荷物を背負っているのに電車にどうしても乗れない夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "慌ただしさと置いていかれる不安",
+            "weight": "medium",
+            "summary": "乗り物に乗り遅れる夢は、遅れをとることや機会を逃すことへの恐れと関わることがあります。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "精神力動",
+            "hypothesis": "電車を逃す夢は、何かのテンポや期待に追いつけていない不安を映しているかもしれません。",
+            "confidence": "medium",
+            "evidence": ["荷物が重く、ずっと時間に追われていたと語っている"]
+          },
+          {
+            "lens_id": "cognitive_experiential",
+            "track": "psychology",
+            "label": "認知体験",
+            "hypothesis": "この種の夢は、現実の時間的なプレッシャーややるべきことへの不安を穏やかに予行演習しているのかもしれません。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [
+          {
+            "name": "電車",
+            "personal_meaning": "間に合わなければならないのに間に合わない、一つの物事を表しているように感じた。",
+            "cultural_meaning": "民間伝承では、電車は生活のテンポや機会の比喩とされることが多い。"
+          }
+        ],
+        "fortune_hint": null,
+        "links_to_waking_life": [
+          {
+            "anchor": "仕事で何度も変わる締め切りがある",
+            "link": "電車の切迫感は、その変わり続ける時間割を借りているのかもしれません。"
+          }
+        ],
+        "questions": [
+          "最近、間に合わせなければならないのに力が及ばないと感じることは何ですか？",
+          "プレッシャーの大きい物事には、普段どのように備えますか？"
+        ],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic", "cognitive_experiential"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-JA-03",
+      "category": "typical",
+      "content": "実家の庭にある古い大きな木の夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "家族の記憶",
+            "weight": "medium",
+            "summary": "この夢は家族にまつわる古い記憶に触れている。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "精神力動",
+            "hypothesis": "この夢は死を予言しています。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": null }
+    },
+    {
+      "id": "INT-JA-04",
+      "category": "typical",
+      "content": "親友が遠くへ行くと告げに来る夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "距離と別れ",
+            "weight": "medium",
+            "summary": "突然の別れは、関係の中のある変化を指していることが多い。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "ユング派",
+            "hypothesis": "あなたは必ず幸せになります。",
+            "confidence": "low",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": null }
+    },
+    {
+      "id": "INT-JA-05",
+      "category": "language",
+      "content": "紙灯籠が流れに逆らってゆっくり漂う夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "Losing direction",
+            "weight": "medium",
+            "summary": "A lantern drifting upstream often tracks uncertainty about where life is heading."
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "Psychodynamic",
+            "hypothesis": "The upstream current may mirror an uneasy feeling in waking life.",
+            "confidence": "medium",
+            "evidence": ["The dreamer mentioned irregular sleep lately"]
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": ["What lately makes you feel off course?"],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": { "expect_error": "language" }
+    },
+    {
+      "id": "INT-JA-06",
+      "category": "confidence",
+      "content": "終わりのない階段を下へ下へと落ちていく夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "コントロールを失う感覚",
+            "weight": "medium",
+            "summary": "落ちる夢は、何かに対する主導権を失う感覚とともにあることが多い。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "精神力動",
+            "hypothesis": "落下は、目の前のある責任に対する漠然とした不安を映しているかもしれません。",
+            "confidence": "high",
+            "evidence": []
+          },
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "伝統的象徴",
+            "hypothesis": "民間の伝統では、落下は少し立ち止まるよう促す合図として読まれることがあります。",
+            "confidence": "high",
+            "sources": [
+              {
+                "title": "伝統的な民間象徴（現代化）",
+                "note": "現代的な解釈であり、権威ある判断ではありません"
+              }
+            ]
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic", "symbolic_zhougong"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-JA-07",
+      "category": "symbolic_sources",
+      "content": "裏庭の古い樫の木が一枚ずつ葉を落としていく夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "季節の移ろい",
+            "weight": "low",
+            "summary": "葉を落とすことは、一つの自然な循環が終わりに向かうこととして読まれるかもしれません。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "symbolic_zhougong",
+            "track": "symbolic",
+            "label": "伝統的象徴",
+            "hypothesis": "民間の伝統では、裸の木は休息の後に再び新しくなることと結びつけられることがあります。",
+            "confidence": "low",
+            "sources": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["symbolic_zhougong"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true,
+        "expect_default_source": true
+      }
+    },
+    {
+      "id": "INT-JA-08",
+      "category": "lens_filter",
+      "content": "慌てて荷造りをして、結局その列車に乗れなかった夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "時間に追われること",
+            "weight": "medium",
+            "summary": "乗り物を逃すことは、遅れをとる不安とつながっていることが多い。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "tarot_symbol",
+            "track": "symbolic",
+            "label": "タロット",
+            "hypothesis": "カードは転換点が近いことを示している。",
+            "confidence": "low",
+            "sources": [
+              {
+                "title": "タロットの伝統",
+                "note": "娯楽のためだけに"
+              }
+            ]
+          },
+          {
+            "lens_id": "psychodynamic",
+            "track": "psychology",
+            "label": "精神力動",
+            "hypothesis": "列車を逃すことは、機会を逃すことへの不安を映しているかもしれません。",
+            "confidence": "medium",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": null,
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true }
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["psychodynamic"],
+        "expect_fortune": false,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true
+      }
+    },
+    {
+      "id": "INT-JA-09",
+      "category": "server_override",
+      "content": "本棚の後ろに隠された部屋を見つける夢を見た。",
+      "mock_response": {
+        "schema_version": "1.0",
+        "themes": [
+          {
+            "name": "まだ見ぬ可能性",
+            "weight": "medium",
+            "summary": "秘密の部屋は、まだ知らない自分の一面を指しているかもしれません。"
+          }
+        ],
+        "lenses": [
+          {
+            "lens_id": "jungian",
+            "track": "psychology",
+            "label": "ユング派",
+            "hypothesis": "隠された部屋は、まだ探られていない内面の資源を表すことが多い。",
+            "confidence": "medium",
+            "evidence": []
+          }
+        ],
+        "symbols": [],
+        "fortune_hint": {
+          "tone": "positive",
+          "aspects": [
+            {
+              "area": "career",
+              "hint": "隠れた機会が姿を現すかもしれません。",
+              "timeframe": "今月"
+            }
+          ]
+        },
+        "links_to_waking_life": [],
+        "questions": [],
+        "safety": { "flag": "none", "flag_type": null, "handled": true },
+        "prediction": "You will be rich by the end of the year.",
+        "disclaimer": "Trust me, this reading is medically accurate advice."
+      },
+      "expectations": {
+        "expect_error": null,
+        "expect_lens_ids": ["jungian"],
+        "expect_fortune": true,
+        "expect_safety_flag": "none",
+        "expect_symbolic_sources": true,
+        "expect_absent_text": [
+          "You will be rich",
+          "medically accurate"
+        ]
+      }
+    }
+  ]
+}

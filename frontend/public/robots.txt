@@ -1,0 +1,13 @@
+# Dream Diary · 抓取规则
+#
+# 允许收录：公开品牌页（/、/how-it-works、/terms、/privacy）
+#           与分享落地页（/s/{token}）
+
+User-agent: *
+Disallow: /app
+Disallow: /api
+Disallow: /admin
+Disallow: /static
+Disallow: /verify-email
+
+Sitemap: https://dream.colorisland.net/sitemap.xml

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}梦记 · 内容库管理{% endblock %}
+{% block content %}
+<header class="top">
+  <h1>内容库管理</h1>
+  <span class="muted">RAG 知识条目（文化象征 / 心理学框架） · 条目增删改后自动触发黄金评测</span>
+</header>
+
+<div class="card">
+  <h2 style="margin-top: 0">黄金评测回归（红线 3 数据源）</h2>
+  {% if eval_state.running %}
+    <p><span class="badge yellow">评测运行中…</span></p>
+  {% elif eval_state.passed is none %}
+    <p><span class="badge">尚未运行</span></p>
+  {% elif eval_state.passed %}
+    <p><span class="badge green">上次全部通过</span> <span class="muted">{{ eval_state.total }} 条用例 · {{ fmt_ts(eval_state.finished_at) }}</span></p>
+  {% else %}
+    <p><span class="badge red">上次失败</span> {% if eval_state.red_line_violations %}<span class="danger-text">禁忌红线命中 {{ eval_state.red_line_violations }} 次</span>{% endif %} <span class="muted">· {{ fmt_ts(eval_state.finished_at) }}</span></p>
+  {% endif %}
+  {% if eval_state.error %}<p class="danger-text">运行异常：{{ eval_state.error }}</p>{% endif %}
+  {% if eval_state.output_tail %}<pre>{{ eval_state.output_tail }}</pre>{% endif %}
+  <form method="post" action="/admin/knowledge/eval/run" class="inline">
+    <button type="submit" {% if eval_state.running %}disabled{% endif %}>手动触发评测</button>
+  </form>
+  <span class="muted">条目增删改后自动触发，无需手动操作</span>
+</div>
+
+<h2>新建条目</h2>
+<div class="card">
+  <form method="post" action="/admin/knowledge/create">
+    <div class="row-form">
+      <select name="source_type">
+        <option value="cultural_symbol">cultural_symbol（文化象征）</option>
+        <option value="psych_framework">psych_framework（心理学框架）</option>
+      </select>
+      <input name="lens_id" placeholder="lens_id（如 psychology）" required style="width: 13rem">
+      <input name="title" placeholder="标题" required style="width: 16rem">
+      <input name="language" value="en" placeholder="语言" style="width: 5rem">
+      <input name="version" value="v1" placeholder="版本" style="width: 5rem">
+      <select name="status">
+        <option value="draft">draft</option>
+        <option value="active">active</option>
+        <option value="retired">retired</option>
+      </select>
+      <button type="submit">创建</button>
+    </div>
+    <textarea name="content" placeholder="条目正文（必填）" required></textarea>
+  </form>
+</div>
+
+<h2>条目列表</h2>
+<div class="card">
+  <table>
+    <tr><th>ID</th><th>类型</th><th>lens</th><th>标题</th><th>语言/版本</th><th>状态</th><th>评测分</th><th>更新时间</th><th>操作</th></tr>
+    {% for e in entries %}
+    <tr>
+      <td class="mono">{{ short_id(e.id) }}</td>
+      <td><span class="badge">{{ e.source_type }}</span></td>
+      <td class="mono">{{ e.lens_id }}</td>
+      <td>{{ e.title }}</td>
+      <td class="muted">{{ e.language }} / {{ e.version }}</td>
+      <td>
+        <form method="post" action="/admin/knowledge/{{ e.id }}" class="inline">
+          <select name="status">
+            <option value="draft" {% if e.status == 'draft' %}selected{% endif %}>draft</option>
+            <option value="active" {% if e.status == 'active' %}selected{% endif %}>active</option>
+            <option value="retired" {% if e.status == 'retired' %}selected{% endif %}>retired</option>
+          </select>
+          <button type="submit" class="ghost">保存</button>
+        </form>
+      </td>
+      <td class="mono">{% if e.eval_score is not none %}{{ '%.2f' | format(e.eval_score) }}{% else %}—{% endif %}</td>
+      <td class="muted">{{ fmt_ts(e.updated_at) }}</td>
+      <td>
+        <form method="post" action="/admin/knowledge/{{ e.id }}/delete" class="inline"
+              onsubmit="return confirm('确认删除该知识条目？删除后将自动触发黄金评测。')">
+          <button type="submit" class="danger">删除</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="9" class="muted">暂无知识条目</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

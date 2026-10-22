@@ -1,0 +1,16 @@
+# 环境配置（含密钥，禁止入库）
+.env
+.env.*
+!.env.example
+
+# 数据库文件
+*.db
+*.sqlite3
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 工具缓存
+.pytest_cache/
+.ruff_cache/
