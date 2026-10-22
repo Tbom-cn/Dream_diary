@@ -1,6 +1,6 @@
 # Dream Diary Backend
 
-FastAPI + SQLAlchemy 2.0 (async) 后端。当前交付范围为里程碑 1–10 全量：基础设施与埋点、认证与年龄门槛、梦境记录（文本 / 语音 ASR / 编辑）、安全护栏、AI 解读与追问（含内容编辑后的重解读过时标记）、社区、情绪热力图与分享卡片、管理后台、PWA 部署产物。
+FastAPI + SQLAlchemy 2.0 (async) 后端。当前交付范围为里程碑 1–10 全量：基础设施与埋点、认证与年龄门槛、梦境记录（文本 / 语音 ASR / 编辑）、安全护栏、AI 解读与追问（含内容编辑后的重解读过时标记）、社区、情绪热力图与分享卡片、推送设备令牌、管理后台、PWA 部署产物。
 
 ## 环境要求
 
@@ -41,10 +41,10 @@ python -m uvicorn app.main:app --reload --port 8000
 # 2. 删除残留文件（连同 WAL / SHM，只删主文件会留下脏状态）
 Remove-Item -Force -ErrorAction SilentlyContinue dream_diary.db, dream_diary.db-shm, dream_diary.db-wal
 
-# 3. 用迁移重建全部表（0001 → 0021）
+# 3. 用迁移重建全部表（0001 → 0022）
 & "C:\Users\doudou\anaconda3\envs\dream_diary\python.exe" -m alembic upgrade head
 
-# 4. 确认版本已到 head（应输出 0021 (head)）
+# 4. 确认版本已到 head（应输出 0022 (head)）
 & "C:\Users\doudou\anaconda3\envs\dream_diary\python.exe" -m alembic current
 
 # 5. 启动服务：lifespan 会自动补齐预置标签、危机转介资源等种子数据
@@ -63,7 +63,7 @@ Remove-Item -Force -ErrorAction SilentlyContinue dream_diary.db, dream_diary.db-
 
 ```powershell
 python -m pytest -k 关键词     # 只跑相关用例
-python -m pytest              # 全量 429 个用例（约 2 分钟）
+python -m pytest              # 全量 436 个用例（约 2 分钟）
 python -m pytest --lf         # 只重跑上次失败
 python -m ruff check .        # 静态检查
 python -m evals.run_eval      # AI 内容安全红线评测（CI 同样执行）
@@ -85,6 +85,7 @@ python -m arq app.tasks.worker.WorkerSettings
 - 邮件：`SMTP_HOST` 留空为 Mock 模式（验证链接输出到日志），配置后经 `smtplib` 真实发送。新用户注册（`pending` 分支）只发验证邮件，验证链接点击通过后补发欢迎邮件；`auto-verify` 模式注册即完成则注册时发欢迎邮件。发送失败区分处理：永久失败（如 5xx）仅记日志不抛出；瞬时失败（4xx 响应 / 连接类故障，如「454 too frequently sending」）抛 `TransientEmailError`，由 ARQ 按 `TASK_MAX_RETRIES` / `TASK_RETRY_DELAY_SECONDS` 自动重试
 - 埋点：服务端权威（注册成功自动写 `age_gate_pass` + `signup_complete`；梦境编辑保存成功自动写 `dream_edit`，带 `content_changed` / `tags_changed`），`POST /api/v1/events/batch` 支持 1 秒 sha256 去重
 - 社区卡片脱敏分层：信息流列表只下发 `summary_blurred`（保存时 `build_summary` → `redact_pii` → 截断 160 字符）；卡片详情（`GET /community/cards/{id}`）额外下发 `content_blurred`（`build_blurred_content`：PII 掩码、不截断，正文与片段并存时先正文后片段拼接，正文为空回退片段拼接），供详情页完整阅读原文，卡片轻量与隐私原则不变
+- 推送设备令牌：`POST /api/v1/devices/push-token` 按 `token` 全局唯一落库（唯一索引），同一 token 再次注册会刷新平台 / 设备信息并**改判归属当前用户**（设备换账号场景）；`DELETE /api/v1/devices/push-token?token=` 仅注销本人名下的令牌，删除他人令牌时静默不报错。表 `device_push_tokens` 由迁移 `0022` 建立
 - 配置：全部由 `app/core/config.py` 从 `.env` / 环境变量读取，字段全集见 [.env.example](./.env.example)。注意 `APP_ENV` 仅是管理后台展示字段，不改变运行时行为
 - 进程守护：生产用 systemd / Docker 的 `restart` 策略，**不使用 screen / nohup**
 - 管理后台（`app/admin/`）：纯 SSR 表单 + 303 重定向，独立于用户端 JWT（`ADMIN_PASSWORD` + itsdangerous 签名 cookie）。用户管理支持封禁 / 解封 / 物理删除（删除复用注销冷静期口径，连带清除全部个人数据，邮箱可重注册）；「配置中心」只读展示 `backend/.env` 全部条目（敏感值掩码）；「AI 配置」页可将 LLM 网关 / ASR / RAG 参数与功能开关写回 `.env` 并热更新内存（`ASR_ENABLED` / `RAG_ENABLED` / `SHARE_PUNCHLINE_ENABLED` 可即时开关口述转写、记忆检索、暴击句；梦境解读为核心能力始终启用）

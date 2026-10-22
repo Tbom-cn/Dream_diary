@@ -2,7 +2,7 @@
 
 - CORS：默认放行本地前端 dev server（配置项 cors_origins）；
 - Session 中间件：仅供管理后台使用（itsdangerous 签名 cookie，30 分钟）；
-- 路由：health / auth（含根路径 verify-email）/ events / admin / dreams / analysis / tags / asr / community；
+- 路由：health / auth（含根路径 verify-email）/ events / admin / dreams / analysis / tags / asr / community / devices；
 - lifespan：启动时幂等种子预置标签库（tags 表，44 条 en-US）。
 """
 
@@ -39,6 +39,7 @@ from app.routers import (
     asr,
     auth,
     community,
+    devices,
     dreams,
     emotions,
     events,
@@ -95,6 +96,7 @@ app.include_router(emotions.router)
 app.include_router(questions.router)
 app.include_router(asr.router)
 app.include_router(community.router)
+app.include_router(devices.router)
 app.include_router(share.router)
 app.include_router(share.public_router)  # /s/{token} 公开落地页（不在 /api/v1 下）
 app.include_router(stats.router)

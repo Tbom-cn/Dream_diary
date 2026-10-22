@@ -62,6 +62,10 @@
     "contentRequired": "夢の内容を入力してください",
     "emotionRequired": "主な感情を選択してください",
     "moreEmotions": "その他の感情...",
+    "getQuestions": "ガイド質問を取得",
+    "suggestedTags": "おすすめタグ",
+    "myTags": "よく使うタグ",
+    "presetTags": "プリセットタグ",
     "saved": "保存しました"
   },
   "analysis": {
@@ -87,7 +91,9 @@
     "followUp": "追加質問",
     "followUpPlaceholder": "分析について質問がありますか？",
     "send": "送信",
-    "safetyWarning": "高リスクコンテンツが検出されました。以下のリソースをご利用ください："
+    "safetyWarning": "高リスクコンテンツが検出されました。以下のリソースをご利用ください：",
+    "feedbackAsk": "この分析は役に立ちましたか？",
+    "followUpFailed": "追加質問に失敗しました。しばらくしてからお試しください"
   },
   "community": {
     "title": "コミュニティ",
@@ -113,19 +119,55 @@
     "displayName": "表示名",
     "anonymousAlias": "匿名ID",
     "resonance": "{{count}}人が似た夢を見ました",
-    "noCards": "コミュニティに投稿がありません"
+    "noCards": "コミュニティに投稿がありません",
+    "cardDetail": "夢カード",
+    "cardNotFound": "コンテンツが存在しないか削除されました",
+    "loadFailed": "読み込みに失敗しました",
+    "commentFailed": "コメントに失敗しました",
+    "noComments": "まだコメントがありません。最初に書き込んでみましょう！",
+    "send": "送信",
+    "reportSubmitted": "報告を送信しました。順次対応いたします。",
+    "reportFailed": "報告に失敗しました",
+    "settingsSaved": "コミュニティ設定を保存しました",
+    "defaultPublicHint": "オンにすると、新しく記録した夢がデフォルトでコミュニティに共有されます",
+    "displayNameHint": "コミュニティで表示される名前です。空欄の場合は匿名IDが使われます。",
+    "displayNamePlaceholder": "表示名を入力",
+    "reportReasons": {
+      "spam": "スパム",
+      "abuse": "誹謗中傷",
+      "sexual_content": "性的コンテンツ",
+      "violence": "暴力的コンテンツ",
+      "privacy": "プライバシー侵害",
+      "other": "その他"
+    }
   },
   "heatmap": {
     "title": "感情ヒートマップ",
     "intensity": "強度",
-    "count": "{{count}}件の夢"
+    "count": "{{count}}件の夢",
+    "months": "{{count}}か月",
+    "noData": "記録がありません",
+    "rangeHint": "{{start}} 〜 {{end}}",
+    "untitled": "無題の夢",
+    "weekdays": {
+      "sun": "日",
+      "mon": "月",
+      "tue": "火",
+      "wed": "水",
+      "thu": "木",
+      "fri": "金",
+      "sat": "土"
+    }
   },
   "profile": {
     "title": "マイページ",
     "email": "メールアドレス",
     "memberSince": "登録日",
     "exportData": "データエクスポート",
+    "exportSuccess": "データをエクスポートし、クリップボードにコピーしました",
+    "exportFailed": "エクスポートに失敗しました。しばらくしてからお試しください",
     "deleteAccount": "アカウント削除",
+    "deleteFailed": "アカウント削除に失敗しました。しばらくしてからお試しください",
     "deleteConfirm": "アカウントを削除してもよろしいですか？データは30日後に完全に削除されます。",
     "language": "言語",
     "settings": "設定",

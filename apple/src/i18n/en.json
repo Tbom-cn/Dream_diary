@@ -62,6 +62,10 @@
     "contentRequired": "Please enter your dream content",
     "emotionRequired": "Please select a primary emotion",
     "moreEmotions": "More emotions...",
+    "getQuestions": "Get guided questions",
+    "suggestedTags": "Suggested Tags",
+    "myTags": "My Frequent Tags",
+    "presetTags": "Preset Tags",
     "saved": "Saved"
   },
   "analysis": {
@@ -87,7 +91,9 @@
     "followUp": "Ask a follow-up",
     "followUpPlaceholder": "Any questions about the analysis?",
     "send": "Send",
-    "safetyWarning": "High-risk content detected. Resources available:"
+    "safetyWarning": "High-risk content detected. Resources available:",
+    "feedbackAsk": "Was this analysis helpful to you?",
+    "followUpFailed": "Follow-up failed, please try again later"
   },
   "community": {
     "title": "Community",
@@ -113,19 +119,55 @@
     "displayName": "Display Name",
     "anonymousAlias": "Anonymous Alias",
     "resonance": "{{count}} people had a similar dream",
-    "noCards": "No community content"
+    "noCards": "No community content",
+    "cardDetail": "Dream Card",
+    "cardNotFound": "Content not found or removed",
+    "loadFailed": "Failed to load",
+    "commentFailed": "Failed to comment",
+    "noComments": "No comments yet. Be the first to say something!",
+    "send": "Send",
+    "reportSubmitted": "Report submitted. We'll handle it soon.",
+    "reportFailed": "Failed to report",
+    "settingsSaved": "Community settings saved",
+    "defaultPublicHint": "When on, new dreams are shared to the community by default",
+    "displayNameHint": "The name shown in the community. Leave blank to use your anonymous alias.",
+    "displayNamePlaceholder": "Enter display name",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abusive content",
+      "sexual_content": "Sexual content",
+      "violence": "Violent content",
+      "privacy": "Privacy violation",
+      "other": "Other"
+    }
   },
   "heatmap": {
     "title": "Emotion Heatmap",
     "intensity": "Intensity",
-    "count": "{{count}} dreams"
+    "count": "{{count}} dreams",
+    "months": "{{count}} months",
+    "noData": "No records yet",
+    "rangeHint": "{{start}} to {{end}}",
+    "untitled": "Untitled dream",
+    "weekdays": {
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat"
+    }
   },
   "profile": {
     "title": "Profile",
     "email": "Email",
     "memberSince": "Member Since",
     "exportData": "Export Data",
+    "exportSuccess": "Data exported and copied to clipboard",
+    "exportFailed": "Export failed, please try again later",
     "deleteAccount": "Delete Account",
+    "deleteFailed": "Failed to delete account, please try again later",
     "deleteConfirm": "Are you sure you want to delete your account? Data will be permanently removed after 30 days.",
     "language": "Language",
     "settings": "Settings",

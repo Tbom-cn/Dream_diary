@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import { router } from 'expo-router'
 import { useTranslation } from 'react-i18next'
-import { dreamsApi, asrApi } from '@/api/dreams'
+import { dreamsApi, asrApi, tagsApi, emotionsApi, questionsApi } from '@/api/dreams'
 import { EMOTIONS } from '@/types'
 import type { DreamInput, DreamSource, Emotion, DreamVisibility } from '@/types'
 import { EMOTION_COLORS, EMOTION_LABELS } from '@/constants/config'
@@ -50,6 +50,51 @@ export default function RecordScreen() {
   const [transcribing, setTranscribing] = useState(false)
   const recordingRef = useRef(false)
 
+  // 个性化推荐：我的常用标签 / 预设标签 / 内容推荐标签 / 引导问题
+  const [myTags, setMyTags] = useState<string[]>([])
+  const [presetTags, setPresetTags] = useState<string[]>([])
+  const [suggestedTags, setSuggestedTags] = useState<string[]>([])
+  const [myEmotions, setMyEmotions] = useState<string[]>([])
+  const [guidedQuestions, setGuidedQuestions] = useState<string[]>([])
+  const [loadingQuestions, setLoadingQuestions] = useState(false)
+  const suggestTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // 载入常用标签 / 预设标签 / 常用情绪（失败静默，不阻塞记录）
+  useEffect(() => {
+    const loadMeta = async () => {
+      try {
+        const [mine, preset, emotions] = await Promise.all([
+          tagsApi.mine(),
+          tagsApi.preset(),
+          emotionsApi.mine(),
+        ])
+        setMyTags(mine.tags)
+        setPresetTags(preset.tags.map((tag) => tag.name))
+        setMyEmotions(emotions.emotions)
+      } catch {}
+    }
+    loadMeta()
+  }, [])
+
+  // 根据梦境内容向后端请求标签建议（输入停顿 800ms 后触发）
+  useEffect(() => {
+    if (suggestTimer.current) clearTimeout(suggestTimer.current)
+    const text = content.trim()
+    if (text.length < 4) {
+      setSuggestedTags([])
+      return
+    }
+    suggestTimer.current = setTimeout(async () => {
+      try {
+        const res = await tagsApi.suggest(text)
+        setSuggestedTags(res.tags)
+      } catch {}
+    }, 800)
+    return () => {
+      if (suggestTimer.current) clearTimeout(suggestTimer.current)
+    }
+  }, [content])
+
   // 录音计时
   useEffect(() => {
     if (!recording) return
@@ -77,6 +122,34 @@ export default function RecordScreen() {
 
   const handleRemoveTag = (tag: string) => {
     setTags(tags.filter((t) => t !== tag))
+  }
+
+  /** 添加标签（去重、上限 10 个） */
+  const addTag = (tag: string) => {
+    const trimmed = tag.trim()
+    if (trimmed && !tags.includes(trimmed) && tags.length < 10) {
+      setTags((prev) => [...prev, trimmed])
+    }
+  }
+
+  /** 向后端请求引导问题（基于已选情绪 / 强度 / 标签） */
+  const handleGetQuestions = async () => {
+    if (!selectedEmotion) {
+      Alert.alert('', t('dream.emotionRequired', '请选择主要情绪'))
+      return
+    }
+    setLoadingQuestions(true)
+    try {
+      const res = await questionsApi.guided(
+        { emotion_primary: selectedEmotion, emotion_intensity: intensity, keywords: tags },
+        i18n.language ?? 'zh-CN',
+      )
+      setGuidedQuestions(res.questions)
+    } catch {
+      Alert.alert(t('common.error', '出错了'), t('common.networkError', '网络连接失败，请稍后重试'))
+    } finally {
+      setLoadingQuestions(false)
+    }
   }
 
   // ==================== 语音录入 ====================
@@ -188,7 +261,21 @@ export default function RecordScreen() {
     }
   }
 
-  const visibleEmotions = showMoreEmotions ? EMOTIONS : EMOTIONS.slice(0, 8)
+  // 常用情绪优先展示：我的常用情绪在前，其余按默认顺序
+  const orderedEmotions = myEmotions.length
+    ? [
+        ...EMOTIONS.filter((e) => myEmotions.includes(e)),
+        ...EMOTIONS.filter((e) => !myEmotions.includes(e)),
+      ]
+    : EMOTIONS
+  const visibleEmotions = showMoreEmotions ? orderedEmotions : orderedEmotions.slice(0, 8)
+
+  // 标签建议分组：推荐标签 / 我的常用标签 / 预设标签（已选中的不再重复展示）
+  const tagGroups: { label: string; items: string[] }[] = [
+    { label: t('dream.suggestedTags', '推荐标签'), items: suggestedTags },
+    { label: t('dream.myTags', '我的常用标签'), items: myTags.slice(0, 10) },
+    { label: t('dream.presetTags', '预设标签'), items: presetTags.slice(0, 12) },
+  ].map((group) => ({ ...group, items: group.items.filter((tag) => !tags.includes(tag)) }))
 
   return (
     <KeyboardAvoidingView
@@ -294,6 +381,30 @@ export default function RecordScreen() {
           </>
         )}
 
+        {/* 引导问题 */}
+        {selectedEmotion && (
+          <View style={styles.guideCard}>
+            <TouchableOpacity
+              style={[styles.guideBtn, loadingQuestions && { opacity: 0.6 }]}
+              onPress={handleGetQuestions}
+              disabled={loadingQuestions}
+            >
+              {loadingQuestions ? (
+                <ActivityIndicator color="#8B5CF6" size="small" />
+              ) : (
+                <Text style={styles.guideBtnText}>{t('dream.getQuestions', '获取引导问题')}</Text>
+              )}
+            </TouchableOpacity>
+            {guidedQuestions.length > 0 && (
+              <View style={styles.questions}>
+                {guidedQuestions.map((q, i) => (
+                  <Text key={i} style={styles.questionText}>· {q}</Text>
+                ))}
+              </View>
+            )}
+          </View>
+        )}
+
         {/* 标签 */}
         <Text style={styles.sectionTitle}>{t('dream.tags', '标签')}</Text>
         <View style={styles.tagInputRow}>
@@ -318,6 +429,22 @@ export default function RecordScreen() {
               </TouchableOpacity>
             ))}
           </View>
+        )}
+
+        {/* 标签建议：推荐 / 我的常用 / 预设 */}
+        {tagGroups.map((group) =>
+          group.items.length > 0 ? (
+            <View key={group.label} style={styles.tagGroup}>
+              <Text style={styles.tagGroupLabel}>{group.label}</Text>
+              <View style={styles.tagSuggestRow}>
+                {group.items.map((tag) => (
+                  <TouchableOpacity key={tag} style={styles.suggestChip} onPress={() => addTag(tag)}>
+                    <Text style={styles.suggestChipText}>+ {tag}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          ) : null,
         )}
 
         {/* 可见性 */}
@@ -391,6 +518,25 @@ const styles = StyleSheet.create({
   },
   emotionChipText: { fontSize: 13, color: '#d0d0e0' },
   moreText: { color: '#8B5CF6', fontSize: 13, marginTop: 8, textAlign: 'center' },
+  guideCard: { marginBottom: 12 },
+  guideBtn: {
+    borderRadius: 12, paddingVertical: 12, alignItems: 'center',
+    backgroundColor: '#16213e', borderWidth: 1, borderColor: '#8B5CF6',
+  },
+  guideBtnText: { color: '#8B5CF6', fontSize: 14, fontWeight: '600' },
+  questions: {
+    marginTop: 10, backgroundColor: '#16213e', borderRadius: 12, padding: 14,
+    borderWidth: 0.5, borderColor: '#2a2a4a', gap: 8,
+  },
+  questionText: { fontSize: 14, color: '#c4b5fd', lineHeight: 20 },
+  tagGroup: { marginTop: 10 },
+  tagGroupLabel: { fontSize: 12, color: '#6b6b8b', marginBottom: 6 },
+  tagSuggestRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  suggestChip: {
+    paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8,
+    backgroundColor: 'transparent', borderWidth: 1, borderColor: '#2a2a4a',
+  },
+  suggestChipText: { color: '#a0a0c0', fontSize: 13 },
   intensityRow: { flexDirection: 'row', gap: 12, justifyContent: 'center', marginBottom: 12 },
   intensityDot: {
     width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center',

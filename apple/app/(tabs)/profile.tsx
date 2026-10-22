@@ -3,17 +3,21 @@
  */
 import { useEffect, useState } from 'react'
 import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert,
+  View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator,
 } from 'react-native'
 import { useTranslation } from 'react-i18next'
 import { router } from 'expo-router'
 import type { Href } from 'expo-router'
+import * as Clipboard from 'expo-clipboard'
 import { useAuthStore } from '@/stores/auth'
+import { accountApi } from '@/api/stats'
 import { SUPPORTED_LANGUAGES } from '@/constants/config'
 
 export default function ProfileScreen() {
   const { t, i18n } = useTranslation()
   const { user, logout, refreshUser } = useAuthStore()
+  const [exporting, setExporting] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     refreshUser()
@@ -42,9 +46,44 @@ export default function ProfileScreen() {
       t('profile.deleteConfirm', '确定注销？数据将在30天后永久删除。'),
       [
         { text: t('common.cancel', '取消'), style: 'cancel' },
-        { text: t('common.confirm', '确认'), style: 'destructive', onPress: () => {} },
+        {
+          text: t('common.confirm', '确认'),
+          style: 'destructive',
+          onPress: async () => {
+            setDeleting(true)
+            try {
+              await accountApi.delete()
+              // 注销成功：清除本地会话，根布局会自动切回登录页
+              await logout()
+            } catch (e: any) {
+              Alert.alert(
+                t('common.error', '出错了'),
+                e?.message ?? t('profile.deleteFailed', '注销失败，请稍后重试'),
+              )
+            } finally {
+              setDeleting(false)
+            }
+          },
+        },
       ],
     )
+  }
+
+  const handleExportData = async () => {
+    if (exporting) return
+    setExporting(true)
+    try {
+      const data = await accountApi.exportData()
+      await Clipboard.setStringAsync(JSON.stringify(data, null, 2))
+      Alert.alert('', t('profile.exportSuccess', '数据已导出并复制到剪贴板'))
+    } catch (e: any) {
+      Alert.alert(
+        t('common.error', '出错了'),
+        e?.message ?? t('profile.exportFailed', '导出失败，请稍后重试'),
+      )
+    } finally {
+      setExporting(false)
+    }
   }
 
   const currentLang = i18n.language ?? 'zh-CN'
@@ -90,11 +129,23 @@ export default function ProfileScreen() {
         >
           <Text style={styles.menuText}>{t('profile.notifications', '消息通知')}</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.menuItem} onPress={() => {}}>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => router.push('/settings/community' as Href)}
+        >
           <Text style={styles.menuText}>{t('community.settings', '社区设置')}</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.menuItem} onPress={() => {}}>
-          <Text style={styles.menuText}>{t('profile.exportData', '导出数据')}</Text>
+        <TouchableOpacity
+          style={styles.menuItem}
+          onPress={() => router.push('/stats/heatmap' as Href)}
+        >
+          <Text style={styles.menuText}>{t('heatmap.title', '情绪热力图')}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.menuItem} onPress={handleExportData} disabled={exporting}>
+          <View style={styles.menuRow}>
+            <Text style={styles.menuText}>{t('profile.exportData', '导出数据')}</Text>
+            {exporting && <ActivityIndicator size="small" color="#8B5CF6" />}
+          </View>
         </TouchableOpacity>
       </View>
 
@@ -103,8 +154,11 @@ export default function ProfileScreen() {
         <TouchableOpacity style={styles.menuItem} onPress={handleLogout}>
           <Text style={[styles.menuText, { color: '#F59E0B' }]}>{t('auth.logout', '退出登录')}</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.menuItem} onPress={handleDeleteAccount}>
-          <Text style={[styles.menuText, { color: '#EF4444' }]}>{t('profile.deleteAccount', '注销账号')}</Text>
+        <TouchableOpacity style={styles.menuItem} onPress={handleDeleteAccount} disabled={deleting}>
+          <View style={styles.menuRow}>
+            <Text style={[styles.menuText, { color: '#EF4444' }]}>{t('profile.deleteAccount', '注销账号')}</Text>
+            {deleting && <ActivityIndicator size="small" color="#EF4444" />}
+          </View>
         </TouchableOpacity>
       </View>
 
@@ -137,6 +191,7 @@ const styles = StyleSheet.create({
   langText: { fontSize: 13, color: '#a0a0c0', fontWeight: '500' },
   langTextActive: { color: '#fff' },
   menuItem: { paddingVertical: 14, borderBottomWidth: 0.5, borderBottomColor: '#2a2a4a' },
+  menuRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   menuText: { fontSize: 15, color: '#e0e0ff' },
   version: { fontSize: 12, color: '#4a4a6a', textAlign: 'center', marginTop: 24 },
 })

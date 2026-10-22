@@ -75,7 +75,7 @@ export default function CommunityScreen() {
   const renderCard = ({ item, index }: { item: CommunityCard; index: number }) => (
     <TouchableOpacity
       style={styles.card}
-      onPress={() => router.push(`/dreams/${item.id}` as any)}
+      onPress={() => router.push(`/community/${item.id}` as any)}
     >
       <View style={styles.cardHeader}>
         <View style={[styles.emotionBadge, { backgroundColor: EMOTION_COLORS[item.emotion_primary] ?? '#6b6b8b' }]}>

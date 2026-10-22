@@ -21,6 +21,7 @@ from app.models.community import (
     ReportTargetType,
 )
 from app.models.consent import Consent, ConsentType
+from app.models.device_push_token import DevicePushToken
 from app.models.dream import (
     Dream,
     DreamFragment,
@@ -55,6 +56,7 @@ __all__ = [
     "CommunityReport",
     "Consent",
     "ConsentType",
+    "DevicePushToken",
     "Dream",
     "DreamAnalysis",
     "DreamEmbedding",

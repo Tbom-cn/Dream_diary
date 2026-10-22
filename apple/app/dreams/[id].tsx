@@ -1,19 +1,25 @@
 /**
  * 梦境详情页面（含解读）
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   View, Text, ScrollView, TouchableOpacity, StyleSheet,
-  ActivityIndicator, Alert,
+  ActivityIndicator, Alert, TextInput, Linking,
 } from 'react-native'
 import { useLocalSearchParams, Stack } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { dreamsApi } from '@/api/dreams'
-import { analysisApi } from '@/api/analysis'
-import { shareApi } from '@/api/stats'
+import { analysisApi, streamFollowUp, type FollowUpStream } from '@/api/analysis'
+import { shareApi, safetyApi } from '@/api/stats'
 import { EMOTION_COLORS, EMOTION_LABELS, LENS_TRACK_LABELS } from '@/constants/config'
 import * as Clipboard from 'expo-clipboard'
-import type { Dream, Analysis } from '@/types'
+import type { Dream, Analysis, SafetyReferralsResponse } from '@/types'
+
+/** 一条追问消息（用户提问 / AI 回复） */
+interface FollowUpMessage {
+  role: 'user' | 'assistant'
+  text: string
+}
 
 export default function DreamDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -24,15 +30,32 @@ export default function DreamDetailScreen() {
   const [analysisLoading, setAnalysisLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // 多轮追问 / 满意度反馈 / 安全转介
+  const [followUps, setFollowUps] = useState<FollowUpMessage[]>([])
+  const [followUpText, setFollowUpText] = useState('')
+  const [streaming, setStreaming] = useState(false)
+  const [feedbackSent, setFeedbackSent] = useState(false)
+  const [referrals, setReferrals] = useState<SafetyReferralsResponse | null>(null)
+  const [safetyDismissed, setSafetyDismissed] = useState(false)
+  const streamRef = useRef<FollowUpStream | null>(null)
+
   const lang = i18n.language ?? 'zh-CN'
 
   useEffect(() => {
     loadDream()
   }, [id])
 
+  // 离开页面时中止未完成的追问流
+  useEffect(() => () => { streamRef.current?.cancel() }, [])
+
   const loadDream = async () => {
     try {
       setLoading(true)
+      setError(null)
+      setFollowUps([])
+      setReferrals(null)
+      setSafetyDismissed(false)
+      setFeedbackSent(false)
       const data = await dreamsApi.get(id!)
       setDream(data)
       // 尝试加载解读
@@ -40,6 +63,13 @@ export default function DreamDetailScreen() {
         const a = await analysisApi.get(id!)
         setAnalysis(a)
       } catch {}
+      // 高风险梦境：拉取安全转介资源（后端仅对高风险开放，失败静默）
+      if (data.is_high_risk) {
+        try {
+          const r = await safetyApi.referrals(data.id)
+          setReferrals(r)
+        } catch {}
+      }
     } catch (e: any) {
       setError(e?.message ?? '加载失败')
     } finally {
@@ -104,6 +134,75 @@ export default function DreamDetailScreen() {
         },
       },
     ])
+  }
+
+  /** 发送追问：SSE 流式渲染（delta 追加 / replace 覆盖），可中途取消 */
+  const handleSendFollowUp = async () => {
+    const text = followUpText.trim()
+    if (!text || !analysis || streaming) return
+    setFollowUpText('')
+    setFollowUps((prev) => [...prev, { role: 'user', text }, { role: 'assistant', text: '' }])
+    setStreaming(true)
+
+    // 更新最后一条 AI 消息：replace 覆盖，否则追加增量
+    const updateAssistant = (chunk: string, replace = false) => {
+      setFollowUps((prev) => {
+        if (prev.length === 0) return prev
+        const next = [...prev]
+        const last = next[next.length - 1]
+        next[next.length - 1] = { ...last, text: replace ? chunk : last.text + chunk }
+        return next
+      })
+    }
+
+    const stream = await streamFollowUp(
+      analysis.id,
+      text,
+      (event) => {
+        if (event.type === 'delta') {
+          updateAssistant(event.text)
+        } else if (event.type === 'replace') {
+          updateAssistant(event.text, true)
+        } else if (event.type === 'done') {
+          setStreaming(false)
+          streamRef.current = null
+          // 追问命中安全标记：补充转介资源
+          if (event.safety_flag && dream) {
+            safetyApi.referrals(dream.id)
+              .then((r) => { setReferrals(r); setSafetyDismissed(false) })
+              .catch(() => {})
+          }
+        } else if (event.type === 'error') {
+          setStreaming(false)
+          streamRef.current = null
+          Alert.alert(t('common.error', '错误'), t('analysis.followUpFailed', '追问失败，请稍后重试'))
+        }
+      },
+      () => {
+        // 预检失败（409/422/429）或网络异常
+        setStreaming(false)
+        streamRef.current = null
+      },
+    )
+    streamRef.current = stream
+  }
+
+  /** 中止当前追问流 */
+  const handleCancelStream = () => {
+    streamRef.current?.cancel()
+    streamRef.current = null
+    setStreaming(false)
+  }
+
+  /** 解读满意度反馈 */
+  const handleFeedback = async (helpful: boolean) => {
+    if (!analysis) return
+    try {
+      await analysisApi.feedback(analysis.id, { helpful })
+      setFeedbackSent(true)
+    } catch {
+      Alert.alert(t('common.error', '错误'), t('common.networkError', '网络连接失败，请稍后重试'))
+    }
   }
 
   const getEmotionLabel = (emotion: string) => {
@@ -181,6 +280,31 @@ export default function DreamDetailScreen() {
           <Text style={styles.metaText}>{dream.source === 'voice' ? t('dream.voice', '语音') : t('dream.manual', '手动')}</Text>
           <Text style={styles.metaText}>{dream.visibility === 'community' ? t('dream.community', '社区') : t('dream.private', '私密')}</Text>
         </View>
+
+        {/* 安全转介资源（高风险梦境 / 追问命中安全标记时出现） */}
+        {referrals && !safetyDismissed && (
+          <View style={styles.safetyBox}>
+            <Text style={styles.safetyTitle}>{t('analysis.safetyWarning', '检测到高风险内容，提供以下资源：')}</Text>
+            {referrals.referrals.map((r, i) => (
+              <View key={i} style={styles.safetyItem}>
+                <Text style={styles.safetyName}>{r.name}</Text>
+                <Text style={styles.safetyRegion}>{r.region_label}</Text>
+                <TouchableOpacity onPress={() => Linking.openURL(r.url)}>
+                  <Text style={styles.safetyLink}>{r.contact}</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+            <TouchableOpacity
+              style={styles.safetyAckBtn}
+              onPress={async () => {
+                try { await safetyApi.ackEvent(referrals.event_id) } catch {}
+                setSafetyDismissed(true)
+              }}
+            >
+              <Text style={styles.safetyAckText}>{t('common.ok', '我知道了')}</Text>
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* 操作按钮 */}
         <View style={styles.actions}>
@@ -301,6 +425,66 @@ export default function DreamDetailScreen() {
               </TouchableOpacity>
             </View>
           )}
+
+          {/* 满意度反馈 */}
+          {analysis?.status === 'ready' && (
+            <View style={styles.feedbackRow}>
+              {feedbackSent ? (
+                <Text style={styles.feedbackThanks}>{t('analysis.feedbackThanks', '感谢你的反馈')}</Text>
+              ) : (
+                <>
+                  <Text style={styles.feedbackLabel}>{t('analysis.feedbackAsk', '这份解读对你有帮助吗？')}</Text>
+                  <TouchableOpacity style={styles.feedbackBtn} onPress={() => handleFeedback(true)}>
+                    <Text style={styles.feedbackBtnText}>👍 {t('analysis.helpful', '有帮助')}</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.feedbackBtn} onPress={() => handleFeedback(false)}>
+                    <Text style={styles.feedbackBtnText}>👎 {t('analysis.notHelpful', '没帮助')}</Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+          )}
+
+          {/* 多轮追问 */}
+          {analysis?.status === 'ready' && (
+            <View style={styles.followUpSection}>
+              <Text style={styles.sectionTitle}>{t('analysis.followUp', '追问')}</Text>
+              {followUps.map((msg, i) => (
+                <View
+                  key={i}
+                  style={msg.role === 'user' ? styles.userBubble : styles.assistantBubble}
+                >
+                  <Text style={msg.role === 'user' ? styles.userBubbleText : styles.assistantBubbleText}>
+                    {msg.text || (streaming && i === followUps.length - 1 ? '…' : '')}
+                  </Text>
+                </View>
+              ))}
+              <View style={styles.followUpInputRow}>
+                <TextInput
+                  style={styles.followUpInput}
+                  placeholder={t('analysis.followUpPlaceholder', '对解读有什么疑问？')}
+                  placeholderTextColor="#6b6b8b"
+                  value={followUpText}
+                  onChangeText={setFollowUpText}
+                  editable={!streaming}
+                  multiline
+                />
+                {streaming ? (
+                  <TouchableOpacity style={styles.followUpBtn} onPress={handleCancelStream}>
+                    <Text style={styles.followUpBtnText}>{t('common.cancel', '取消')}</Text>
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity
+                    style={[styles.followUpBtn, !followUpText.trim() && { opacity: 0.5 }]}
+                    onPress={handleSendFollowUp}
+                    disabled={!followUpText.trim()}
+                  >
+                    <Text style={styles.followUpBtnText}>{t('analysis.send', '发送')}</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+          )}
         </View>
       </ScrollView>
     </View>
@@ -385,4 +569,50 @@ const styles = StyleSheet.create({
     backgroundColor: '#8B5CF6',
   },
   retryText: { color: '#fff', fontSize: 14, fontWeight: '600' },
+  safetyBox: {
+    backgroundColor: '#EF444415', borderRadius: 12, padding: 14, marginBottom: 16,
+    borderWidth: 0.5, borderColor: '#EF444440',
+  },
+  safetyTitle: { fontSize: 13, fontWeight: '600', color: '#EF4444', marginBottom: 10, lineHeight: 19 },
+  safetyItem: { marginBottom: 10 },
+  safetyName: { fontSize: 14, fontWeight: '600', color: '#e0e0ff', marginBottom: 2 },
+  safetyRegion: { fontSize: 11, color: '#6b6b8b', marginBottom: 2 },
+  safetyLink: { fontSize: 13, color: '#8B5CF6', textDecorationLine: 'underline' },
+  safetyAckBtn: {
+    marginTop: 4, alignSelf: 'flex-start', paddingVertical: 8, paddingHorizontal: 18,
+    borderRadius: 8, backgroundColor: '#EF4444',
+  },
+  safetyAckText: { color: '#fff', fontSize: 13, fontWeight: '600' },
+  feedbackRow: {
+    flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 16,
+  },
+  feedbackLabel: { fontSize: 13, color: '#a0a0c0' },
+  feedbackThanks: { fontSize: 13, color: '#8B5CF6', fontWeight: '600' },
+  feedbackBtn: {
+    paddingVertical: 6, paddingHorizontal: 14, borderRadius: 8,
+    backgroundColor: '#16213e', borderWidth: 1, borderColor: '#2a2a4a',
+  },
+  feedbackBtnText: { fontSize: 13, color: '#d0d0e0' },
+  followUpSection: { marginTop: 24 },
+  userBubble: {
+    alignSelf: 'flex-end', maxWidth: '85%', backgroundColor: '#8B5CF6',
+    borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 10,
+  },
+  userBubbleText: { fontSize: 14, color: '#fff', lineHeight: 20 },
+  assistantBubble: {
+    alignSelf: 'flex-start', maxWidth: '85%', backgroundColor: '#16213e',
+    borderRadius: 12, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 10,
+    borderWidth: 0.5, borderColor: '#2a2a4a',
+  },
+  assistantBubbleText: { fontSize: 14, color: '#e0e0ff', lineHeight: 21 },
+  followUpInputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  followUpInput: {
+    flex: 1, backgroundColor: '#16213e', borderRadius: 12, paddingHorizontal: 14,
+    paddingVertical: 12, fontSize: 15, color: '#e0e0ff', maxHeight: 120,
+    borderWidth: 1, borderColor: '#2a2a4a',
+  },
+  followUpBtn: {
+    paddingVertical: 12, paddingHorizontal: 20, borderRadius: 12, backgroundColor: '#8B5CF6',
+  },
+  followUpBtnText: { color: '#fff', fontSize: 14, fontWeight: '600' },
 })
