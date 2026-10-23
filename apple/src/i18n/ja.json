@@ -3,6 +3,16 @@
     "name": "Dream Diary",
     "tagline": "夢を記録し、自分を知る"
   },
+  "home": {
+    "subtitle": "毎晩の夢を書き留めて、少しずつ自分を知ろう",
+    "feature1Title": "気軽に記録",
+    "feature1Desc": "文字でも音声でも、目覚めた断片を1分で記録",
+    "feature2Title": "感情の読み解き",
+    "feature2Desc": "夢の感情を見つけ、自分だけの記録に残す",
+    "feature3Title": "安心のプライバシー",
+    "feature3Desc": "デフォルトは自分のみ。共有したい時だけ公開",
+    "getStarted": "はじめる"
+  },
   "auth": {
     "login": "ログイン",
     "register": "新規登録",

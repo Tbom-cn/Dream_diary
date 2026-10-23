@@ -1,5 +1,6 @@
 /**
- * 仪表盘 / 首页：梦境列表
+ * Tab：我的梦境（登录后的主页面）
+ * 路由为 /dreams（首页 / 欢迎页占用根路由 /）
  */
 import { useEffect, useState, useCallback } from 'react'
 import {
@@ -12,7 +13,7 @@ import { dreamsApi } from '@/api/dreams'
 import { EMOTION_COLORS, EMOTION_LABELS } from '@/constants/config'
 import type { Dream } from '@/types'
 
-export default function DashboardScreen() {
+export default function MyDreamsScreen() {
   const { t, i18n } = useTranslation()
   const [dreams, setDreams] = useState<Dream[]>([])
   const [page, setPage] = useState(1)

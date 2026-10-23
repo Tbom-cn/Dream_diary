@@ -3,6 +3,16 @@
     "name": "Dream Diary",
     "tagline": "记录梦境，解读内心"
   },
+  "home": {
+    "subtitle": "把每晚的梦记下来，慢慢看懂自己",
+    "feature1Title": "随口记录",
+    "feature1Desc": "文字或语音，一分钟记下醒来时的片段",
+    "feature2Title": "情绪解读",
+    "feature2Desc": "识别梦境情绪，沉淀成属于你的情绪档案",
+    "feature3Title": "私密可控",
+    "feature3Desc": "默认仅自己可见，想分享时再选择公开",
+    "getStarted": "开始使用"
+  },
   "auth": {
     "login": "登录",
     "register": "注册",

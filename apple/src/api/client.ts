@@ -4,10 +4,16 @@
  * 刷新失败则清空会话并跳转登录页。
  */
 import * as SecureStore from 'expo-secure-store'
-import { API_BASE_URL, API_PREFIX } from '@/constants/config'
+import { API_BASE_URL as RAW_API_BASE_URL, API_PREFIX } from '@/constants/config'
 
 export { API_PREFIX }
-export { API_BASE_URL }
+
+/**
+ * 后端基础地址：统一去掉结尾的 `/`。
+ * 若配置以 `/` 结尾（如 `http://host:8000/`），与以 `/` 开头的路径拼接会得到
+ * `http://host:8000//api/v1/...`，后端会判定为未匹配路由并返回 404。
+ */
+export const API_BASE_URL = RAW_API_BASE_URL.replace(/\/+$/, '')
 
 export class ApiError extends Error {
   status: number

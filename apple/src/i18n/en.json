@@ -3,6 +3,16 @@
     "name": "Dream Diary",
     "tagline": "Record Your Dreams, Decode Your Mind"
   },
+  "home": {
+    "subtitle": "Write down each night's dream and get to know yourself",
+    "feature1Title": "Quick to Record",
+    "feature1Desc": "Type or speak — capture the fragments in a minute",
+    "feature2Title": "Emotion Insights",
+    "feature2Desc": "Spot the emotions in your dreams and build your own archive",
+    "feature3Title": "Private by Default",
+    "feature3Desc": "Visible only to you, until you choose to share",
+    "getStarted": "Get Started"
+  },
   "auth": {
     "login": "Login",
     "register": "Register",

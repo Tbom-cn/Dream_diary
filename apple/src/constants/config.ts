@@ -3,9 +3,9 @@ import { Platform } from 'react-native'
 
 /** 后端 API 基础地址：iOS 模拟器用 localhost，真机用服务器域名 */
 const DEV_API_HOST = Platform.select({
-  ios: 'http://localhost:8000',
+  ios: 'http://192.168.110.20:8000/',
   android: 'http://10.0.2.2:8000',
-  default: 'http://localhost:8000',
+  default: 'http://192.168.110.20:8000/',
 })
 
 /** 生产环境 API 地址（替换为你的实际域名） */

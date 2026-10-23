@@ -7,7 +7,7 @@ import { Text } from 'react-native'
 
 function TabIcon({ label, focused }: { label: string; focused: boolean }) {
   const icons: Record<string, string> = {
-    index: '🛏️',
+    dreams: '🛏️',
     record: '✏️',
     community: '🌐',
     profile: '👤',
@@ -37,11 +37,11 @@ export default function TabsLayout() {
       tabBarLabelStyle: { fontSize: 11, fontWeight: '500' },
     }}>
       <Tabs.Screen
-        name="index"
+        name="dreams"
         options={{
           title: t('dream.myDreams', '我的梦境'),
           tabBarLabel: t('dream.myDreams', '我的梦境'),
-          tabBarIcon: ({ focused }) => <TabIcon label="index" focused={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon label="dreams" focused={focused} />,
         }}
       />
       <Tabs.Screen

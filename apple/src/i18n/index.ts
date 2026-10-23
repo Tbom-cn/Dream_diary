@@ -36,7 +36,9 @@ i18n.use(initReactI18next).init({
   lng: getDeviceLanguage(),
   fallbackLng: 'en-US',
   interpolation: { escapeValue: false },
-  compatibilityJSON: 'v4',
+  // Hermes 未内置 Intl.PluralRules，用 v3 复数规则；否则 i18next 会在启动时打印
+  // "Your environment seems not to be Intl API compatible" 警告条。
+  compatibilityJSON: 'v3',
 })
 
 export default i18n
