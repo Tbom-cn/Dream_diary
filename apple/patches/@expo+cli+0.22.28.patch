@@ -1,0 +1,76 @@
+diff --git a/node_modules/@expo/cli/build/src/start/doctor/apple/SimulatorAppPrerequisite.js b/node_modules/@expo/cli/build/src/start/doctor/apple/SimulatorAppPrerequisite.js
+index 2ff180f..6fe4cc2 100644
+--- a/node_modules/@expo/cli/build/src/start/doctor/apple/SimulatorAppPrerequisite.js
++++ b/node_modules/@expo/cli/build/src/start/doctor/apple/SimulatorAppPrerequisite.js
+@@ -73,6 +73,11 @@ async function getSimulatorAppIdAsync() {
+     } catch  {
+     // This error may occur in CI where the users intends to install just the simulators but no Xcode.
+     }
++    // [本地补丁] Xcode 27+ 移除了 Simulator.app，改由 Device Hub 承载模拟器界面
++    try {
++        return (await (0, _osascript().execAsync)('id of app "DeviceHub"')).trim();
++    } catch  {
++    }
+     return null;
+ }
+ class SimulatorAppPrerequisite extends _prerequisite.Prerequisite {
+@@ -83,7 +88,8 @@ class SimulatorAppPrerequisite extends _prerequisite.Prerequisite {
+             // This error may occur in CI where the users intends to install just the simulators but no Xcode.
+             throw new _prerequisite.PrerequisiteCommandError("SIMULATOR_APP", "Can't determine id of Simulator app; the Simulator is most likely not installed on this machine. Run `sudo xcode-select -s /Applications/Xcode.app`");
+         }
+-        if (result !== "com.apple.iphonesimulator" && result !== "com.apple.CoreSimulator.SimulatorTrampoline") {
++        // [本地补丁] 同时接受 Xcode 27+ 的 Device Hub（com.apple.dt.Devices）
++        if (result !== "com.apple.iphonesimulator" && result !== "com.apple.CoreSimulator.SimulatorTrampoline" && result !== "com.apple.dt.Devices") {
+             throw new _prerequisite.PrerequisiteCommandError("SIMULATOR_APP", "Simulator is installed but is identified as '" + result + "'; don't know what that is.");
+         }
+         debug(`Simulator app id: ${result}`);
+diff --git a/node_modules/@expo/cli/build/src/start/platforms/ios/AppleDeviceManager.js b/node_modules/@expo/cli/build/src/start/platforms/ios/AppleDeviceManager.js
+index 2367d39..4510456 100644
+--- a/node_modules/@expo/cli/build/src/start/platforms/ios/AppleDeviceManager.js
++++ b/node_modules/@expo/cli/build/src/start/platforms/ios/AppleDeviceManager.js
+@@ -263,7 +263,12 @@ class AppleDeviceManager extends _deviceManager.DeviceManager {
+     async activateWindowAsync() {
+         await (0, _ensureSimulatorAppRunning.ensureSimulatorAppRunningAsync)(this.device);
+         // TODO: Focus the individual window
+-        await _osascript().execAsync(`tell application "Simulator" to activate`);
++        try {
++            await _osascript().execAsync(`tell application "Simulator" to activate`);
++        } catch (error) {
++            // [本地补丁] Xcode 27+ 用 Device Hub 取代 Simulator.app
++            await _osascript().execAsync(`tell application "DeviceHub" to activate`);
++        }
+     }
+     getExpoGoAppId() {
+         return EXPO_GO_BUNDLE_IDENTIFIER;
+diff --git a/node_modules/@expo/cli/build/src/start/platforms/ios/ensureSimulatorAppRunning.js b/node_modules/@expo/cli/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
+index 2e729f3..6992f20 100644
+--- a/node_modules/@expo/cli/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
++++ b/node_modules/@expo/cli/build/src/start/platforms/ios/ensureSimulatorAppRunning.js
+@@ -91,7 +91,8 @@ async function waitForSimulatorAppToStart({ maxWaitTime  } = {}) {
+ // I think the app can be open while no simulators are booted.
+ async function isSimulatorAppRunningAsync() {
+     try {
+-        const zeroMeansNo = (await _osascript().execAsync('tell app "System Events" to count processes whose name is "Simulator"')).trim();
++        // [本地补丁] Xcode 27+ 的模拟器界面进程名为 DeviceHub
++        const zeroMeansNo = (await _osascript().execAsync('tell app "System Events" to count (every process whose name is "Simulator" or name is "DeviceHub")')).trim();
+         if (zeroMeansNo === "0") {
+             return false;
+         }
+@@ -112,7 +113,15 @@ async function openSimulatorAppAsync(device) {
+         // This has no effect if the app is already running.
+         args.push("--args", "-CurrentDeviceUDID", device.udid);
+     }
+-    await (0, _spawnAsync().default)("open", args);
++    try {
++        await (0, _spawnAsync().default)("open", args);
++    } catch (error) {
++        // [本地补丁] Xcode 27+ 没有 Simulator.app，回退到 Device Hub
++        await (0, _spawnAsync().default)("open", [
++            "-a",
++            "DeviceHub"
++        ]);
++    }
+ }
+ 
+ //# sourceMappingURL=ensureSimulatorAppRunning.js.map
+\ No newline at end of file

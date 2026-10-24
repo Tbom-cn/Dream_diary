@@ -76,11 +76,88 @@
     "suggestedTags": "推荐标签",
     "myTags": "我的常用标签",
     "presetTags": "预设标签",
-    "saved": "保存成功"
+    "saved": "保存成功",
+    "analyze": "解读",
+    "edit": "编辑",
+    "editTitle": "编辑梦境"
+  },
+  "record": {
+    "steps": {
+      "emotion": "情绪",
+      "keywords": "关键词",
+      "describe": "描述"
+    },
+    "next": "下一步",
+    "back": "上一步",
+    "submit": "保存梦境",
+    "emotionStep": {
+      "title": "这个梦给你什么感觉？",
+      "subtitle": "选择最贴近梦境的情绪，然后评估它的强烈程度。",
+      "intensity": "强度 {{value}} / 5"
+    },
+    "keywordStep": {
+      "title": "选择你的关键词",
+      "subtitle": "最多选择 5 个梦中出现的关键词，选了关键词会生成专属引导问题。",
+      "selected": "已选择 {{current}}/{{max}}",
+      "myTags": "我常用的关键词",
+      "customLabel": "自定义关键词",
+      "customPlaceholder": "输入你自己的关键词",
+      "limitReached": "最多只能选择 {{max}} 个关键词。",
+      "duplicate": "这个关键词已经添加过了。",
+      "more": "更多",
+      "less": "收起",
+      "categories": {
+        "scenario": "情景",
+        "entity": "事物/人物",
+        "setting": "环境/地点"
+      }
+    },
+    "describeStep": {
+      "title": "描述你的梦境",
+      "subtitle": "写下你记得的一切——场景、人物、感受……",
+      "guidedTitle": "引导问题",
+      "guidedHint": "以下问题可以帮你回忆更多细节：",
+      "guidedLoading": "正在生成引导问题…",
+      "anonymousShare": "匿名分享到社区",
+      "guidedQuestions": {
+        "who": "梦中出现了谁？",
+        "where": "故事发生在哪里？",
+        "details": "哪些颜色或细节让你印象深刻？",
+        "feelings": "你的感受是如何变化的？"
+      }
+    }
+  },
+  "share": {
+    "title": "分享这个梦境",
+    "subtitle": "仅分享模糊化摘要——你的完整原文不会离开你的日记。",
+    "loading": "正在准备你的卡片...",
+    "linkLabel": "公开链接",
+    "copy": "复制链接",
+    "copied": "已复制！",
+    "xText": "昨晚我梦到……",
+    "shareTo": "分享到",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "微博",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "appOnlyHint": "链接已复制，请打开{{app}}粘贴分享。",
+    "redditImageHint": "链接已复制。请在 Reddit 上传卡片图发图片帖，再把链接贴到第一条评论——新号直接发外链帖会被平台风控自动移除。",
+    "nativeShare": "更多选项",
+    "notAllowed": "这个梦境无法分享（高风险或已删除）。",
+    "error": "创建分享链接失败，请重试。",
+    "preview": "卡片预览",
+    "close": "关闭"
   },
   "analysis": {
     "title": "梦境解读",
     "analyzing": "AI 正在解读你的梦境...",
+    "generating": "正在生成中...",
+    "slowHint": "比正常时间久了一点，这个梦太难解读了，我还需要多花点时间...",
     "pending": "解读中...",
     "ready": "解读完成",
     "failed": "解读失败",
@@ -89,6 +166,13 @@
     "lenses": "多视角分析",
     "symbols": "梦境符号",
     "fortune": "运势提示",
+    "fortuneAreas": {
+      "emotion": "情绪",
+      "relationship": "人际关系",
+      "career": "事业",
+      "health_lifestyle": "健康与生活方式",
+      "wealth": "财富"
+    },
     "wakingLife": "现实关联",
     "questions": "深度思考",
     "disclaimer": "免责声明：以上解读由 AI 生成，仅供娱乐参考，不构成专业心理建议。",
@@ -98,6 +182,8 @@
     "stale": "梦境内容已更新，解读可能过时",
     "noAnalysis": "暂无解读，点击生成",
     "startAnalysis": "开始解读",
+    "startFailed": "发起解读失败",
+    "regenerateFailed": "重新生成失败",
     "followUp": "追问",
     "followUpPlaceholder": "对解读有什么疑问？",
     "send": "发送",
@@ -151,14 +237,26 @@
       "other": "其他"
     }
   },
+  "dashboard": {
+    "welcome": "欢迎，{{name}}",
+    "subtitle": "这是你的专属梦境空间。",
+    "newDream": "记录新梦境",
+    "dreamsTitle": "你的梦境",
+    "dreamCount": "{{count}} 个梦境",
+    "dreamCount_plural": "{{count}} 个梦境"
+  },
   "heatmap": {
-    "title": "情绪热力图",
+    "title": "梦境热力图",
+    "subtitle": "最近 3 个月，按你的主导情绪着色；点击某天可查看详情。",
+    "legendLess": "少",
+    "legendMore": "多",
     "intensity": "强度",
     "count": "{{count}} 个梦境",
     "months": "{{count}} 个月",
     "noData": "暂无记录数据",
     "rangeHint": "{{start}} 至 {{end}}",
     "untitled": "未命名梦境",
+    "dayEmpty": "这一天没有梦境记录。",
     "weekdays": {
       "sun": "日",
       "mon": "一",
@@ -181,7 +279,11 @@
     "deleteConfirm": "确定要注销账号吗？数据将在 30 天后永久删除。",
     "language": "语言",
     "settings": "设置",
-    "notifications": "消息通知"
+    "notifications": "消息通知",
+    "editNickname": "修改昵称",
+    "nicknamePlaceholder": "输入昵称",
+    "nicknameInvalid": "昵称仅支持中文、字母、数字、下划线和连字符",
+    "nicknameFailed": "昵称保存失败，请稍后重试"
   },
   "notifications": {
     "title": "消息通知",
@@ -217,5 +319,57 @@
     "no": "否",
     "empty": "暂无数据",
     "networkError": "网络连接失败，请稍后重试"
+  },
+  "tags": {
+    "preset": {
+      "falling": "坠落",
+      "flying": "飞翔",
+      "being chased": "被追赶",
+      "teeth falling out": "牙齿脱落",
+      "being late": "迟到",
+      "taking an exam": "参加考试",
+      "drowning": "溺水",
+      "losing something": "丢失东西",
+      "meeting a celebrity": "遇见名人",
+      "driving": "开车",
+      "getting married": "结婚",
+      "pregnancy": "怀孕",
+      "death of a loved one": "亲人离世",
+      "arguing": "争吵",
+      "hiding": "躲藏",
+      "swimming": "游泳",
+      "climbing": "攀爬",
+      "stranger": "陌生人",
+      "family member": "家人",
+      "ex-partner": "前任伴侣",
+      "animal": "动物",
+      "snake": "蛇",
+      "spider": "蜘蛛",
+      "dog": "狗",
+      "cat": "猫",
+      "baby": "婴儿",
+      "crowd": "人群",
+      "friend": "朋友",
+      "doctor": "医生",
+      "mirror": "镜子",
+      "key": "钥匙",
+      "water": "水",
+      "ocean": "海洋",
+      "forest": "森林",
+      "house": "房子",
+      "school": "学校",
+      "city": "城市",
+      "hospital": "医院",
+      "dark room": "黑暗的房间",
+      "sky": "天空",
+      "bridge": "桥",
+      "mountain": "山",
+      "beach": "海滩",
+      "office": "办公室",
+      "cave": "洞穴",
+      "weightless": "失重",
+      "paralyzed": "无法动弹",
+      "lucid": "清醒梦"
+    }
   }
 }

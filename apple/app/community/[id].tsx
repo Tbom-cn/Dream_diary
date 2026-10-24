@@ -167,7 +167,7 @@ export default function CommunityCardDetailScreen() {
             <View style={styles.tagsRow}>
               {card.tags.map((tag) => (
                 <View key={tag} style={styles.tag}>
-                  <Text style={styles.tagText}>{tag}</Text>
+                  <Text style={styles.tagText}>{t(`tags.preset.${tag}`, { defaultValue: tag })}</Text>
                 </View>
               ))}
             </View>

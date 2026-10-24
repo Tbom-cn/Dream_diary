@@ -1,5 +1,5 @@
 /**
- * 情绪热力图页
+ * 梦境热力图页
  *
  * 以日历网格展示近 N 个月每天记录梦境的数量与主导情绪：
  * - 色块颜色取当天主导情绪色，透明度随记录数量 / 平均强度递增；
@@ -91,7 +91,7 @@ export default function HeatmapScreen() {
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <Text style={styles.backText}>‹ {t('common.back', '返回')}</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t('heatmap.title', '情绪热力图')}</Text>
+        <Text style={styles.headerTitle}>{t('heatmap.title', '梦境热力图')}</Text>
         <View style={styles.backBtn} />
       </View>
 

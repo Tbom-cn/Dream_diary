@@ -14,6 +14,13 @@ import type { CommunityCard, CommunityFeedTab } from '@/types'
 
 const TABS: CommunityFeedTab[] = ['latest', 'most_liked', 'favorites']
 
+/** feed tab → i18n key 后缀（i18n 资源中使用 camelCase，如 mostLiked） */
+const TAB_I18N_KEY: Record<CommunityFeedTab, string> = {
+  latest: 'latest',
+  most_liked: 'mostLiked',
+  favorites: 'favorites',
+}
+
 export default function CommunityScreen() {
   const { t, i18n } = useTranslation()
   const [cards, setCards] = useState<CommunityCard[]>([])
@@ -72,6 +79,9 @@ export default function CommunityScreen() {
     return EMOTION_LABELS[lang]?.[emotion] ?? EMOTION_LABELS['en-US']?.[emotion] ?? emotion
   }
 
+  /** 关键词/标签本地化：预置标签命中 i18n 则翻译，自定义词回退原文 */
+  const getTagLabel = (tag: string) => t(`tags.preset.${tag}`, { defaultValue: tag })
+
   const renderCard = ({ item, index }: { item: CommunityCard; index: number }) => (
     <TouchableOpacity
       style={styles.card}
@@ -90,7 +100,7 @@ export default function CommunityScreen() {
         <View style={styles.tagsRow}>
           {item.tags.slice(0, 3).map((tag) => (
             <View key={tag} style={styles.tag}>
-              <Text style={styles.tagText}>{tag}</Text>
+              <Text style={styles.tagText}>{getTagLabel(tag)}</Text>
             </View>
           ))}
         </View>
@@ -134,7 +144,7 @@ export default function CommunityScreen() {
             onPress={() => handleTabChange(tKey)}
           >
             <Text style={[styles.tabText, tab === tKey && styles.tabTextActive]}>
-              {t(`community.tabs.${tKey}`, tKey)}
+              {t(`community.tabs.${TAB_I18N_KEY[tKey]}`, tKey)}
             </Text>
           </TouchableOpacity>
         ))}

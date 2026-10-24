@@ -8,7 +8,6 @@ import { Text } from 'react-native'
 function TabIcon({ label, focused }: { label: string; focused: boolean }) {
   const icons: Record<string, string> = {
     dreams: '🛏️',
-    record: '✏️',
     community: '🌐',
     profile: '👤',
   }
@@ -45,14 +44,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="record"
-        options={{
-          title: t('dream.record', '记录梦境'),
-          tabBarLabel: t('dream.record', '记录'),
-          tabBarIcon: ({ focused }) => <TabIcon label="record" focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
         name="community"
         options={{
           title: t('community.title', '社区'),
@@ -66,6 +57,15 @@ export default function TabsLayout() {
           title: t('profile.title', '我的'),
           tabBarLabel: t('profile.title', '我的'),
           tabBarIcon: ({ focused }) => <TabIcon label="profile" focused={focused} />,
+        }}
+      />
+      {/* 记录梦境页：保留路由但不在 tabBar 展示（由「我的梦境」页顶部按钮进入），
+          保证所有设备底部始终只有 我的梦境 / 梦境社区 / 我的 三个 tab */}
+      <Tabs.Screen
+        name="record"
+        options={{
+          href: null,
+          title: t('dream.record', '记录梦境'),
         }}
       />
     </Tabs>

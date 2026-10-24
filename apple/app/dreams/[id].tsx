@@ -10,10 +10,16 @@ import { useLocalSearchParams, Stack } from 'expo-router'
 import { useTranslation } from 'react-i18next'
 import { dreamsApi } from '@/api/dreams'
 import { analysisApi, streamFollowUp, type FollowUpStream } from '@/api/analysis'
-import { shareApi, safetyApi } from '@/api/stats'
+import { safetyApi } from '@/api/stats'
 import { EMOTION_COLORS, EMOTION_LABELS, LENS_TRACK_LABELS } from '@/constants/config'
-import * as Clipboard from 'expo-clipboard'
 import type { Dream, Analysis, SafetyReferralsResponse } from '@/types'
+
+/** 轮询间隔（毫秒） */
+const POLL_INTERVAL = 2000
+/** 超过该时长（毫秒）视为「比正常更久」，提示慢速文案但仍继续等待 */
+const SLOW_AFTER = 2 * 60 * 1000
+/** 硬上限（毫秒）：此后仍保持「生成中」并展示慢速提示，不再中断等待 */
+const MAX_WAIT = 10 * 60 * 1000
 
 /** 一条追问消息（用户提问 / AI 回复） */
 interface FollowUpMessage {
@@ -22,12 +28,14 @@ interface FollowUpMessage {
 }
 
 export default function DreamDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>()
+  const { id, interpret } = useLocalSearchParams<{ id: string; interpret?: string }>()
   const { t, i18n } = useTranslation()
   const [dream, setDream] = useState<Dream | null>(null)
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const [loading, setLoading] = useState(true)
   const [analysisLoading, setAnalysisLoading] = useState(false)
+  /** 生成耗时超过正常范围（>2 分钟），用于展示慢速提示文案 */
+  const [analysisSlow, setAnalysisSlow] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   // 多轮追问 / 满意度反馈 / 安全转介
@@ -59,10 +67,21 @@ export default function DreamDetailScreen() {
       const data = await dreamsApi.get(id!)
       setDream(data)
       // 尝试加载解读
+      let existing: Analysis | null = null
       try {
-        const a = await analysisApi.get(id!)
-        setAnalysis(a)
+        existing = await analysisApi.get(id!)
+        setAnalysis(existing)
       } catch {}
+      // 已有解读仍在生成中：接着轮询，进入页面即显示「正在生成中」
+      if (existing && existing.status === 'pending') {
+        setAnalysisLoading(true)
+        setAnalysisSlow(false)
+        void pollAnalysis(data.id)
+      }
+      // 从列表页点「解读」进入（interpret=1）且尚无解读：自动发起（对齐 Web 首次进入解读页）
+      if (!existing && interpret === '1') {
+        void handleRequestAnalysis(data.id)
+      }
       // 高风险梦境：拉取安全转介资源（后端仅对高风险开放，失败静默）
       if (data.is_high_risk) {
         try {
@@ -77,63 +96,45 @@ export default function DreamDetailScreen() {
     }
   }
 
-  const handleRequestAnalysis = async () => {
-    if (!dream) return
+  const handleRequestAnalysis = async (dreamId: string) => {
     setAnalysisLoading(true)
+    setAnalysisSlow(false)
     try {
-      const result = await analysisApi.request(dream.id, lang)
+      const result = await analysisApi.request(dreamId, lang)
       setAnalysis(result)
       // 轮询直到 ready 或 failed
-      pollAnalysis(dream.id, result.id)
+      pollAnalysis(dreamId)
     } catch (e: any) {
-      Alert.alert(t('common.error', '错误'), e?.message ?? '发起解读失败')
+      Alert.alert(t('common.error', '错误'), e?.message ?? t('analysis.startFailed', '发起解读失败'))
       setAnalysisLoading(false)
     }
   }
 
-  const pollAnalysis = async (dreamId: string, analysisId: string) => {
-    for (let i = 0; i < 30; i++) {
-      await new Promise((r) => setTimeout(r, 2000))
+  /**
+   * 轮询解读结果：生成期间始终保留「正在生成中」状态。
+   * - 超过 SLOW_AFTER（2 分钟）未完成：置慢速标记，前端追加「比正常更久」提示，继续等待；
+   * - 网络抖动不直接放弃，继续轮询；
+   * - 达到 MAX_WAIT 硬上限仍未完成：仍保持生成中并展示慢速提示，不会变为空白。
+   */
+  const pollAnalysis = async (dreamId: string) => {
+    const startedAt = Date.now()
+    while (Date.now() - startedAt < MAX_WAIT) {
+      await new Promise((r) => setTimeout(r, POLL_INTERVAL))
       try {
         const a = await analysisApi.get(dreamId)
         setAnalysis(a)
         if (a.status === 'ready' || a.status === 'failed') {
           setAnalysisLoading(false)
+          setAnalysisSlow(false)
           return
         }
       } catch {
-        setAnalysisLoading(false)
-        return
+        // 网络抖动：忽略本次错误，继续轮询
       }
+      if (Date.now() - startedAt >= SLOW_AFTER) setAnalysisSlow(true)
     }
-    setAnalysisLoading(false)
-  }
-
-  const handleShare = async () => {
-    if (!dream) return
-    try {
-      const card = await shareApi.create(dream.id, 'copy_link', undefined, lang)
-      await Clipboard.setStringAsync(card.share_url)
-      Alert.alert('', '分享链接已复制到剪贴板')
-    } catch (e: any) {
-      Alert.alert(t('common.error', '错误'), e?.message ?? '分享失败')
-    }
-  }
-
-  const handleDelete = () => {
-    if (!dream) return
-    Alert.alert(t('dream.delete', '删除'), t('dream.deleteConfirm', '确定删除？'), [
-      { text: t('common.cancel', '取消'), style: 'cancel' },
-      {
-        text: t('common.delete', '删除'), style: 'destructive',
-        onPress: async () => {
-          try {
-            await dreamsApi.delete(dream.id)
-            Alert.alert('', '已删除')
-          } catch {}
-        },
-      },
-    ])
+    // 超出硬上限：保持「生成中」并提示慢速，不中断等待
+    setAnalysisSlow(true)
   }
 
   /** 发送追问：SSE 流式渲染（delta 追加 / replace 覆盖），可中途取消 */
@@ -256,7 +257,7 @@ export default function DreamDetailScreen() {
                 {f.keywords.length > 0 && (
                   <View style={styles.tagsRow}>
                     {f.keywords.map((kw) => (
-                      <View key={kw} style={styles.tag}><Text style={styles.tagText}>{kw}</Text></View>
+                      <View key={kw} style={styles.tag}><Text style={styles.tagText}>{t(`tags.preset.${kw}`, { defaultValue: kw })}</Text></View>
                     ))}
                   </View>
                 )}
@@ -269,7 +270,7 @@ export default function DreamDetailScreen() {
         {dream.tags.length > 0 && (
           <View style={styles.tagsRow}>
             {dream.tags.map((tag) => (
-              <View key={tag} style={styles.tag}><Text style={styles.tagText}>{tag}</Text></View>
+              <View key={tag} style={styles.tag}><Text style={styles.tagText}>{t(`tags.preset.${tag}`, { defaultValue: tag })}</Text></View>
             ))}
           </View>
         )}
@@ -306,22 +307,12 @@ export default function DreamDetailScreen() {
           </View>
         )}
 
-        {/* 操作按钮 */}
-        <View style={styles.actions}>
-          <TouchableOpacity style={styles.actionBtn} onPress={handleShare}>
-            <Text style={styles.actionBtnText}>{t('common.share', '分享')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
-            <Text style={styles.deleteBtnText}>{t('common.delete', '删除')}</Text>
-          </TouchableOpacity>
-        </View>
-
         {/* ========== 梦境解读 ========== */}
         <View style={styles.analysisSection}>
           <Text style={styles.analysisTitle}>{t('analysis.title', '梦境解读')}</Text>
 
           {!analysis && !analysisLoading && (
-            <TouchableOpacity style={styles.analyzeBtn} onPress={handleRequestAnalysis}>
+            <TouchableOpacity style={styles.analyzeBtn} onPress={() => handleRequestAnalysis(dream.id)}>
               <Text style={styles.analyzeBtnText}>{t('analysis.startAnalysis', '开始解读')}</Text>
             </TouchableOpacity>
           )}
@@ -329,20 +320,25 @@ export default function DreamDetailScreen() {
           {analysisLoading && (
             <View style={styles.analyzingBox}>
               <ActivityIndicator color="#8B5CF6" />
-              <Text style={styles.analyzingText}>{t('analysis.analyzing', 'AI 正在解读...')}</Text>
+              <Text style={styles.analyzingText}>{t('analysis.generating', '正在生成中...')}</Text>
+              {analysisSlow && (
+                <Text style={styles.slowText}>
+                  {t('analysis.slowHint', '比正常时间久了一点，这个梦太难解读了，我还需要多花点时间...')}
+                </Text>
+              )}
             </View>
           )}
 
-          {analysis?.status === 'failed' && (
+          {analysis?.status === 'failed' && !analysisLoading && (
             <View style={styles.failedBox}>
               <Text style={styles.failedText}>{t('analysis.failed', '解读失败')}</Text>
-              <TouchableOpacity onPress={handleRequestAnalysis}>
+              <TouchableOpacity onPress={() => handleRequestAnalysis(dream.id)}>
                 <Text style={styles.retryLink}>{t('common.retry', '重试')}</Text>
               </TouchableOpacity>
             </View>
           )}
 
-          {analysis?.payload && analysis.status === 'ready' && (
+          {analysis?.payload && analysis.status === 'ready' && !analysisLoading && (
             <View>
               {analysis.is_stale && (
                 <View style={styles.staleBanner}>
@@ -399,7 +395,9 @@ export default function DreamDetailScreen() {
                   <Text style={styles.sectionTitle}>{t('analysis.fortune', '运势提示')}</Text>
                   {analysis.payload.fortune_hint.aspects.map((aspect, i) => (
                     <View key={i} style={styles.fortuneItem}>
-                      <Text style={styles.fortuneArea}>{aspect.area}</Text>
+                      <Text style={styles.fortuneArea}>
+                        {t(`analysis.fortuneAreas.${aspect.area}`, aspect.area)}
+                      </Text>
                       <Text style={styles.fortuneHint}>{aspect.hint}</Text>
                     </View>
                   ))}
@@ -411,13 +409,14 @@ export default function DreamDetailScreen() {
                 style={styles.regenerateBtn}
                 onPress={async () => {
                   setAnalysisLoading(true)
+                  setAnalysisSlow(false)
                   try {
                     const result = await analysisApi.regenerate(dream.id, lang)
                     setAnalysis(result)
-                    pollAnalysis(dream.id, result.id)
+                    pollAnalysis(dream.id)
                   } catch {
                     setAnalysisLoading(false)
-                    Alert.alert(t('common.error', '错误'), '重新生成失败')
+                    Alert.alert(t('common.error', '错误'), t('analysis.regenerateFailed', '重新生成失败'))
                   }
                 }}
               >
@@ -512,17 +511,6 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 12, color: '#a0a0c0' },
   meta: { flexDirection: 'row', gap: 12, marginBottom: 20 },
   metaText: { fontSize: 12, color: '#6b6b8b' },
-  actions: { flexDirection: 'row', gap: 12, marginBottom: 24 },
-  actionBtn: {
-    flex: 1, backgroundColor: '#8B5CF6', paddingVertical: 12,
-    borderRadius: 10, alignItems: 'center',
-  },
-  actionBtnText: { color: '#fff', fontSize: 14, fontWeight: '600' },
-  deleteBtn: {
-    flex: 1, backgroundColor: 'transparent', paddingVertical: 12,
-    borderRadius: 10, alignItems: 'center', borderWidth: 1, borderColor: '#EF4444',
-  },
-  deleteBtnText: { color: '#EF4444', fontSize: 14, fontWeight: '600' },
   analysisSection: { marginTop: 8 },
   analysisTitle: { fontSize: 18, fontWeight: '600', color: '#e0e0ff', marginBottom: 16, textAlign: 'center' },
   analyzeBtn: {
@@ -532,6 +520,7 @@ const styles = StyleSheet.create({
   analyzeBtnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
   analyzingBox: { alignItems: 'center', padding: 24, gap: 12 },
   analyzingText: { color: '#a0a0c0', fontSize: 14 },
+  slowText: { color: '#F59E0B', fontSize: 13, textAlign: 'center', lineHeight: 19, paddingHorizontal: 8 },
   failedBox: { alignItems: 'center', padding: 24, gap: 8 },
   failedText: { color: '#EF4444', fontSize: 14 },
   retryLink: { color: '#8B5CF6', fontSize: 14, fontWeight: '600' },

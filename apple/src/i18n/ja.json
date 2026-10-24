@@ -76,11 +76,88 @@
     "suggestedTags": "おすすめタグ",
     "myTags": "よく使うタグ",
     "presetTags": "プリセットタグ",
-    "saved": "保存しました"
+    "saved": "保存しました",
+    "analyze": "解釈",
+    "edit": "編集",
+    "editTitle": "夢を編集"
+  },
+  "record": {
+    "steps": {
+      "emotion": "感情",
+      "keywords": "キーワード",
+      "describe": "内容を書く"
+    },
+    "next": "次へ",
+    "back": "戻る",
+    "submit": "夢を保存",
+    "emotionStep": {
+      "title": "その夢はどんな気持ちでしたか？",
+      "subtitle": "夢に最も近い感情を選び、その強さを評価してください。",
+      "intensity": "強さ {{value}} / 5"
+    },
+    "keywordStep": {
+      "title": "キーワードを選択",
+      "subtitle": "夢に登場したキーワードを最大5個まで選んでください。キーワードを選ぶと専用のガイド質問が生成されます。",
+      "selected": "{{current}}/{{max}} 選択中",
+      "myTags": "よく使うキーワード",
+      "customLabel": "カスタムキーワード",
+      "customPlaceholder": "自分のキーワードを入力",
+      "limitReached": "選択できるのは最大{{max}}個までです。",
+      "duplicate": "このキーワードはすでに追加されています。",
+      "more": "もっと見る",
+      "less": "折りたたむ",
+      "categories": {
+        "scenario": "シナリオ",
+        "entity": "もの・人物",
+        "setting": "環境・場所"
+      }
+    },
+    "describeStep": {
+      "title": "夢を描写する",
+      "subtitle": "覚えていることをすべて書きましょう——場面、人物、感情など…",
+      "guidedTitle": "ガイド質問",
+      "guidedHint": "以下の質問がディテールの想起に役立ちます：",
+      "guidedLoading": "ガイド質問を生成中…",
+      "anonymousShare": "匿名でコミュニティに共有",
+      "guidedQuestions": {
+        "who": "夢に誰が登場しましたか？",
+        "where": "どこで起こりましたか？",
+        "details": "印象に残った色やディテールは何ですか？",
+        "feelings": "感情はどのように変化しましたか？"
+      }
+    }
+  },
+  "share": {
+    "title": "この夢を共有",
+    "subtitle": "ぼかした要約のみを共有——本文が日記の外に出ることはありません。",
+    "loading": "カードを準備中...",
+    "linkLabel": "公開リンク",
+    "copy": "リンクをコピー",
+    "copied": "コピーしました！",
+    "xText": "昨夜、こんな夢を見ました…",
+    "shareTo": "共有先",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "Weibo",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "appOnlyHint": "リンクをコピーしました。{{app}}を開いて貼り付けて共有してください。",
+    "redditImageHint": "リンクをコピーしました。Reddit にはカード画像を画像投稿でアップし、リンクは最初のコメントに貼ってください。新規アカウントのリンク投稿は自動削除されやすいです。",
+    "nativeShare": "その他のオプション",
+    "notAllowed": "この夢は共有できません（高リスクまたは削除済み）。",
+    "error": "共有リンクを作成できませんでした。もう一度お試しください。",
+    "preview": "カードプレビュー",
+    "close": "閉じる"
   },
   "analysis": {
     "title": "夢分析",
     "analyzing": "AIが夢を分析しています...",
+    "generating": "生成中...",
+    "slowHint": "通常より少し時間がかかっています。この夢は読み解くのが難しいので、もう少しお時間をください...",
     "pending": "分析中...",
     "ready": "分析完了",
     "failed": "分析失敗",
@@ -89,6 +166,13 @@
     "lenses": "多角的分析",
     "symbols": "夢のシンボル",
     "fortune": "運勢ヒント",
+    "fortuneAreas": {
+      "emotion": "感情",
+      "relationship": "人間関係",
+      "career": "仕事",
+      "health_lifestyle": "健康・生活",
+      "wealth": "財運"
+    },
     "wakingLife": "現実との関連",
     "questions": "深い問い",
     "disclaimer": "免責事項：この分析はAIによって生成されたもので、娯楽目的のみです。専門的な心理アドバイスではありません。",
@@ -98,6 +182,8 @@
     "stale": "夢の内容が更新されました。分析が古くなっている可能性があります。",
     "noAnalysis": "まだ分析がありません。タップして生成",
     "startAnalysis": "分析開始",
+    "startFailed": "分析を開始できませんでした",
+    "regenerateFailed": "再生成に失敗しました",
     "followUp": "追加質問",
     "followUpPlaceholder": "分析について質問がありますか？",
     "send": "送信",
@@ -151,14 +237,26 @@
       "other": "その他"
     }
   },
+  "dashboard": {
+    "welcome": "ようこそ、{{name}}",
+    "subtitle": "ここはあなた専用の夢の空間です。",
+    "newDream": "新しい夢を記録",
+    "dreamsTitle": "あなたの夢",
+    "dreamCount": "{{count}}件の夢",
+    "dreamCount_plural": "{{count}}件の夢"
+  },
   "heatmap": {
-    "title": "感情ヒートマップ",
+    "title": "夢のヒートマップ",
+    "subtitle": "直近3ヶ月間を、あなたの主な感情で色分け。日付をクリックすると詳細を表示できます。",
+    "legendLess": "少ない",
+    "legendMore": "多い",
     "intensity": "強度",
     "count": "{{count}}件の夢",
     "months": "{{count}}か月",
     "noData": "記録がありません",
     "rangeHint": "{{start}} 〜 {{end}}",
     "untitled": "無題の夢",
+    "dayEmpty": "この日の夢の記録はありません。",
     "weekdays": {
       "sun": "日",
       "mon": "月",
@@ -181,7 +279,11 @@
     "deleteConfirm": "アカウントを削除してもよろしいですか？データは30日後に完全に削除されます。",
     "language": "言語",
     "settings": "設定",
-    "notifications": "通知"
+    "notifications": "通知",
+    "editNickname": "ニックネームを変更",
+    "nicknamePlaceholder": "ニックネームを入力",
+    "nicknameInvalid": "ニックネームは中国語・英数字・アンダースコア・ハイフンのみ使用できます",
+    "nicknameFailed": "ニックネームの保存に失敗しました。しばらくしてからお試しください"
   },
   "notifications": {
     "title": "通知",
@@ -217,5 +319,57 @@
     "no": "いいえ",
     "empty": "データがありません",
     "networkError": "ネットワークエラー。後でもう一度お試しください。"
+  },
+  "tags": {
+    "preset": {
+      "falling": "落下",
+      "flying": "飛行",
+      "being chased": "追われる",
+      "teeth falling out": "歯が抜ける",
+      "being late": "遅刻する",
+      "taking an exam": "試験を受ける",
+      "drowning": "おぼれる",
+      "losing something": "何かを失う",
+      "meeting a celebrity": "有名人に会う",
+      "driving": "運転する",
+      "getting married": "結婚する",
+      "pregnancy": "妊娠",
+      "death of a loved one": "大切な人を亡くす",
+      "arguing": "口論",
+      "hiding": "隠れる",
+      "swimming": "泳ぐ",
+      "climbing": "登る",
+      "stranger": "知らない人",
+      "family member": "家族",
+      "ex-partner": "元パートナー",
+      "animal": "動物",
+      "snake": "蛇",
+      "spider": "蜘蛛",
+      "dog": "犬",
+      "cat": "猫",
+      "baby": "赤ちゃん",
+      "crowd": "群衆",
+      "friend": "友達",
+      "doctor": "医者",
+      "mirror": "鏡",
+      "key": "鍵",
+      "water": "水",
+      "ocean": "海",
+      "forest": "森",
+      "house": "家",
+      "school": "学校",
+      "city": "都会",
+      "hospital": "病院",
+      "dark room": "暗い部屋",
+      "sky": "空",
+      "bridge": "橋",
+      "mountain": "山",
+      "beach": "ビーチ",
+      "office": "オフィス",
+      "cave": "洞窟",
+      "weightless": "無重力感",
+      "paralyzed": "体が動かない",
+      "lucid": "明晰夢"
+    }
   }
 }

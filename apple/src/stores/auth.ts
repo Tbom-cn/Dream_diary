@@ -24,6 +24,9 @@ interface AuthState {
 
   /** 刷新用户信息 */
   refreshUser: () => Promise<void>
+
+  /** 直接写入用户信息（如更新昵称后同步） */
+  setUser: (user: User) => void
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -88,4 +91,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       // 静默失败
     }
   },
+
+  setUser: (user) => set({ user }),
 }))

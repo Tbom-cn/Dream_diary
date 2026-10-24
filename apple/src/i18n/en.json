@@ -76,11 +76,88 @@
     "suggestedTags": "Suggested Tags",
     "myTags": "My Frequent Tags",
     "presetTags": "Preset Tags",
-    "saved": "Saved"
+    "saved": "Saved",
+    "analyze": "Interpret",
+    "edit": "Edit",
+    "editTitle": "Edit dream"
+  },
+  "record": {
+    "steps": {
+      "emotion": "Emotion",
+      "keywords": "Keywords",
+      "describe": "Describe"
+    },
+    "next": "Next",
+    "back": "Back",
+    "submit": "Save dream",
+    "emotionStep": {
+      "title": "How did the dream feel?",
+      "subtitle": "Pick the emotion that best matches your dream, then rate how strong it was.",
+      "intensity": "Intensity {{value}} / 5"
+    },
+    "keywordStep": {
+      "title": "Pick your keywords",
+      "subtitle": "Choose up to 5 keywords that appeared in your dream. Picking keywords generates tailored guiding questions.",
+      "selected": "Selected {{current}}/{{max}}",
+      "myTags": "Your frequent keywords",
+      "customLabel": "Custom keyword",
+      "customPlaceholder": "Type your own keyword",
+      "limitReached": "You can select up to {{max}} keywords.",
+      "duplicate": "You've already added this keyword.",
+      "more": "More",
+      "less": "Show less",
+      "categories": {
+        "scenario": "Scenario",
+        "entity": "Things & People",
+        "setting": "Environment & Places"
+      }
+    },
+    "describeStep": {
+      "title": "Describe your dream",
+      "subtitle": "Write down everything you remember — scenes, people, feelings...",
+      "guidedTitle": "Guiding questions",
+      "guidedHint": "These questions can help you recall more details:",
+      "guidedLoading": "Generating guiding questions…",
+      "anonymousShare": "Share anonymously to the community",
+      "guidedQuestions": {
+        "who": "Who appeared in your dream?",
+        "where": "Where did it take place?",
+        "details": "Which colors or details stand out?",
+        "feelings": "How did your feelings shift?"
+      }
+    }
+  },
+  "share": {
+    "title": "Share this dream",
+    "subtitle": "A blurred summary only — your full text never leaves your journal.",
+    "loading": "Preparing your card...",
+    "linkLabel": "Public link",
+    "copy": "Copy link",
+    "copied": "Copied!",
+    "xText": "Last night I dreamed...",
+    "shareTo": "Share to",
+    "shareX": "X",
+    "shareFacebook": "Facebook",
+    "shareLinkedIn": "LinkedIn",
+    "shareReddit": "Reddit",
+    "shareWhatsApp": "WhatsApp",
+    "shareTelegram": "Telegram",
+    "shareWeibo": "Weibo",
+    "shareLine": "LINE",
+    "sharePinterest": "Pinterest",
+    "appOnlyHint": "Link copied. Open {{app}} and paste it to share.",
+    "redditImageHint": "Link copied. Post the card image on Reddit as an image post, then paste the link in the first comment — a bare link post from a new account gets auto-removed.",
+    "nativeShare": "More options",
+    "notAllowed": "This dream can't be shared (high-risk or removed).",
+    "error": "Couldn't create the share link. Please try again.",
+    "preview": "Card preview",
+    "close": "Close"
   },
   "analysis": {
     "title": "Dream Analysis",
     "analyzing": "AI is analyzing your dream...",
+    "generating": "Generating...",
+    "slowHint": "This is taking a bit longer than usual — this dream is a tough one to read, I need a little more time...",
     "pending": "Analyzing...",
     "ready": "Analysis Ready",
     "failed": "Analysis Failed",
@@ -89,6 +166,13 @@
     "lenses": "Multi-Perspective Analysis",
     "symbols": "Dream Symbols",
     "fortune": "Fortune Hint",
+    "fortuneAreas": {
+      "emotion": "Emotion",
+      "relationship": "Relationships",
+      "career": "Career",
+      "health_lifestyle": "Health & lifestyle",
+      "wealth": "Wealth"
+    },
     "wakingLife": "Real-Life Connections",
     "questions": "Deep Questions",
     "disclaimer": "Disclaimer: This analysis is AI-generated for entertainment only and does not constitute professional psychological advice.",
@@ -98,6 +182,8 @@
     "stale": "Dream content has been updated. Analysis may be outdated.",
     "noAnalysis": "No analysis yet. Tap to generate.",
     "startAnalysis": "Start Analysis",
+    "startFailed": "Failed to start the analysis",
+    "regenerateFailed": "Failed to regenerate",
     "followUp": "Ask a follow-up",
     "followUpPlaceholder": "Any questions about the analysis?",
     "send": "Send",
@@ -151,14 +237,27 @@
       "other": "Other"
     }
   },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}",
+    "subtitle": "This is your personal dream space.",
+    "newDream": "New dream",
+    "dreamsTitle": "Your dreams",
+    "dreamCount": "{{count}} dream",
+    "dreamCount_plural": "{{count}} dreams"
+  },
   "heatmap": {
-    "title": "Emotion Heatmap",
+    "title": "Dream heatmap",
+    "subtitle": "Last 3 months, colored by your dominant emotion; click a day to drill in.",
+    "legendLess": "Less",
+    "legendMore": "More",
     "intensity": "Intensity",
-    "count": "{{count}} dreams",
+    "count": "{{count}} dream",
+    "count_plural": "{{count}} dreams",
     "months": "{{count}} months",
     "noData": "No records yet",
     "rangeHint": "{{start}} to {{end}}",
     "untitled": "Untitled dream",
+    "dayEmpty": "No dreams recorded on this day.",
     "weekdays": {
       "sun": "Sun",
       "mon": "Mon",
@@ -181,7 +280,11 @@
     "deleteConfirm": "Are you sure you want to delete your account? Data will be permanently removed after 30 days.",
     "language": "Language",
     "settings": "Settings",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "editNickname": "Edit nickname",
+    "nicknamePlaceholder": "Enter nickname",
+    "nicknameInvalid": "Nickname only supports letters, numbers, Chinese characters, underscores and hyphens",
+    "nicknameFailed": "Failed to save nickname, please try again later"
   },
   "notifications": {
     "title": "Notifications",
@@ -217,5 +320,57 @@
     "no": "No",
     "empty": "No data",
     "networkError": "Network error. Please try again later."
+  },
+  "tags": {
+    "preset": {
+      "falling": "Falling",
+      "flying": "Flying",
+      "being chased": "Being chased",
+      "teeth falling out": "Teeth falling out",
+      "being late": "Being late",
+      "taking an exam": "Taking an exam",
+      "drowning": "Drowning",
+      "losing something": "Losing something",
+      "meeting a celebrity": "Meeting a celebrity",
+      "driving": "Driving",
+      "getting married": "Getting married",
+      "pregnancy": "Pregnancy",
+      "death of a loved one": "Death of a loved one",
+      "arguing": "Arguing",
+      "hiding": "Hiding",
+      "swimming": "Swimming",
+      "climbing": "Climbing",
+      "stranger": "Stranger",
+      "family member": "Family member",
+      "ex-partner": "Ex-partner",
+      "animal": "Animal",
+      "snake": "Snake",
+      "spider": "Spider",
+      "dog": "Dog",
+      "cat": "Cat",
+      "baby": "Baby",
+      "crowd": "Crowd",
+      "friend": "Friend",
+      "doctor": "Doctor",
+      "mirror": "Mirror",
+      "key": "Key",
+      "water": "Water",
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "house": "House",
+      "school": "School",
+      "city": "City",
+      "hospital": "Hospital",
+      "dark room": "Dark room",
+      "sky": "Sky",
+      "bridge": "Bridge",
+      "mountain": "Mountain",
+      "beach": "Beach",
+      "office": "Office",
+      "cave": "Cave",
+      "weightless": "Weightless",
+      "paralyzed": "Paralyzed",
+      "lucid": "Lucid"
+    }
   }
 }

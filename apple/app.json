@@ -51,7 +51,8 @@
         {
           "microphonePermission": "允许 Dream Diary 使用麦克风，以便用语音记录你的梦境。"
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
