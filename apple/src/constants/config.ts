@@ -8,8 +8,8 @@ const DEV_API_HOST = Platform.select({
   default: 'http://192.168.110.20:8000/',
 })
 
-/** 生产环境 API 地址（替换为你的实际域名） */
-const PROD_API_HOST = 'https://api.dreamdiary.app'
+/** 生产环境 API 地址：与后端同域，接口路径为 `${域名}/api/v1` */
+const PROD_API_HOST = 'https://dream.colorisland.net'
 
 export const API_BASE_URL = __DEV__ ? DEV_API_HOST : PROD_API_HOST
 export const API_PREFIX = '/api/v1'

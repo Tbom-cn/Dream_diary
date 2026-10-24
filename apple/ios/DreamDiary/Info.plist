@@ -28,7 +28,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>dreamdiary</string>
-          <string>com.dreamdiary.app</string>
+          <string>com.colorisland.dream.app</string>
         </array>
       </dict>
     </array>

@@ -362,7 +362,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.dreamdiary.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.colorisland.dream.app;
 				PRODUCT_NAME = DreamDiary;
 				SWIFT_OBJC_BRIDGING_HEADER = "DreamDiary/DreamDiary-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -390,7 +390,7 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.dreamdiary.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.colorisland.dream.app;
 				PRODUCT_NAME = DreamDiary;
 				SWIFT_OBJC_BRIDGING_HEADER = "DreamDiary/DreamDiary-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

@@ -25,9 +25,9 @@
   "submit": {
     "production": {
       "ios": {
-        "appleId": "your-apple-id@email.com",
-        "ascAppId": "your-app-store-connect-app-id",
-        "appleTeamId": "your-team-id"
+        "appleId": "boyfeige@sina.com",
+        "ascAppId": "6826612822",
+        "appleTeamId": "UJBB7U9296"
       }
     }
   }

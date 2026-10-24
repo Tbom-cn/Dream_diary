@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.dreamdiary.app",
+      "bundleIdentifier": "com.colorisland.dream.app",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "用于语音录制梦境内容",
         "NSCameraUsageDescription": "用于拍摄梦境相关照片"
